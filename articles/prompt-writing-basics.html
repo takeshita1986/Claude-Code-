@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【効率化】プロンプトの書き方とベストプラクティス - 基礎編 | Claude Code Master</title>
+    <meta name="description" content="Claude Codeで思い通りの結果を得るための基本的なプロンプト作成術。良いプロンプトの原則、効果的な構造、実用例、よくある間違いを詳しく解説。">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/article.css">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="../index.html" class="brand-link">
+                        <i class="fas fa-code"></i>
+                        Claude Code Master
+                    </a>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">ホーム</a></li>
+                    <li><a href="#" class="nav-link">入門編</a></li>
+                    <li><a href="#" class="nav-link">基本操作</a></li>
+                    <li><a href="#" class="nav-link">実践編</a></li>
+                    <li><a href="#" class="nav-link active">効率化</a></li>
+                    <li><a href="#" class="nav-link">Tips</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="search-btn" aria-label="検索">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切替">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="article-main">
+        <article class="article-container">
+            <!-- Article Header -->
+            <header class="article-header">
+                <div class="article-meta-top">
+                    <span class="article-category">効率化編</span>
+                    <span class="article-date">2025年1月8日</span>
+                    <span class="article-readtime">読了時間: 6分</span>
+                </div>
+                
+                <h1 class="article-headline">【効率化】プロンプトの書き方とベストプラクティス - 基礎編</h1>
+                
+                <p class="article-lead">
+                    Claude Codeから望む結果を得るには、効果的なプロンプトの書き方を理解することが重要です。この記事では、良いプロンプトの基本原則から実用的な構造パターン、よくある間違いまで、プロンプト作成の基礎を網羅的に解説します。
+                </p>
+
+                <div class="article-image">
+                    <div class="article-image-placeholder">
+                        <i class="fas fa-pencil-alt"></i>
+                        <div class="image-description">
+                            <strong>効果的なプロンプト作成の基礎</strong><br>
+                            明確で具体的な指示でAIとのコミュニケーションを最適化
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Table of Contents -->
+            <nav class="article-toc">
+                <h2 class="toc-title">
+                    <i class="fas fa-list"></i>
+                    目次
+                </h2>
+                <ol class="toc-list">
+                    <li><a href="#section1">良いプロンプトの基本原則</a></li>
+                    <li><a href="#section2">効果的なプロンプト構造</a></li>
+                    <li><a href="#section3">基本的なプロンプト例</a></li>
+                    <li><a href="#section4">初心者がよく犯す間違い</a></li>
+                    <li><a href="#section5">まとめ</a></li>
+                </ol>
+            </nav>
+
+            <!-- Article Content -->
+            <div class="article-content">
+                <section id="section1" class="article-section">
+                    <h2>
+                        <i class="fas fa-lightbulb"></i>
+                        良いプロンプトの基本原則
+                    </h2>
+                    
+                    <p>効果的なプロンプトを作成するには、以下の5つの基本原則を理解することが重要です。</p>
+
+                    <div class="article-card">
+                        <h3>1. 明確性（Clarity）</h3>
+                        <p>曖昧な表現を避け、具体的で分かりやすい指示を心がけましょう。AIは文脈を推測することはできますが、明確な指示があればより確実に期待した結果を得られます。</p>
+                        
+                        <div class="comparison-box">
+                            <div class="comparison-item bad">
+                                <h4><i class="fas fa-times"></i> 悪い例</h4>
+                                <pre><code class="language-text">ファイルを修正して</code></pre>
+                            </div>
+                            <div class="comparison-item good">
+                                <h4><i class="fas fa-check"></i> 良い例</h4>
+                                <pre><code class="language-text">index.htmlファイルのタイトルタグを「新しいサイト名」に変更して</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>2. 具体性（Specificity）</h3>
+                        <p>抽象的な要求ではなく、具体的な成果物や動作を指定します。技術的な詳細、使用する技術、期待する出力形式を明記しましょう。</p>
+                        
+                        <div class="comparison-box">
+                            <div class="comparison-item bad">
+                                <h4><i class="fas fa-times"></i> 悪い例</h4>
+                                <pre><code class="language-text">レスポンシブなページを作って</code></pre>
+                            </div>
+                            <div class="comparison-item good">
+                                <h4><i class="fas fa-check"></i> 良い例</h4>
+                                <pre><code class="language-text">モバイル（768px以下）、タブレット（768-1024px）、デスクトップ（1024px以上）に対応するCSS Grid layoutを使ったレスポンシブなランディングページを作成して</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>3. 文脈提供（Context）</h3>
+                        <p>プロジェクトの背景、使用技術、制約条件など、関連する文脈情報を提供します。これにより、より適切な解決策を得られます。</p>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>4. 段階的指示（Step-by-step）</h3>
+                        <p>複雑なタスクは小さなステップに分解して指示します。これにより、各段階で確認しながら進められます。</p>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>5. 制約の明示（Constraints）</h3>
+                        <p>技術的制約、時間的制約、品質要求など、重要な制約条件を最初に明示します。</p>
+                    </div>
+                </section>
+
+                <section id="section2" class="article-section">
+                    <h2>
+                        <i class="fas fa-sitemap"></i>
+                        効果的なプロンプト構造
+                    </h2>
+                    
+                    <p>効果的なプロンプトには一定の構造パターンがあります。以下のテンプレートを参考に、状況に応じてカスタマイズしてください。</p>
+
+                    <div class="article-card">
+                        <h3>基本構造テンプレート</h3>
+                        <pre><code class="language-text">【文脈・背景】
+プロジェクトの概要、使用技術、現在の状況
+
+【目標・要求】
+具体的に達成したいこと
+
+【制約条件】
+技術的制約、品質要求、期限など
+
+【期待する出力】
+コード、説明、ファイル形式など
+
+【追加情報】
+参考資料、関連ファイル、補足事項</code></pre>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>実際の適用例</h3>
+                        <pre><code class="language-text">【文脈・背景】
+React + TypeScriptで構築している ECサイトのプロジェクトです。
+現在、商品一覧ページを開発中で、既に商品データを取得するAPIは実装済みです。
+
+【目標・要求】
+商品カードコンポーネントを作成し、一覧表示機能を実装してください。
+各カードには商品画像、名前、価格、「カートに追加」ボタンを含めます。
+
+【制約条件】
+- TypeScript strict modeを使用
+- styled-componentsでスタイリング
+- レスポンシブデザイン必須
+- アクセシビリティに配慮
+
+【期待する出力】
+- ProductCard.tsxコンポーネントファイル
+- 関連する型定義
+- 使用例のコード
+
+【追加情報】
+商品データの型定義は既存のtypes/product.tsを参照してください。</code></pre>
+                    </div>
+
+                    <div class="tip-box">
+                        <h4><i class="fas fa-lightbulb"></i> 構造のポイント</h4>
+                        <ul>
+                            <li><strong>段落分け</strong>: 各セクションを明確に分離</li>
+                            <li><strong>見出し使用</strong>: 【】などで項目を明示</li>
+                            <li><strong>優先順位</strong>: 重要な情報を上部に配置</li>
+                            <li><strong>簡潔性</strong>: 必要な情報のみを含める</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="section3" class="article-section">
+                    <h2>
+                        <i class="fas fa-code"></i>
+                        基本的なプロンプト例
+                    </h2>
+                    
+                    <p>実際の開発シーンでよく使われるプロンプトの例を、用途別に紹介します。</p>
+
+                    <div class="article-card">
+                        <h3>例1: バグ修正依頼</h3>
+                        <div class="code-block">
+                            <pre><code class="language-text">【問題の詳細】
+contact.jsファイルのフォーム送信機能で、メールアドレスの検証が正しく動作しません。
+空のメールアドレスでも送信が通ってしまいます。
+
+【現在のコード】
+// 該当部分のコードを貼り付け
+
+【期待する動作】
+- メールアドレスが空の場合はエラーメッセージを表示
+- 不正な形式の場合も適切なエラーを表示
+- 正常な場合のみ送信処理を実行
+
+【使用技術】
+JavaScript ES6, HTML5 validation API</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>例2: 新機能実装依頼</h3>
+                        <div class="code-block">
+                            <pre><code class="language-text">【要求】
+ブログサイトに「おすすめ記事」セクションを追加してください。
+
+【仕様詳細】
+- トップページのメインコンテンツ下部に配置
+- 最新記事から3件を自動選択
+- カード形式で表示（画像、タイトル、要約、公開日）
+- モバイル対応必須
+
+【技術要件】
+- HTML5セマンティック要素を使用
+- CSS GridまたはFlexboxでレイアウト
+- JavaScript不使用（静的HTML）
+
+【参考】
+既存の記事一覧のスタイルを統一感を保って踏襲してください。</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>例3: コードレビュー・改善依頼</h3>
+                        <div class="code-block">
+                            <pre><code class="language-text">【レビュー対象】
+以下のPythonクラスのコードレビューをお願いします。
+
+```python
+# コードを貼り付け
+```
+
+【観点】
+- パフォーマンスの問題はないか
+- コーディング規約に準拠しているか
+- セキュリティ上の問題はないか
+- テスタビリティは十分か
+
+【要求】
+問題点の指摘と具体的な改善提案をお願いします。</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>例4: 説明・教育依頼</h3>
+                        <div class="code-block">
+                            <pre><code class="language-text">【質問】
+React HooksのuseEffectの依存配列について教えてください。
+
+【知りたいこと】
+- 依存配列の役割と動作メカニズム
+- 空配列、未指定、値ありの違い
+- よくある間違いと対処法
+- 実用的な使用例
+
+【レベル】
+React初心者向けに、具体的なコード例を交えて説明してください。</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section4" class="article-section">
+                    <h2>
+                        <i class="fas fa-exclamation-triangle"></i>
+                        初心者がよく犯す間違い
+                    </h2>
+                    
+                    <p>効果的なプロンプトを書くために、よくある間違いと対処法を理解しておきましょう。</p>
+
+                    <div class="article-card error-card">
+                        <h3><i class="fas fa-times-circle"></i> 間違い1: 曖昧すぎる指示</h3>
+                        <div class="comparison-box">
+                            <div class="comparison-item bad">
+                                <h4>❌ 悪い例</h4>
+                                <pre><code class="language-text">サイトをきれいにして</code></pre>
+                            </div>
+                            <div class="comparison-item good">
+                                <h4>✅ 改善例</h4>
+                                <pre><code class="language-text">CSSを改善して以下を実現してください：
+- ヘッダーの背景色を#2c3e50に変更
+- フォントサイズを16pxに統一
+- 行間を1.6に調整
+- ボタンにホバーエフェクトを追加</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card error-card">
+                        <h3><i class="fas fa-times-circle"></i> 間違い2: 文脈情報の不足</h3>
+                        <div class="comparison-box">
+                            <div class="comparison-item bad">
+                                <h4>❌ 悪い例</h4>
+                                <pre><code class="language-text">エラーが出るから直して</code></pre>
+                            </div>
+                            <div class="comparison-item good">
+                                <h4>✅ 改善例</h4>
+                                <pre><code class="language-text">Node.js v18.15、Express.js 4.18を使用中です。
+ログイン機能でPOST /api/loginにリクエストすると
+「TypeError: Cannot read property 'email' of undefined」
+エラーが発生します。req.bodyが取得できていないようです。</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card error-card">
+                        <h3><i class="fas fa-times-circle"></i> 間違い3: 複数の要求を一度に詰め込む</h3>
+                        <div class="comparison-box">
+                            <div class="comparison-item bad">
+                                <h4>❌ 悪い例</h4>
+                                <pre><code class="language-text">ログイン機能とユーザー管理と商品管理とダッシュボードを作って</code></pre>
+                            </div>
+                            <div class="comparison-item good">
+                                <h4>✅ 改善例</h4>
+                                <pre><code class="language-text">まず、ユーザーログイン機能から実装してください。
+以下の要件でお願いします：
+- メールアドレス＋パスワード認証
+- JWT トークンベースの認証
+- ログイン状態の永続化
+完了後、次のステップを依頼します。</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card error-card">
+                        <h3><i class="fas fa-times-circle"></i> 間違い4: 技術的制約の未明示</h3>
+                        <div class="comparison-box">
+                            <div class="comparison-item bad">
+                                <h4>❌ 悪い例</h4>
+                                <pre><code class="language-text">APIを作って</code></pre>
+                            </div>
+                            <div class="comparison-item good">
+                                <h4>✅ 改善例</h4>
+                                <pre><code class="language-text">以下の制約でREST APIを作成してください：
+- Node.js + Express.js使用
+- データベース: PostgreSQL
+- 認証: JWT
+- レスポンス形式: JSON
+- エラーハンドリング必須
+- 既存のuser.jsモデルを活用</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <h4><i class="fas fa-exclamation-triangle"></i> 重要なポイント</h4>
+                        <ul>
+                            <li><strong>一度に一つのタスク</strong>: 複雑な要求は段階的に分割</li>
+                            <li><strong>具体的な表現</strong>: 「きれいに」「良い感じに」などの主観的表現を避ける</li>
+                            <li><strong>技術情報の明示</strong>: 使用技術、バージョン、環境を必ず記載</li>
+                            <li><strong>期待値の設定</strong>: 何ができて何ができないかを明確に</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="section5" class="article-section">
+                    <h2>
+                        <i class="fas fa-check-circle"></i>
+                        まとめ
+                    </h2>
+
+                    <p>効果的なプロンプト作成の基礎をマスターすることで、Claude Codeとのコミュニケーションが劇的に改善されます。</p>
+
+                    <div class="summary-box">
+                        <h3>重要なポイントの振り返り</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <h4><i class="fas fa-bullseye"></i> 明確性</h4>
+                                <p>具体的で分かりやすい指示</p>
+                            </div>
+                            <div class="summary-item">
+                                <h4><i class="fas fa-list-ol"></i> 構造化</h4>
+                                <p>文脈→目標→制約→期待する出力</p>
+                            </div>
+                            <div class="summary-item">
+                                <h4><i class="fas fa-puzzle-piece"></i> 文脈提供</h4>
+                                <p>技術情報と背景の明示</p>
+                            </div>
+                            <div class="summary-item">
+                                <h4><i class="fas fa-step-forward"></i> 段階的アプローチ</h4>
+                                <p>複雑なタスクの分割</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="next-steps-box">
+                        <h3><i class="fas fa-arrow-right"></i> 次のステップ</h3>
+                        <p>この基礎編で学んだ内容を実際のプロジェクトで実践してみましょう。次回の実践編では、より高度なプロンプト技術と具体的なユースケースを詳しく解説します。</p>
+                        
+                        <div class="article-navigation">
+                            <a href="#" class="nav-link next">
+                                <span class="nav-label">次の記事</span>
+                                <span class="nav-title">プロンプトの書き方 - 実践編</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Article Footer -->
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <h3>タグ</h3>
+                    <div class="tag-list">
+                        <a href="#" class="tag">#プロンプト</a>
+                        <a href="#" class="tag">#効率化</a>
+                        <a href="#" class="tag">#基礎</a>
+                        <a href="#" class="tag">#AI開発</a>
+                        <a href="#" class="tag">#ベストプラクティス</a>
+                    </div>
+                </div>
+
+                <div class="article-share">
+                    <h3>この記事をシェア</h3>
+                    <div class="share-buttons">
+                        <a href="#" class="share-btn twitter" aria-label="Twitterでシェア">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="share-btn facebook" aria-label="Facebookでシェア">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="share-btn linkedin" aria-label="LinkedInでシェア">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="share-btn copy" aria-label="URLをコピー">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </div>
+            </footer>
+        </article>
+
+        <!-- Related Articles -->
+        <section class="related-articles">
+            <h2>関連記事</h2>
+            <div class="related-grid">
+                <article class="related-card">
+                    <div class="related-meta">
+                        <span class="related-category">入門編</span>
+                    </div>
+                    <h3><a href="what-is-claude-code.html">Claude Codeとは？AI時代の新しい開発体験</a></h3>
+                    <p>Claude Codeの基本概念と特徴を包括的に解説</p>
+                </article>
+                
+                <article class="related-card">
+                    <div class="related-meta">
+                        <span class="related-category">基本操作</span>
+                    </div>
+                    <h3><a href="all-slash-commands-guide.html">Claude Codeの全スラッシュコマンド解説</a></h3>
+                    <p>全コマンドを用途別に整理した完全ガイド</p>
+                </article>
+                
+                <article class="related-card">
+                    <div class="related-meta">
+                        <span class="related-category">実践編</span>
+                    </div>
+                    <h3><a href="first-project-guide.html">はじめてのClaude Code - プロジェクト作成からコミットまで</a></h3>
+                    <p>初心者向けの実践的なプロジェクト作成ガイド</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Claude Code Master</h4>
+                <p>AI支援開発の最新情報と実践的なテクニックを発信</p>
+            </div>
+            <div class="footer-section">
+                <h4>カテゴリー</h4>
+                <ul>
+                    <li><a href="#">入門編</a></li>
+                    <li><a href="#">基本操作</a></li>
+                    <li><a href="#">実践編</a></li>
+                    <li><a href="#">効率化編</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>リンク</h4>
+                <ul>
+                    <li><a href="#">サイトマップ</a></li>
+                    <li><a href="#">プライバシーポリシー</a></li>
+                    <li><a href="#">お問い合わせ</a></li>
+                    <li><a href="#">RSS</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>フォロー</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="RSS"><i class="fas fa-rss"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Claude Code Master. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>
