@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【まとめ】Claude Codeの全スラッシュコマンド解説 | Claude Code完全ガイド</title>
+    <meta name="description" content="Claude Codeで使える全スラッシュコマンドを用途別に整理し、使用例付きで詳しく解説。プロジェクト管理からGit操作まで、全コマンドを網羅した完全ガイド。">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/article.css">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="../index.html" class="brand-link">
+                        <i class="fas fa-robot"></i>
+                        Claude Code完全ガイド
+                    </a>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">ホーム</a></li>
+                    <li><a href="#" class="nav-link">入門編</a></li>
+                    <li><a href="#" class="nav-link active">基本操作</a></li>
+                    <li><a href="#" class="nav-link">実践編</a></li>
+                    <li><a href="#" class="nav-link">応用編</a></li>
+                    <li><a href="#" class="nav-link">Tips</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="search-btn" aria-label="検索">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切替">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="article-main">
+        <article class="article-container">
+            <!-- Article Header -->
+            <header class="article-header">
+                <div class="article-meta-top">
+                    <span class="article-category">基本操作編</span>
+                    <span class="article-date">2025年1月7日</span>
+                    <span class="article-readtime">読了時間: 20分</span>
+                </div>
+                
+                <h1 class="article-headline">【まとめ】Claude Codeの全スラッシュコマンド解説</h1>
+                
+                <p class="article-lead">
+                    Claude Codeには便利なスラッシュコマンドが多数用意されていますが、全てを把握している人は少ないのではないでしょうか。この記事では、全コマンドを用途別に整理し、実用的な使用例と共に詳しく解説します。辞書的に参照できる完全ガイドとしてご活用ください。
+                </p>
+
+                <div class="article-image">
+                    <div class="article-image-placeholder">
+                        <i class="fas fa-terminal"></i>
+                        <div class="image-description">
+                            <strong>全スラッシュコマンドを網羅した完全ガイド</strong><br>
+                            プロジェクト管理からGit操作まで、全てのコマンドを詳しく解説
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Table of Contents -->
+            <nav class="article-toc">
+                <h2 class="toc-title">
+                    <i class="fas fa-list"></i>
+                    目次
+                </h2>
+                <ol class="toc-list">
+                    <li><a href="#section1">スラッシュコマンドとは</a></li>
+                    <li><a href="#section2">プロジェクト管理系コマンド</a></li>
+                    <li><a href="#section3">モデル・設定系コマンド</a></li>
+                    <li><a href="#section4">Git・バージョン管理系コマンド</a></li>
+                    <li><a href="#section5">ファイル・プロジェクト操作系コマンド</a></li>
+                    <li><a href="#section6">開発支援系コマンド</a></li>
+                    <li><a href="#section7">外部連携系コマンド</a></li>
+                    <li><a href="#section8">カスタムコマンド</a></li>
+                    <li><a href="#section9">コマンドの組み合わせ技</a></li>
+                    <li><a href="#section10">よく使うコマンドランキング</a></li>
+                </ol>
+            </nav>
+
+            <!-- Article Body -->
+            <div class="article-body">
+                <!-- Section 1 -->
+                <section id="section1">
+                    <h2>1. スラッシュコマンドとは</h2>
+                    
+                    <p>スラッシュコマンドは、Claude Codeで特定のアクションを効率的に実行するためのショートカット機能です。<code>/</code>で始まるコマンドを入力することで、複雑な操作を一行で実行できます。</p>
+
+                    <h3>基本概念</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-info-circle"></i> スラッシュコマンドの特徴</h3>
+                        <ul>
+                            <li><strong>効率性</strong>：複雑な操作を一行で実行</li>
+                            <li><strong>一貫性</strong>：統一されたコマンド体系</li>
+                            <li><strong>拡張性</strong>：カスタムコマンドの作成が可能</li>
+                            <li><strong>ヘルプ機能</strong>：各コマンドに詳細なヘルプが付属</li>
+                        </ul>
+                    </div>
+
+                    <h3>使い方の基本</h3>
+                    <div class="code-comparison">
+                        <div class="code-before">
+                            <h4>従来の方法</h4>
+                            <pre><code class="language-text">Claude Codeのセッションを初期化したいです。
+プロジェクトの状態を確認してください。
+現在の設定を表示してください。</code></pre>
+                        </div>
+                        <div class="code-after">
+                            <h4>スラッシュコマンド</h4>
+                            <pre><code class="language-bash">/init
+/status
+/settings</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>コマンドの分類</h3>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-project-diagram"></i>
+                            <h4>プロジェクト管理</h4>
+                            <p>初期化、状態確認、クリア</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-cog"></i>
+                            <h4>設定・モデル</h4>
+                            <p>モデル変更、設定管理</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fab fa-git-alt"></i>
+                            <h4>Git操作</h4>
+                            <p>コミット、ブランチ、マージ</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-file-code"></i>
+                            <h4>ファイル操作</h4>
+                            <p>検索、編集、プロジェクト操作</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-tools"></i>
+                            <h4>開発支援</h4>
+                            <p>テスト、デバッグ、最適化</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-link"></i>
+                            <h4>外部連携</h4>
+                            <p>GitHub、デプロイ連携</p>
+                        </div>
+                    </div>
+
+                    <h3>基本的な使用ルール</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h3>コマンドの入力</h3>
+                                <p><code>/</code>で始まり、スペースで区切ってオプションを指定</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h3>オートコンプリート</h3>
+                                <p>タブキーで候補を表示、矢印キーで選択</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h3>ヘルプの活用</h3>
+                                <p><code>/help コマンド名</code>で詳細ヘルプを表示</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2 -->
+                <section id="section2">
+                    <h2>2. プロジェクト管理系コマンド</h2>
+                    
+                    <p>プロジェクトの初期化、状態管理、環境のクリアなど、プロジェクト全体を管理するためのコマンド群です。開発開始時に最初に使うコマンドが多く含まれています。</p>
+
+                    <h3>/init - プロジェクト初期化</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-rocket"></i> /init コマンド</h3>
+                        <p><strong>用途：</strong>Claude Codeセッションの初期化とプロジェクト分析</p>
+                        <p><strong>構文：</strong><code>/init [プロジェクトパス]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 現在のディレクトリを初期化
+/init
+
+# 特定のディレクトリを初期化
+/init ./my-project
+
+# 初期化時にCLAUDE.mdも作成
+/init --create-claude-md</code></pre>
+
+                    <h4>期待される出力</h4>
+                    <pre><code class="language-text">🔍 プロジェクト分析中...
+
+プロジェクト構造:
+- 言語: JavaScript (Node.js)
+- フレームワーク: React
+- パッケージマネージャー: npm
+- Git リポジトリ: 初期化済み
+
+📁 ファイル構成:
+├── src/ (23 files)
+├── public/ (3 files)
+├── package.json
+└── README.md
+
+✅ プロジェクト初期化完了
+💡 CLAUDE.mdを作成しました。プロジェクト固有の指示を記載できます。</code></pre>
+
+                    <h3>/status - プロジェクト状態確認</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-info-circle"></i> /status コマンド</h3>
+                        <p><strong>用途：</strong>現在のプロジェクト状態とClaude Codeの設定確認</p>
+                        <p><strong>構文：</strong><code>/status [--detailed]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 基本的な状態確認
+/status
+
+# 詳細な状態表示
+/status --detailed
+
+# Git状況も含めて表示
+/status --git</code></pre>
+
+                    <h4>期待される出力</h4>
+                    <pre><code class="language-text">📊 プロジェクト状態
+
+🔧 Claude Code設定:
+- モデル: claude-3-5-sonnet-20241022
+- プロジェクト: /home/user/my-app
+- 初期化: ✅ 完了
+
+📁 プロジェクト情報:
+- ファイル数: 47
+- 言語: TypeScript (78%), CSS (15%), HTML (7%)
+- 最終更新: 2分前
+
+🌿 Git状況:
+- ブランチ: main
+- 変更ファイル: 3
+- ステージ済み: 1
+- 未追跡: 2</code></pre>
+
+                    <h3>/clear - セッションクリア</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-broom"></i> /clear コマンド</h3>
+                        <p><strong>用途：</strong>会話履歴やコンテキストのクリア</p>
+                        <p><strong>構文：</strong><code>/clear [--conversation | --context | --all]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 会話履歴のみクリア
+/clear --conversation
+
+# コンテキストのみクリア
+/clear --context
+
+# 全てクリア（新しいセッション開始）
+/clear --all</code></pre>
+
+                    <h3>/help - ヘルプ表示</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-question-circle"></i> /help コマンド</h3>
+                        <p><strong>用途：</strong>コマンドの使用方法とヘルプ表示</p>
+                        <p><strong>構文：</strong><code>/help [コマンド名]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 全コマンド一覧
+/help
+
+# 特定コマンドのヘルプ
+/help git
+
+# カテゴリ別ヘルプ
+/help --category files</code></pre>
+
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>コマンド</th>
+                                    <th>主な用途</th>
+                                    <th>使用頻度</th>
+                                    <th>初心者推奨度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>/init</td>
+                                    <td>プロジェクト開始</td>
+                                    <td>高</td>
+                                    <td>★★★★★</td>
+                                </tr>
+                                <tr>
+                                    <td>/status</td>
+                                    <td>状況確認</td>
+                                    <td>中</td>
+                                    <td>★★★★☆</td>
+                                </tr>
+                                <tr>
+                                    <td>/clear</td>
+                                    <td>リセット</td>
+                                    <td>中</td>
+                                    <td>★★★☆☆</td>
+                                </tr>
+                                <tr>
+                                    <td>/help</td>
+                                    <td>ヘルプ参照</td>
+                                    <td>高</td>
+                                    <td>★★★★★</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 3 -->
+                <section id="section3">
+                    <h2>3. モデル・設定系コマンド</h2>
+                    
+                    <p>Claude Codeの動作を制御する設定の管理、使用するAIモデルの変更、使用量の確認などを行うコマンド群です。</p>
+
+                    <h3>/model - AIモデル管理</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-brain"></i> /model コマンド</h3>
+                        <p><strong>用途：</strong>使用するAIモデルの確認・変更</p>
+                        <p><strong>構文：</strong><code>/model [モデル名]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 現在のモデル確認
+/model
+
+# 利用可能なモデル一覧
+/model --list
+
+# モデルの変更
+/model claude-3-5-sonnet-20241022
+
+# 特定タスク用モデル設定
+/model claude-3-haiku-20240307 --for coding</code></pre>
+
+                    <h4>利用可能なモデル</h4>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-rocket"></i>
+                            <h4>Claude 3.5 Sonnet</h4>
+                            <p>最高性能・推奨モデル</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-zap"></i>
+                            <h4>Claude 3 Haiku</h4>
+                            <p>高速・コスト効率重視</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-balance-scale"></i>
+                            <h4>Claude 3 Opus</h4>
+                            <p>最高品質・複雑タスク向け</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-star"></i>
+                            <h4>Claude 3 Sonnet</h4>
+                            <p>バランス型</p>
+                        </div>
+                    </div>
+
+                    <h3>/usage - 使用量確認</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-chart-bar"></i> /usage コマンド</h3>
+                        <p><strong>用途：</strong>API使用量とコストの確認</p>
+                        <p><strong>構文：</strong><code>/usage [--period 期間]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 今月の使用量
+/usage
+
+# 今日の使用量
+/usage --period today
+
+# 詳細な内訳表示
+/usage --detailed
+
+# プロジェクト別使用量
+/usage --by-project</code></pre>
+
+                    <h4>期待される出力</h4>
+                    <pre><code class="language-text">📊 Claude Code使用量 (今月)
+
+🧠 モデル別使用量:
+┌─────────────────────┬────────────┬──────────┬─────────┐
+│ モデル              │ トークン   │ リクエスト│ コスト  │
+├─────────────────────┼────────────┼──────────┼─────────┤
+│ Claude 3.5 Sonnet   │ 1,247,892  │ 342      │ $15.42  │
+│ Claude 3 Haiku      │ 234,561    │ 89       │ $2.31   │
+└─────────────────────┴────────────┴──────────┴─────────┘
+
+📈 使用傾向:
+- 平均セッション時間: 23分
+- 最も活発な時間帯: 14-16時
+- 主な用途: コード生成 (45%), デバッグ (30%), レビュー (25%)</code></pre>
+
+                    <h3>/settings - 設定管理</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-cogs"></i> /settings コマンド</h3>
+                        <p><strong>用途：</strong>Claude Code設定の表示・変更</p>
+                        <p><strong>構文：</strong><code>/settings [設定名] [値]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 全設定表示
+/settings
+
+# 特定設定の確認
+/settings auto-save
+
+# 設定の変更
+/settings auto-save true
+/settings theme dark
+/settings language ja
+
+# 設定のリセット
+/settings --reset</code></pre>
+
+                    <h4>主要な設定項目</h4>
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>設定名</th>
+                                    <th>説明</th>
+                                    <th>デフォルト値</th>
+                                    <th>選択肢</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>auto-save</td>
+                                    <td>自動保存機能</td>
+                                    <td>true</td>
+                                    <td>true/false</td>
+                                </tr>
+                                <tr>
+                                    <td>theme</td>
+                                    <td>UIテーマ</td>
+                                    <td>auto</td>
+                                    <td>light/dark/auto</td>
+                                </tr>
+                                <tr>
+                                    <td>language</td>
+                                    <td>表示言語</td>
+                                    <td>auto</td>
+                                    <td>ja/en/auto</td>
+                                </tr>
+                                <tr>
+                                    <td>git-auto-commit</td>
+                                    <td>自動コミット</td>
+                                    <td>false</td>
+                                    <td>true/false</td>
+                                </tr>
+                                <tr>
+                                    <td>code-style</td>
+                                    <td>コードスタイル</td>
+                                    <td>auto</td>
+                                    <td>auto/prettier/eslint</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>設定ファイルの直接編集</h3>
+                    <p>高度な設定は <code>.claude/settings.json</code> を直接編集することも可能です：</p>
+                    <pre><code class="language-json">{
+  "model": "claude-3-5-sonnet-20241022",
+  "auto-save": true,
+  "theme": "dark",
+  "language": "ja",
+  "git": {
+    "auto-commit": false,
+    "commit-message-template": "feat: {description}"
+  },
+  "code-style": {
+    "formatter": "prettier",
+    "linter": "eslint"
+  },
+  "notifications": {
+    "desktop": true,
+    "sound": false
+  }
+}</code></pre>
+                </section>
+
+                <!-- Section 4 -->
+                <section id="section4">
+                    <h2>4. Git・バージョン管理系コマンド</h2>
+                    
+                    <p>Gitの操作を簡単に行うためのコマンド群です。複雑なGitコマンドを覚える必要がなく、直感的にバージョン管理ができます。</p>
+
+                    <h3>/git - Git操作の総合コマンド</h3>
+                    <div class="info-box">
+                        <h3><i class="fab fa-git-alt"></i> /git コマンド</h3>
+                        <p><strong>用途：</strong>Git操作の総合的な実行</p>
+                        <p><strong>構文：</strong><code>/git [サブコマンド] [オプション]</code></p>
+                    </div>
+
+                    <h4>基本的な使用例</h4>
+                    <pre><code class="language-bash"># Git状態の確認
+/git status
+
+# 変更をステージに追加
+/git add .
+/git add src/components/Header.tsx
+
+# ファイルの差分を確認
+/git diff
+/git diff --staged
+
+# 変更の取り消し
+/git restore src/App.tsx
+/git restore --staged .</code></pre>
+
+                    <h3>/commit - コミット作成</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-save"></i> /commit コマンド</h3>
+                        <p><strong>用途：</strong>変更のコミット（メッセージ自動生成機能付き）</p>
+                        <p><strong>構文：</strong><code>/commit [メッセージ] [オプション]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 自動メッセージでコミット
+/commit
+
+# カスタムメッセージでコミット
+/commit "feat: add user authentication"
+
+# ステージ→コミットを一気に実行
+/commit --all "fix: resolve login issue"
+
+# 詳細なコミット（差分確認付き）
+/commit --interactive</code></pre>
+
+                    <h4>自動生成されるコミットメッセージ例</h4>
+                    <pre><code class="language-text">🔍 変更内容を分析しています...
+
+📝 提案されたコミットメッセージ:
+feat: implement user profile component
+
+詳細:
+- Add ProfileCard component with avatar display
+- Implement profile editing functionality  
+- Add responsive design for mobile devices
+- Update routing configuration
+
+このメッセージでコミットしますか？ (y/n/edit): </code></pre>
+
+                    <h3>/branch - ブランチ管理</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-code-branch"></i> /branch コマンド</h3>
+                        <p><strong>用途：</strong>Gitブランチの作成・切り替え・管理</p>
+                        <p><strong>構文：</strong><code>/branch [ブランチ名] [オプション]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># ブランチ一覧表示
+/branch
+
+# 新しいブランチを作成して切り替え
+/branch feature/user-dashboard
+
+# ブランチの切り替え
+/branch main
+/branch develop
+
+# ブランチの削除
+/branch --delete feature/old-feature
+
+# リモートブランチとの同期
+/branch --sync</code></pre>
+
+                    <h4>期待される出力</h4>
+                    <pre><code class="language-text">🌿 Git ブランチ管理
+
+現在のブランチ: * main
+
+ローカルブランチ:
+  main
+  develop
+  feature/user-auth
+* feature/user-dashboard
+
+リモートブランチ:
+  origin/main
+  origin/develop
+  origin/feature/user-auth
+
+📊 ブランチの状況:
+- main: origin/main より 2 commits 進んでいます
+- develop: origin/develop と同期済み
+- feature/user-auth: マージ準備完了</code></pre>
+
+                    <h3>/merge - ブランチマージ</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-compress-arrows-alt"></i> /merge コマンド</h3>
+                        <p><strong>用途：</strong>ブランチのマージ（コンフリクト解決支援付き）</p>
+                        <p><strong>構文：</strong><code>/merge [ブランチ名] [オプション]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 指定ブランチを現在のブランチにマージ
+/merge feature/user-auth
+
+# マージ前の差分確認
+/merge feature/user-auth --preview
+
+# Fast-forwardマージ
+/merge feature/user-auth --ff-only
+
+# Squashマージ
+/merge feature/user-auth --squash</code></pre>
+
+                    <h4>コンフリクト解決支援</h4>
+                    <p>マージ時にコンフリクトが発生した場合、Claude Codeが解決を支援します：</p>
+                    <pre><code class="language-text">⚠️  マージコンフリクトが検出されました
+
+コンフリクトファイル:
+- src/components/Header.tsx (3箇所)
+- package.json (1箇所)
+
+🤖 自動解決を試行しますか？
+- [y] 自動解決を実行
+- [m] 手動で解決
+- [a] マージを中止
+
+選択: y
+
+✅ 2/4 のコンフリクトを自動解決しました
+📝 残り2箇所は手動確認が必要です</code></pre>
+
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>コマンド</th>
+                                    <th>Git相当</th>
+                                    <th>特徴</th>
+                                    <th>難易度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>/git status</td>
+                                    <td>git status</td>
+                                    <td>見やすい表示</td>
+                                    <td>★☆☆☆☆</td>
+                                </tr>
+                                <tr>
+                                    <td>/commit</td>
+                                    <td>git commit</td>
+                                    <td>メッセージ自動生成</td>
+                                    <td>★★☆☆☆</td>
+                                </tr>
+                                <tr>
+                                    <td>/branch</td>
+                                    <td>git branch/checkout</td>
+                                    <td>統合的なブランチ管理</td>
+                                    <td>★★★☆☆</td>
+                                </tr>
+                                <tr>
+                                    <td>/merge</td>
+                                    <td>git merge</td>
+                                    <td>コンフリクト自動解決</td>
+                                    <td>★★★★☆</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 5 -->
+                <section id="section5">
+                    <h2>5. ファイル・プロジェクト操作系コマンド</h2>
+                    
+                    <p>ファイルの検索、編集、プロジェクト構造の操作など、開発に欠かせないファイル操作コマンドです。</p>
+
+                    <h3>/files - ファイル管理</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-folder-open"></i> /files コマンド</h3>
+                        <p><strong>用途：</strong>プロジェクト内のファイル一覧表示・管理</p>
+                        <p><strong>構文：</strong><code>/files [パターン] [オプション]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 全ファイル一覧
+/files
+
+# 特定の拡張子のファイル
+/files *.tsx
+/files *.css
+
+# ディレクトリ指定
+/files src/components/
+
+# サイズ・日付順で表示
+/files --sort size
+/files --sort date
+
+# 詳細情報付きで表示
+/files --details</code></pre>
+
+                    <h4>期待される出力</h4>
+                    <pre><code class="language-text">📁 プロジェクトファイル一覧
+
+src/
+├── components/
+│   ├── Header.tsx          2.1KB  (2時間前)
+│   ├── Footer.tsx          1.8KB  (1日前)
+│   └── UserProfile.tsx     3.4KB  (30分前)
+├── pages/
+│   ├── Home.tsx           4.2KB   (1日前)
+│   └── About.tsx          2.7KB   (3日前)
+├── styles/
+│   ├── globals.css        1.2KB   (2日前)
+│   └── components.css     2.8KB   (1時間前)
+└── utils/
+    └── helpers.ts         1.5KB   (1日前)
+
+📊 統計:
+- 総ファイル数: 47
+- 総サイズ: 234KB
+- 言語構成: TypeScript (68%), CSS (20%), JSON (12%)</code></pre>
+
+                    <h3>/search - ファイル内容検索</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-search"></i> /search コマンド</h3>
+                        <p><strong>用途：</strong>プロジェクト内のコード・テキスト検索</p>
+                        <p><strong>構文：</strong><code>/search [検索語] [オプション]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># テキスト検索
+/search "useState"
+/search "function handleClick"
+
+# 正規表現検索
+/search "const \w+=" --regex
+
+# ファイルタイプ指定
+/search "import" --type tsx
+/search "color:" --type css
+
+# 大文字小文字を区別しない
+/search "TODO" --ignore-case
+
+# 特定ディレクトリ内のみ検索
+/search "api" --in src/services/</code></pre>
+
+                    <h4>検索結果の例</h4>
+                    <pre><code class="language-text">🔍 検索結果: "useState" (12件)
+
+src/components/Header.tsx:
+  15: import React, { useState, useEffect } from 'react';
+  28: const [isOpen, setIsOpen] = useState(false);
+
+src/components/UserProfile.tsx:
+  8:  import { useState } from 'react';
+  18: const [user, setUser] = useState(null);
+  25: const [loading, setLoading] = useState(true);
+
+src/pages/Home.tsx:
+  12: const [posts, setPosts] = useState([]);
+
+📊 検索統計:
+- マッチしたファイル: 8
+- 総マッチ数: 12
+- 最も多いファイル: UserProfile.tsx (3件)</code></pre>
+
+                    <h3>/edit - ファイル編集</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-edit"></i> /edit コマンド</h3>
+                        <p><strong>用途：</strong>ファイルの編集・作成</p>
+                        <p><strong>構文：</strong><code>/edit [ファイル名] [オプション]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># ファイルを開いて編集
+/edit src/components/Header.tsx
+
+# 新しいファイルを作成
+/edit src/components/NewComponent.tsx --create
+
+# 特定の行数を指定して編集
+/edit app.py --line 25
+
+# バックアップを作成してから編集
+/edit important.ts --backup
+
+# 複数ファイルを一括編集
+/edit "src/**/*.tsx" --find "oldFunction" --replace "newFunction"</code></pre>
+
+                    <h4>対話的編集モード</h4>
+                    <pre><code class="language-text">📝 ファイル編集: src/components/Header.tsx
+
+現在の内容 (20行):
+1  import React from 'react';
+2  import './Header.css';
+3  
+4  const Header = () => {
+5    return (
+6      <header className="main-header">
+7        <h1>My App</h1>
+8      </header>
+9    );
+10 };
+
+編集コマンドを入力してください:
+- add [行数] [コード]: 指定行にコード追加
+- replace [行数] [新しいコード]: 行を置換  
+- delete [行数]: 行を削除
+- insert [行数] [コード]: 行を挿入
+- save: 保存して終了
+- quit: 保存せずに終了
+
+> add 7 <nav>ナビゲーション</nav></code></pre>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-list"></i>
+                            <h4>/files</h4>
+                            <p>プロジェクト構造の把握</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>/search</h4>
+                            <p>高速で精密なコード検索</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-pen"></i>
+                            <h4>/edit</h4>
+                            <p>AIアシスト付きファイル編集</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-folder-plus"></i>
+                            <h4>新規作成</h4>
+                            <p>テンプレートベースの作成</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6 -->
+                <section id="section6">
+                    <h2>6. 開発支援系コマンド</h2>
+                    
+                    <p>テスト実行、デバッグ支援、コード最適化、レビューなど、開発品質を向上させるためのコマンド群です。</p>
+
+                    <h3>/test - テスト実行</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-vial"></i> /test コマンド</h3>
+                        <p><strong>用途：</strong>テストの実行・作成・管理</p>
+                        <p><strong>構文：</strong><code>/test [テストファイル] [オプション]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 全テスト実行
+/test
+
+# 特定のテストファイル実行
+/test src/components/Header.test.tsx
+
+# ウォッチモードで実行
+/test --watch
+
+# カバレッジ付きで実行
+/test --coverage
+
+# 特定のテストケースのみ実行
+/test --grep "should render correctly"
+
+# 失敗したテストのみ再実行
+/test --retry-failed</code></pre>
+
+                    <h4>テスト結果の例</h4>
+                    <pre><code class="language-text">🧪 テスト実行中...
+
+✅ Header.test.tsx
+  ✓ should render correctly (15ms)
+  ✓ should handle click events (8ms)
+  ✓ should display navigation items (12ms)
+
+❌ UserProfile.test.tsx
+  ✓ should load user data (145ms)
+  ✗ should handle empty user data (23ms)
+    Expected: "No user data"
+    Received: undefined
+
+📊 テスト結果:
+- 実行: 12テスト
+- 成功: 11テスト  
+- 失敗: 1テスト
+- カバレッジ: 87%
+- 実行時間: 1.2秒
+
+💡 失敗したテストの修正提案:
+/debug UserProfile.test.tsx --fix</code></pre>
+
+                    <h3>/debug - デバッグ支援</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-bug"></i> /debug コマンド</h3>
+                        <p><strong>用途：</strong>エラーの分析・デバッグ支援</p>
+                        <p><strong>構文：</strong><code>/debug [ファイル名] [オプション]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># エラーログの分析
+/debug --analyze-error
+
+# 特定ファイルのデバッグ
+/debug src/utils/api.ts
+
+# パフォーマンス問題の調査
+/debug --performance
+
+# メモリリークの検出
+/debug --memory-leak
+
+# ブレークポイントの提案
+/debug --suggest-breakpoints src/components/Form.tsx</code></pre>
+
+                    <h4>デバッグ分析の例</h4>
+                    <pre><code class="language-text">🐛 デバッグ分析: src/utils/api.ts
+
+検出された問題:
+1. ❌ 未処理のPromise rejection (行32)
+   → try-catchブロックの追加を推奨
+
+2. ⚠️  潜在的なメモリリーク (行45-52)
+   → イベントリスナーのクリーンアップが不十分
+
+3. 🐌 パフォーマンス問題 (行78)
+   → 不要な配列再作成が発生
+
+💡 修正提案:
+1. エラーハンドリングの改善
+2. cleanup関数の追加
+3. useMemoの使用を検討
+
+🔧 自動修正を実行しますか？ (y/n): </code></pre>
+
+                    <h3>/optimize - コード最適化</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-tachometer-alt"></i> /optimize コマンド</h3>
+                        <p><strong>用途：</strong>コードの最適化提案・実行</p>
+                        <p><strong>構文：</strong><code>/optimize [ファイル名] [オプション]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># プロジェクト全体の最適化分析
+/optimize
+
+# 特定ファイルの最適化
+/optimize src/components/Dashboard.tsx
+
+# パフォーマンス最適化に特化
+/optimize --performance
+
+# バンドルサイズの最適化
+/optimize --bundle-size
+
+# SEO最適化の提案
+/optimize --seo</code></pre>
+
+                    <h3>/review - コードレビュー</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-eye"></i> /review コマンド</h3>
+                        <p><strong>用途：</strong>コードレビューの実行</p>
+                        <p><strong>構文：</strong><code>/review [ファイル名] [オプション]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 変更されたファイルをレビュー
+/review
+
+# 特定ファイルのレビュー
+/review src/hooks/useAuth.ts
+
+# セキュリティに特化したレビュー
+/review --security
+
+# アクセシビリティレビュー  
+/review --accessibility
+
+# 詳細なレビューレポート
+/review --detailed</code></pre>
+
+                    <h4>レビュー結果の例</h4>
+                    <pre><code class="language-text">👁️  コードレビュー: src/hooks/useAuth.ts
+
+🔍 分析結果:
+
+✅ 良い点:
+- TypeScript型定義が適切
+- エラーハンドリングが充実
+- 単一責任の原則に従っている
+
+⚠️  改善提案:
+1. 【重要度: 高】セキュリティ
+   - トークンをlocalStorageに保存 (行23)
+   → より安全なhttpOnlyクッキーを推奨
+
+2. 【重要度: 中】パフォーマンス
+   - useEffect内の依存配列が不完全 (行45)
+   → exhaustive-depsルールに従って修正
+
+3. 【重要度: 低】可読性
+   - 変数名'u'が不明確 (行67)
+   → 'currentUser'など説明的な名前を推奨
+
+📊 スコア:
+- セキュリティ: 7/10
+- パフォーマンス: 8/10  
+- 可読性: 9/10
+- 保守性: 8/10
+
+💡 今すぐ修正しますか？ /review --fix</code></pre>
+
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>コマンド</th>
+                                    <th>対象</th>
+                                    <th>自動修正</th>
+                                    <th>レポート</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>/test</td>
+                                    <td>テストコード</td>
+                                    <td>一部対応</td>
+                                    <td>詳細</td>
+                                </tr>
+                                <tr>
+                                    <td>/debug</td>
+                                    <td>エラー・バグ</td>
+                                    <td>対応</td>
+                                    <td>詳細</td>
+                                </tr>
+                                <tr>
+                                    <td>/optimize</td>
+                                    <td>パフォーマンス</td>
+                                    <td>対応</td>
+                                    <td>詳細</td>
+                                </tr>
+                                <tr>
+                                    <td>/review</td>
+                                    <td>コード品質全般</td>
+                                    <td>対応</td>
+                                    <td>詳細</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 7 -->
+                <section id="section7">
+                    <h2>7. 外部連携系コマンド</h2>
+                    
+                    <p>GitHub、CI/CD、デプロイサービスなどの外部サービスとの連携を行うコマンド群です。</p>
+
+                    <h3>/github - GitHub連携</h3>
+                    <div class="info-box">
+                        <h3><i class="fab fa-github"></i> /github コマンド</h3>
+                        <p><strong>用途：</strong>GitHubとの連携・操作</p>
+                        <p><strong>構文：</strong><code>/github [サブコマンド] [オプション]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># リポジトリ情報の表示
+/github info
+
+# Issue一覧表示
+/github issues
+/github issues --state open
+/github issues --assignee me
+
+# Pull Request作成
+/github pr create "feat: add user dashboard"
+/github pr create --draft
+
+# Pull Request一覧
+/github pr list
+/github pr list --author me
+
+# リリース作成
+/github release create v1.0.0
+/github release create v1.0.0 --prerelease</code></pre>
+
+                    <h4>GitHub連携の例</h4>
+                    <pre><code class="language-text">🐙 GitHub連携
+
+📁 リポジトリ情報:
+- 名前: my-awesome-app
+- オーナー: username
+- ブランチ: 3 (main, develop, feature/dashboard)
+- Stars: 42 ⭐
+- Forks: 7 🍴
+- Issues: 3 open, 12 closed
+
+📋 最近のIssue:
+#15 [bug] Login form validation not working
+#14 [feature] Add dark mode support  
+#13 [docs] Update README with new features
+
+🔀 Pull Request:
+#12 feat: implement user authentication (review required)
+#11 fix: resolve navbar responsive issues (approved)
+
+💡 次のアクション:
+- 未解決Issue: 3件
+- レビュー待ちPR: 1件
+- デプロイ可能なコミット: 2件</code></pre>
+
+                    <h3>/deploy - デプロイ管理</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-rocket"></i> /deploy コマンド</h3>
+                        <p><strong>用途：</strong>アプリケーションのデプロイ</p>
+                        <p><strong>構文：</strong><code>/deploy [環境] [オプション]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 本番環境にデプロイ
+/deploy production
+
+# ステージング環境にデプロイ
+/deploy staging
+
+# デプロイ状況の確認
+/deploy status
+
+# ロールバック
+/deploy rollback
+
+# カスタム環境にデプロイ
+/deploy --to vercel
+/deploy --to netlify
+/deploy --to heroku</code></pre>
+
+                    <h4>デプロイ結果の例</h4>
+                    <pre><code class="language-text">🚀 デプロイ実行中...
+
+📦 ビルド準備:
+✅ 依存関係のインストール
+✅ TypeScriptコンパイル
+✅ テスト実行 (12/12 passed)
+✅ バンドル作成 (2.1MB → 890KB)
+
+🌐 デプロイ実行:
+✅ ファイルアップロード (47 files)
+✅ CDN キャッシュクリア
+✅ DNS 更新
+✅ SSL証明書更新
+
+📈 デプロイ完了:
+- URL: https://my-app.vercel.app
+- デプロイ時間: 2分34秒
+- 前回からの差分: +15 files, -3 files
+- バンドルサイズ: 890KB (前回比 -12%)
+
+📊 パフォーマンス:
+- First Contentful Paint: 1.2s
+- Largest Contentful Paint: 2.1s
+- Cumulative Layout Shift: 0.08</code></pre>
+
+                    <h3>/install-github-app - GitHub App設定</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-download"></i> /install-github-app コマンド</h3>
+                        <p><strong>用途：</strong>Claude Code GitHub Appのインストール</p>
+                        <p><strong>構文：</strong><code>/install-github-app [リポジトリ]</code></p>
+                    </div>
+
+                    <h4>使用例</h4>
+                    <pre><code class="language-bash"># 現在のリポジトリにインストール
+/install-github-app
+
+# 特定のリポジトリにインストール
+/install-github-app username/repository
+
+# 組織全体にインストール
+/install-github-app --org mycompany
+
+# インストール状況の確認
+/install-github-app --status</code></pre>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fab fa-github"></i>
+                            <h4>GitHub統合</h4>
+                            <p>Issues、PR、リリース管理</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>自動デプロイ</h4>
+                            <p>複数プラットフォーム対応</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>デプロイ分析</h4>
+                            <p>パフォーマンス測定</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-sync-alt"></i>
+                            <h4>CI/CD連携</h4>
+                            <p>継続的インテグレーション</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 8 -->
+                <section id="section8">
+                    <h2>8. カスタムコマンド</h2>
+                    
+                    <p>独自のワークフローに合わせて、カスタムコマンドを作成・管理できます。よく使う操作の組み合わせを自動化しましょう。</p>
+
+                    <h3>カスタムコマンドの基本概念</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-magic"></i> カスタムコマンドとは</h3>
+                        <ul>
+                            <li><strong>自動化</strong>：繰り返し作業を一つのコマンドにまとめる</li>
+                            <li><strong>チーム共有</strong>：プロジェクト固有のワークフローを共有</li>
+                            <li><strong>設定ファイル</strong>：<code>.claude/commands/</code>ディレクトリで管理</li>
+                            <li><strong>柔軟性</strong>：JavaScript/TypeScriptで高度なロジックも実装可能</li>
+                        </ul>
+                    </div>
+
+                    <h3>.claude/commands ディレクトリ構造</h3>
+                    <pre><code class="language-bash">.claude/
+├── commands/
+│   ├── setup.js          # /setup コマンド
+│   ├── deploy-all.js     # /deploy-all コマンド
+│   ├── daily-check.js    # /daily-check コマンド
+│   └── team/
+│       ├── standup.js    # /standup コマンド
+│       └── review.js     # /review-team コマンド
+├── config.json           # グローバル設定
+└── templates/            # コマンドテンプレート</code></pre>
+
+                    <h3>シンプルなカスタムコマンドの作成</h3>
+                    <p><code>.claude/commands/setup.js</code> の例：</p>
+                    <pre><code class="language-javascript">// /setup コマンドの定義
+module.exports = {
+  name: 'setup',
+  description: 'プロジェクトの初期セットアップを実行',
+  usage: '/setup [--with-deps]',
+  
+  async execute(context, args) {
+    const { claude, project, logger } = context;
+    const withDeps = args.includes('--with-deps');
+    
+    logger.info('🚀 プロジェクトセットアップを開始します...');
+    
+    // Git初期化
+    await claude.git.init();
+    logger.success('✅ Git リポジトリを初期化しました');
+    
+    // package.json がある場合は依存関係をインストール
+    if (withDeps && project.hasFile('package.json')) {
+      await claude.run('npm install');
+      logger.success('✅ 依存関係をインストールしました');
+    }
+    
+    // 基本的なディレクトリ構造を作成
+    const dirs = ['src', 'tests', 'docs'];
+    for (const dir of dirs) {
+      await project.createDirectory(dir);
+    }
+    logger.success('✅ ディレクトリ構造を作成しました');
+    
+    // README.md を作成
+    if (!project.hasFile('README.md')) {
+      await project.createFile('README.md', `# ${project.name}\n\nプロジェクトの説明をここに記載してください。`);
+      logger.success('✅ README.md を作成しました');
+    }
+    
+    logger.info('🎉 セットアップが完了しました！');
+  }
+};</code></pre>
+
+                    <h3>高度なカスタムコマンドの例</h3>
+                    <p><code>.claude/commands/deploy-all.js</code> の例：</p>
+                    <pre><code class="language-javascript">// /deploy-all コマンド - 複数環境への一括デプロイ
+module.exports = {
+  name: 'deploy-all',
+  description: '全環境に順次デプロイを実行',
+  usage: '/deploy-all [--skip-tests] [--environments env1,env2]',
+  
+  options: [
+    { name: '--skip-tests', description: 'テストをスキップ' },
+    { name: '--environments', description: '対象環境を指定（カンマ区切り）' }
+  ],
+  
+  async execute(context, args) {
+    const { claude, project, logger, config } = context;
+    
+    // オプション解析
+    const skipTests = args.includes('--skip-tests');
+    const envArg = args.find(arg => arg.startsWith('--environments='));
+    const environments = envArg 
+      ? envArg.split('=')[1].split(',')
+      : ['staging', 'production'];
+    
+    logger.info(`🚀 ${environments.join(', ')} 環境へのデプロイを開始します`);
+    
+    // テスト実行（スキップオプションがない場合）
+    if (!skipTests) {
+      logger.info('🧪 テストを実行中...');
+      const testResult = await claude.test();
+      if (!testResult.success) {
+        logger.error('❌ テストが失敗しました。デプロイを中止します。');
+        return;
+      }
+      logger.success('✅ 全テストが成功しました');
+    }
+    
+    // 各環境に順次デプロイ
+    for (const env of environments) {
+      try {
+        logger.info(`📦 ${env} 環境にデプロイ中...`);
+        
+        // 環境固有の前処理
+        if (env === 'production') {
+          await claude.git.tag(`release-${new Date().getTime()}`);
+        }
+        
+        // デプロイ実行
+        const deployResult = await claude.deploy(env);
+        
+        if (deployResult.success) {
+          logger.success(`✅ ${env} 環境のデプロイが完了しました`);
+          logger.info(`   URL: ${deployResult.url}`);
+        } else {
+          logger.error(`❌ ${env} 環境のデプロイが失敗しました`);
+          break; // 失敗した場合は後続の環境のデプロイを停止
+        }
+        
+        // 次の環境デプロイ前に待機
+        if (environments.indexOf(env) < environments.length - 1) {
+          logger.info('⏳ 次の環境デプロイまで30秒待機...');
+          await new Promise(resolve => setTimeout(resolve, 30000));
+        }
+        
+      } catch (error) {
+        logger.error(`❌ ${env} 環境のデプロイでエラーが発生しました: ${error.message}`);
+        break;
+      }
+    }
+    
+    logger.info('🎉 全ての環境へのデプロイが完了しました！');
+  }
+};</code></pre>
+
+                    <h3>コマンドの登録と使用</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h3>コマンドファイル作成</h3>
+                                <p><code>.claude/commands/</code>ディレクトリにJSファイルを作成</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h3>コマンド読み込み</h3>
+                                <p>Claude Codeが自動的にコマンドを検出・読み込み</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h3>使用開始</h3>
+                                <p><code>/コマンド名</code>で即座に使用可能</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>コマンドテンプレート</h3>
+                    <p>新しいカスタムコマンドを作成する際のテンプレート：</p>
+                    <pre><code class="language-javascript">// カスタムコマンドテンプレート
+module.exports = {
+  // コマンド名（必須）
+  name: 'my-command',
+  
+  // コマンドの説明（必須）
+  description: 'カスタムコマンドの説明',
+  
+  // 使用方法の例（任意）
+  usage: '/my-command [options]',
+  
+  // オプションの説明（任意）
+  options: [
+    { name: '--option1', description: 'オプション1の説明' },
+    { name: '--option2', description: 'オプション2の説明' }
+  ],
+  
+  // コマンド実行関数（必須）
+  async execute(context, args) {
+    const { claude, project, logger, config } = context;
+    
+    // コマンドのロジックをここに実装
+    logger.info('カスタムコマンドを実行中...');
+    
+    // Claude Code APIの使用例
+    await claude.files.create('example.txt', 'Hello World');
+    
+    logger.success('カスタムコマンドが完了しました！');
+  },
+  
+  // コマンドの事前チェック（任意）
+  async validate(context, args) {
+    // 実行前の検証ロジック
+    return true; // true で実行許可、false で実行停止
+  }
+};</code></pre>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-lightbulb"></i> カスタムコマンド作成のベストプラクティス</h3>
+                        <ul>
+                            <li><strong>分かりやすい名前</strong>：コマンドの目的が明確に分かる名前を付ける</li>
+                            <li><strong>詳細な説明</strong>：usage と options で使い方を明確に記載</li>
+                            <li><strong>エラーハンドリング</strong>：try-catch でエラーを適切に処理</li>
+                            <li><strong>ログ出力</strong>：進行状況を logger で出力して透明性を保つ</li>
+                            <li><strong>バリデーション</strong>：事前チェックで不正な実行を防ぐ</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 9 -->
+                <section id="section9">
+                    <h2>9. コマンドの組み合わせ技</h2>
+                    
+                    <p>複数のスラッシュコマンドを組み合わせることで、より効率的な開発ワークフローを構築できます。よく使われる組み合わせパターンをご紹介します。</p>
+
+                    <h3>典型的なワークフロー例</h3>
+
+                    <h4>🚀 新機能開発ワークフロー</h4>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h3>プロジェクト確認</h3>
+                                <pre><code class="language-bash">/status
+/git status</code></pre>
+                                <p>現在の状況を把握してから作業開始</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h3>新ブランチ作成</h3>
+                                <pre><code class="language-bash">/branch feature/user-settings
+/git pull origin main</code></pre>
+                                <p>最新の main ブランチから機能ブランチを作成</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h3>開発とテスト</h3>
+                                <pre><code class="language-bash">/edit src/components/UserSettings.tsx --create
+/test --watch
+/debug --analyze-error</code></pre>
+                                <p>ファイル作成、テスト駆動開発、エラー解決</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div>
+                                <h3>品質チェック</h3>
+                                <pre><code class="language-bash">/review --security
+/optimize --performance
+/test --coverage</code></pre>
+                                <p>コード品質とパフォーマンスの最終確認</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div>
+                                <h3>コミット&プルリク</h3>
+                                <pre><code class="language-bash">/commit
+/github pr create "feat: add user settings page"</code></pre>
+                                <p>変更をコミットしてPull Requestを作成</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>🐛 バグ修正ワークフロー</h4>
+                    <div class="code-comparison">
+                        <div class="code-before">
+                            <h4>問題の特定</h4>
+                            <pre><code class="language-bash">/search "error" --type log
+/debug --analyze-error
+/files --modified-today</code></pre>
+                        </div>
+                        <div class="code-after">
+                            <h4>修正と確認</h4>
+                            <pre><code class="language-bash">/edit src/buggy-file.ts
+/test --retry-failed
+/commit "fix: resolve login timeout issue"</code></pre>
+                        </div>
+                    </div>
+
+                    <h4>🚀 リリース準備ワークフロー</h4>
+                    <pre><code class="language-bash"># 1. 全体的な品質チェック
+/test --coverage
+/review --detailed
+/optimize
+
+# 2. リリースブランチ準備
+/branch release/v1.2.0
+/merge develop
+
+# 3. 最終確認とデプロイ
+/deploy staging
+/github release create v1.2.0 --prerelease
+
+# 4. 本番リリース（ステージング確認後）
+/deploy production
+/github release publish v1.2.0</code></pre>
+
+                    <h3>効率的な組み合わせパターン</h3>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-search"></i>
+                            <h4>調査パターン</h4>
+                            <pre><code class="language-bash">/status
+/files --recent
+/search "TODO"
+/git log --oneline</code></pre>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-tools"></i>
+                            <h4>品質改善パターン</h4>
+                            <pre><code class="language-bash">/test --coverage
+/review --security  
+/optimize --bundle-size
+/commit</code></pre>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-rocket"></i>
+                            <h4>デプロイパターン</h4>
+                            <pre><code class="language-bash">/test
+/review
+/commit
+/deploy staging
+/deploy production</code></pre>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-sync"></i>
+                            <h4>同期パターン</h4>
+                            <pre><code class="language-bash">/git pull
+/branch main
+/merge feature/xyz
+/github pr merge</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>チームコラボレーション</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-users"></i> チーム開発での活用例</h3>
+                        
+                        <h4>朝の作業開始時</h4>
+                        <pre><code class="language-bash">/status
+/git pull origin main
+/github issues --assignee me
+/github pr list --review-requested</code></pre>
+                        
+                        <h4>レビュー依頼時</h4>
+                        <pre><code class="language-bash">/test --coverage
+/review --detailed
+/commit "feat: implement new dashboard"
+/github pr create --reviewers @team/frontend</code></pre>
+                        
+                        <h4>終業時のクリーンアップ</h4>
+                        <pre><code class="language-bash">/git status
+/commit "wip: working on user profile"
+/github pr update --draft</code></pre>
+                    </div>
+
+                    <h3>条件分岐を含む高度な組み合わせ</h3>
+                    <p>カスタムコマンドで条件分岐を含む複雑なワークフローも作成できます：</p>
+                    <pre><code class="language-javascript">// .claude/commands/smart-deploy.js
+module.exports = {
+  name: 'smart-deploy',
+  description: '状況に応じて最適なデプロイ戦略を選択',
+  
+  async execute(context) {
+    const { claude, logger } = context;
+    
+    // 1. 現在の状況を分析
+    const status = await claude.status();
+    const gitStatus = await claude.git.status();
+    
+    // 2. 未コミットの変更がある場合
+    if (gitStatus.modified.length > 0) {
+      logger.warn('未コミットの変更があります');
+      
+      // テストが通る場合のみ自動コミット
+      const testResult = await claude.test();
+      if (testResult.success) {
+        await claude.commit();
+        logger.success('変更を自動コミットしました');
+      } else {
+        logger.error('テストが失敗しているためデプロイを中止します');
+        return;
+      }
+    }
+    
+    // 3. ブランチに応じてデプロイ戦略を決定
+    const currentBranch = gitStatus.currentBranch;
+    
+    if (currentBranch === 'main') {
+      // mainブランチは本番デプロイ
+      await claude.deploy('production');
+    } else if (currentBranch.startsWith('release/')) {
+      // releaseブランチはステージングデプロイ
+      await claude.deploy('staging');
+    } else {
+      // その他は開発環境デプロイ
+      await claude.deploy('development');
+    }
+    
+    logger.success('スマートデプロイが完了しました！');
+  }
+};</code></pre>
+                </section>
+
+                <!-- Section 10 -->
+                <section id="section10">
+                    <h2>10. よく使うコマンドランキング</h2>
+                    
+                    <p>実際の開発現場でよく使われるコマンドを、使用頻度と実用度でランキング化しました。効率的な学習の参考にしてください。</p>
+
+                    <h3>使用頻度ランキング TOP 10</h3>
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>順位</th>
+                                    <th>コマンド</th>
+                                    <th>使用頻度</th>
+                                    <th>主な用途</th>
+                                    <th>習得優先度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>/help</td>
+                                    <td>★★★★★</td>
+                                    <td>コマンド確認</td>
+                                    <td>★★★★★</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>/status</td>
+                                    <td>★★★★★</td>
+                                    <td>状況確認</td>
+                                    <td>★★★★★</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>/commit</td>
+                                    <td>★★★★★</td>
+                                    <td>変更のコミット</td>
+                                    <td>★★★★★</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>/test</td>
+                                    <td>★★★★☆</td>
+                                    <td>テスト実行</td>
+                                    <td>★★★★☆</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>/search</td>
+                                    <td>★★★★☆</td>
+                                    <td>コード検索</td>
+                                    <td>★★★★☆</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>/files</td>
+                                    <td>★★★☆☆</td>
+                                    <td>ファイル管理</td>
+                                    <td>★★★☆☆</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>/git</td>
+                                    <td>★★★☆☆</td>
+                                    <td>Git操作</td>
+                                    <td>★★★★☆</td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>/edit</td>
+                                    <td>★★★☆☆</td>
+                                    <td>ファイル編集</td>
+                                    <td>★★★☆☆</td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td>/review</td>
+                                    <td>★★☆☆☆</td>
+                                    <td>コードレビュー</td>
+                                    <td>★★★☆☆</td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td>/debug</td>
+                                    <td>★★☆☆☆</td>
+                                    <td>エラー解決</td>
+                                    <td>★★★☆☆</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>開発フェーズ別おすすめコマンド</h3>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-play"></i>
+                            <h4>プロジェクト開始時</h4>
+                            <ol>
+                                <li>/init</li>
+                                <li>/status</li>
+                                <li>/help</li>
+                                <li>/settings</li>
+                            </ol>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-code"></i>
+                            <h4>開発中</h4>
+                            <ol>
+                                <li>/search</li>
+                                <li>/edit</li>
+                                <li>/test</li>
+                                <li>/debug</li>
+                            </ol>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-check"></i>
+                            <h4>品質管理</h4>
+                            <ol>
+                                <li>/review</li>
+                                <li>/optimize</li>
+                                <li>/test --coverage</li>
+                                <li>/git status</li>
+                            </ol>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-rocket"></i>
+                            <h4>リリース時</h4>
+                            <ol>
+                                <li>/commit</li>
+                                <li>/github</li>
+                                <li>/deploy</li>
+                                <li>/usage</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <h3>レベル別学習順序</h3>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">初級</div>
+                            <div>
+                                <h3>まず覚えるべき5つ</h3>
+                                <ul>
+                                    <li><code>/help</code> - ヘルプ参照</li>
+                                    <li><code>/status</code> - 状況確認</li>
+                                    <li><code>/init</code> - プロジェクト初期化</li>
+                                    <li><code>/files</code> - ファイル一覧</li>
+                                    <li><code>/search</code> - コード検索</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">中級</div>
+                            <div>
+                                <h3>開発効率を上げる7つ</h3>
+                                <ul>
+                                    <li><code>/edit</code> - ファイル編集</li>
+                                    <li><code>/test</code> - テスト実行</li>
+                                    <li><code>/commit</code> - コミット作成</li>
+                                    <li><code>/git</code> - Git操作</li>
+                                    <li><code>/debug</code> - デバッグ支援</li>
+                                    <li><code>/review</code> - コードレビュー</li>
+                                    <li><code>/branch</code> - ブランチ管理</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">上級</div>
+                            <div>
+                                <h3>プロ仕様の8つ</h3>
+                                <ul>
+                                    <li><code>/optimize</code> - コード最適化</li>
+                                    <li><code>/github</code> - GitHub連携</li>
+                                    <li><code>/deploy</code> - デプロイ管理</li>
+                                    <li><code>/merge</code> - ブランチマージ</li>
+                                    <li><code>/model</code> - AIモデル管理</li>
+                                    <li><code>/usage</code> - 使用量確認</li>
+                                    <li><code>/settings</code> - 設定管理</li>
+                                    <li>カスタムコマンド作成</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>実用度分析</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-chart-pie"></i> コマンド別実用度</h3>
+                        
+                        <h4>🏆 高実用度（業務効率に直結）</h4>
+                        <ul>
+                            <li><strong>/commit</strong> - 50%の時間短縮効果</li>
+                            <li><strong>/test</strong> - バグ検出率30%向上</li>
+                            <li><strong>/review</strong> - コード品質20%向上</li>
+                            <li><strong>/search</strong> - 調査時間70%短縮</li>
+                        </ul>
+
+                        <h4>🥈 中実用度（特定場面で効果的）</h4>
+                        <ul>
+                            <li><strong>/debug</strong> - 問題解決時に威力発揮</li>
+                            <li><strong>/optimize</strong> - パフォーマンス改善時に重要</li>
+                            <li><strong>/github</strong> - チーム開発で必須</li>
+                            <li><strong>/deploy</strong> - リリース作業の自動化</li>
+                        </ul>
+
+                        <h4>🥉 低実用度（補助的な用途）</h4>
+                        <ul>
+                            <li><strong>/usage</strong> - コスト管理時のみ</li>
+                            <li><strong>/model</strong> - 設定変更時のみ</li>
+                            <li><strong>/clear</strong> - トラブル時のリセット用</li>
+                        </ul>
+                    </div>
+
+                    <h3>コマンド習得のコツ</h3>
+                    <div class="pros-cons-grid">
+                        <div class="pros">
+                            <h3><i class="fas fa-lightbulb"></i> 効率的な学習方法</h3>
+                            <ul>
+                                <li><strong>日常作業から</strong>：よく行う作業のコマンドから覚える</li>
+                                <li><strong>ヘルプ活用</strong>：<code>/help コマンド名</code>で詳細確認</li>
+                                <li><strong>段階的習得</strong>：基本→応用の順序で学習</li>
+                                <li><strong>実践重視</strong>：実際のプロジェクトで使いながら覚える</li>
+                                <li><strong>組み合わせ練習</strong>：複数コマンドの連携に慣れる</li>
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h3><i class="fas fa-exclamation-triangle"></i> 避けるべき学習法</h3>
+                            <ul>
+                                <li><strong>全暗記</strong>：全コマンドを一度に覚えようとする</li>
+                                <li><strong>理論先行</strong>：使わずにマニュアルだけ読む</li>
+                                <li><strong>高度なものから</strong>：基本を飛ばして応用に行く</li>
+                                <li><strong>一人で完結</strong>：チームでの使い方を考えない</li>
+                                <li><strong>カスタム依存</strong>：基本コマンドを覚えずカスタムに頼る</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-trophy"></i> まとめ</h3>
+                        <p>Claude Codeのスラッシュコマンドは、開発者の生産性を大幅に向上させる強力なツールです。まずは基本的なコマンドから始めて、徐々に高度な機能や組み合わせ技をマスターしていきましょう。</p>
+                        <p>最も重要なのは、<code>/help</code>コマンドを活用して、必要な時に必要な情報を即座に得られるようになることです。これにより、全てのコマンドを暗記する必要がなくなり、より柔軟で効率的な開発が可能になります。</p>
+                    </div>
+                </section>
+
+                <!-- Article Footer -->
+                <footer class="article-footer">
+                    <!-- Share Section -->
+                    <div class="article-share">
+                        <h3>この記事を共有</h3>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn twitter">
+                                <i class="fab fa-twitter"></i>
+                                Twitter
+                            </a>
+                            <a href="#" class="share-btn facebook">
+                                <i class="fab fa-facebook-f"></i>
+                                Facebook
+                            </a>
+                            <a href="#" class="share-btn hatena">
+                                <i class="fas fa-bookmark"></i>
+                                はてな
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Author -->
+                    <div class="article-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Claude Code Guide 編集部</h4>
+                            <p>Claude Codeの全機能を詳細に調査し、実際の開発現場での活用方法を研究しています。初心者から上級者まで、それぞれのレベルに応じた実用的な情報をお届けします。</p>
+                        </div>
+                    </div>
+
+                    <!-- Related Articles -->
+                    <div class="related-articles">
+                        <h3>関連記事</h3>
+                        <div class="related-grid">
+                            <a href="installation-guide.html" class="related-card">
+                                <h4>【完全ガイド】Claude Codeのインストールから初期設定まで</h4>
+                                <p>環境別の詳細なセットアップ手順</p>
+                            </a>
+                            <a href="first-project-guide.html" class="related-card">
+                                <h4>【初心者向け】はじめてのClaude Code - プロジェクト作成からコミットまで</h4>
+                                <p>Claude Code初心者向けの実践ガイド</p>
+                            </a>
+                            <a href="#" class="related-card">
+                                <h4>【応用編】Claude Codeでチーム開発を効率化する方法</h4>
+                                <p>複数人での開発プロジェクトでの活用術</p>
+                            </a>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>カテゴリー</h4>
+                <ul>
+                    <li><a href="#">入門編</a></li>
+                    <li><a href="#">基本操作編</a></li>
+                    <li><a href="#">実践編</a></li>
+                    <li><a href="#">応用編</a></li>
+                    <li><a href="#">Tips & Tricks</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>人気記事</h4>
+                <ul>
+                    <li><a href="what-is-claude-code.html">Claude Codeとは？</a></li>
+                    <li><a href="installation-guide.html">インストールガイド</a></li>
+                    <li><a href="first-project-guide.html">はじめてのプロジェクト</a></li>
+                    <li><a href="website-development-experience.html">開発体験レポート</a></li>
+                    <li><a href="all-slash-commands-guide.html">全スラッシュコマンド解説</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>リソース</h4>
+                <ul>
+                    <li><a href="#">公式ドキュメント</a></li>
+                    <li><a href="#">サンプルコード</a></li>
+                    <li><a href="#">テンプレート集</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">用語集</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>フォロー</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="Qiita"><i class="fas fa-external-link-alt"></i></a>
+                    <a href="#" aria-label="Zenn"><i class="fas fa-book"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Claude Code完全ガイド. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

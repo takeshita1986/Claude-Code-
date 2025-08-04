@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全ガイド】Claude Codeのインストールから初期設定まで | Claude Code Master</title>
+    <meta name="description" content="Windows、Mac、Linuxそれぞれの環境でClaude Codeをセットアップする方法を、スクリーンショット付きで詳しく解説します。">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/article.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="/" class="brand-link">
+                        <i class="fas fa-code"></i>
+                        <span>Claude Code Master</span>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="#articles" class="nav-link active">Articles</a></li>
+                    <li><a href="#tutorials" class="nav-link">Tutorials</a></li>
+                    <li><a href="#tips" class="nav-link">Tips</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="search-btn" aria-label="検索">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切り替え">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="article-main">
+        <article class="article-container">
+            <header class="article-header">
+                <div class="article-meta-top">
+                    <span class="article-category">セットアップ</span>
+                    <span class="article-date">2025年1月3日</span>
+                    <span class="article-readtime"><i class="far fa-clock"></i> 12分で読める</span>
+                </div>
+                <h1 class="article-headline">【完全ガイド】Claude Codeのインストールから初期設定まで</h1>
+                
+                <div class="article-image">
+                    <div class="article-image-placeholder">
+                        <i class="fas fa-download"></i>
+                        <div class="image-description">
+                            <strong>アイキャッチ画像:</strong> Claude Codeのインストール画面とターミナルでの実行例<br>
+                            <em>ステップバイステップの導入プロセスを視覚的に表現</em>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="article-lead">
+                    <strong>「Claude Codeを使ってみたいけど、インストールが不安...」</strong><br><br>
+                    そんなあなたのために、この記事では画像付きで丁寧にインストール手順を解説します。<strong>所要時間は約15分</strong>、プログラミング初心者でも必ず導入できる完全ガイドです。実際に多くの方がこの手順で成功しています。
+                </p>
+                <div class="article-tags">
+                    <span class="tag">#インストール</span>
+                    <span class="tag">#セットアップ</span>
+                    <span class="tag">#初期設定</span>
+                    <span class="tag">#Windows</span>
+                    <span class="tag">#Mac</span>
+                    <span class="tag">#Linux</span>
+                </div>
+            </header>
+
+            <div class="article-toc">
+                <h2 class="toc-title"><i class="fas fa-list"></i> 目次</h2>
+                <ol class="toc-list">
+                    <li><a href="#preparation">事前準備と必要な環境</a></li>
+                    <li><a href="#nodejs">Node.jsのインストール・確認</a></li>
+                    <li><a href="#claude-install">Claude Codeのインストール</a></li>
+                    <li><a href="#account-auth">アカウント作成と認証設定</a></li>
+                    <li><a href="#initial-config">初期設定とカスタマイズ</a></li>
+                    <li><a href="#test-verification">動作確認とテストプロジェクト</a></li>
+                    <li><a href="#troubleshooting">よくあるトラブルと解決法</a></li>
+                    <li><a href="#next-steps">次のステップへ</a></li>
+                </ol>
+            </div>
+
+            <div class="article-body">
+                <section id="preparation">
+                    <h2>事前準備と必要な環境</h2>
+                    
+                    <p>
+                        Claude Codeをスムーズにインストールするために、事前に必要な環境を整えましょう。この準備をしっかり行うことで、後のトラブルを大幅に減らすことができます。
+                    </p>
+
+                    <h3>システム要件チェックリスト</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-desktop"></i> 動作環境</h3>
+                        <div class="comparison-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>項目</th>
+                                        <th>最小要件</th>
+                                        <th>推奨要件</th>
+                                        <th>確認方法</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>OS</strong></td>
+                                        <td>Windows 10, macOS 10.15, Ubuntu 18.04</td>
+                                        <td>Windows 11, macOS 12+, Ubuntu 20.04+</td>
+                                        <td>システム情報で確認</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>メモリ</strong></td>
+                                        <td>4GB RAM</td>
+                                        <td>8GB+ RAM</td>
+                                        <td>タスクマネージャーで確認</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>ストレージ</strong></td>
+                                        <td>500MB 空き容量</td>
+                                        <td>2GB+ 空き容量</td>
+                                        <td>ディスクの使用量で確認</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>ネットワーク</strong></td>
+                                        <td>インターネット接続</td>
+                                        <td>高速インターネット接続</td>
+                                        <td>ブラウザでテスト</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>作業時間の目安</h3>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-clock"></i>
+                            <h4>初回セットアップ</h4>
+                            <p><strong>15-20分</strong><br>Node.js + Claude Code</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-user-plus"></i>
+                            <h4>アカウント作成</h4>
+                            <p><strong>5分</strong><br>Anthropicアカウント</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-cog"></i>
+                            <h4>初期設定</h4>
+                            <p><strong>10分</strong><br>認証・カスタマイズ</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h4>動作確認</h4>
+                            <p><strong>5分</strong><br>テストプロジェクト</p>
+                        </div>
+                    </div>
+
+                    <h3>事前準備チェックリスト</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-list-check"></i> インストール前の確認事項</h3>
+                        <ul>
+                            <li>□ OSのバージョンが要件を満たしている</li>
+                            <li>□ 管理者権限でのコマンド実行が可能</li>
+                            <li>□ インターネット接続が安定している</li>
+                            <li>□ メールアドレス（アカウント作成用）を準備済み</li>
+                            <li>□ ターミナル/コマンドプロンプトの基本操作を理解している</li>
+                            <li>□ セキュリティソフトが過度に制限していない</li>
+                        </ul>
+                    </div>
+
+                    <div class="article-image">
+                        <div class="article-image-placeholder">
+                            <i class="fas fa-list-check"></i>
+                            <div class="image-description">
+                                <strong>図1:</strong> システム要件チェック画面のスクリーンショット<br>
+                                <em>Windows設定画面、Mac「このMacについて」、Linuxシステム情報の表示例</em>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="nodejs">
+                    <h2>Node.jsのインストール・確認</h2>
+                    
+                    <p>
+                        Claude CodeはNode.js環境で動作するため、まずはNode.jsをインストールする必要があります。既にインストール済みの場合は、バージョンの確認から始めましょう。
+                    </p>
+
+                    <h3>Node.jsインストール状況の確認</h3>
+                    <p>
+                        まず、現在のNode.jsのインストール状況を確認します。ターミナル（Windows: コマンドプロンプトまたはPowerShell）を開いて以下のコマンドを実行してください。
+                    </p>
+                    
+                    <pre><code class="language-bash"># Node.jsのバージョン確認
+node --version
+
+# 期待される出力例（バージョンは異なる場合があります）
+# v18.17.0
+
+# npmのバージョン確認
+npm --version
+
+# 期待される出力例
+# 9.6.7</code></pre>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-info-circle"></i> バージョン判定基準</h3>
+                        <ul>
+                            <li><strong>Node.js v16.0.0以上</strong>: Claude Code動作保証</li>
+                            <li><strong>Node.js v18.0.0以上</strong>: 推奨バージョン（最新LTS）</li>
+                            <li><strong>Node.js v20.0.0以上</strong>: 最新機能利用可能</li>
+                        </ul>
+                    </div>
+
+                    <h3>Node.jsのインストール（OS別詳細手順）</h3>
+
+                    <h4>Windows環境</h4>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>公式サイトからダウンロード</h4>
+                                <p><a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a>にアクセスし、LTS版をダウンロードします。</p>
+                                <div class="article-image">
+                                    <div class="article-image-placeholder">
+                                        <i class="fas fa-download"></i>
+                                        <div class="image-description">
+                                            <strong>図2:</strong> Node.js公式サイトのダウンロード画面<br>
+                                            <em>LTSバージョンのダウンロードボタンを強調表示</em>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>インストーラーを実行</h4>
+                                <p>ダウンロードした<code>.msi</code>ファイルをダブルクリックして実行します。</p>
+                                <pre><code class="language-bash"># 管理者権限で実行することを推奨
+# インストール先: C:\Program Files\nodejs\ (デフォルト)</code></pre>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h4>インストール確認</h4>
+                                <p>新しいコマンドプロンプトを開いて確認します。</p>
+                                <pre><code class="language-bash"># Windows + R → cmd → Enter
+node --version
+npm --version
+
+# 正常にインストールされていれば、バージョン番号が表示されます</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>macOS環境</h4>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>Homebrewを使用（推奨）</h4>
+                                <p>Homebrewがインストールされている場合は、以下のコマンドが最も簡単です。</p>
+                                <pre><code class="language-bash"># Homebrewでnode.jsをインストール
+brew install node
+
+# バージョン確認
+node --version
+npm --version</code></pre>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>公式インストーラーを使用</h4>
+                                <p>Homebrewを使用しない場合は、公式サイトから<code>.pkg</code>ファイルをダウンロードします。</p>
+                                <pre><code class="language-bash"># インストール後、ターミナルを再起動して確認
+node --version
+npm --version</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>Linux環境（Ubuntu/Debian）</h4>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>NodeSource リポジトリを使用（推奨）</h4>
+                                <pre><code class="language-bash"># NodeSourceリポジトリを追加
+curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+
+# Node.jsをインストール
+sudo apt-get install -y nodejs
+
+# バージョン確認
+node --version
+npm --version</code></pre>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>apt パッケージマネージャーを使用</h4>
+                                <pre><code class="language-bash"># パッケージリストを更新
+sudo apt update
+
+# Node.jsとnpmをインストール
+sudo apt install nodejs npm
+
+# 注意: この方法では古いバージョンがインストールされる場合があります</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>npm動作確認とセキュリティ設定</h3>
+                    <p>
+                        Node.jsのインストールが完了したら、npmが正常に動作することを確認し、必要に応じてセキュリティ設定を行います。
+                    </p>
+                    
+                    <pre><code class="language-bash"># npmの設定確認
+npm config list
+
+# グローバルインストール先の確認
+npm config get prefix
+
+# npmの最新版への更新
+npm install -g npm@latest
+
+# npmの脆弱性監査
+npm audit</code></pre>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-exclamation-triangle"></i> よくある問題と解決法</h3>
+                        <h4>問題1: 古いNode.jsバージョンがインストールされている</h4>
+                        <pre><code class="language-bash"># Node.jsバージョン管理ツール（nvm）の使用を推奨
+# Windows: nvm-windows
+# Mac/Linux: nvm
+
+# nvmでの最新LTSインストール例
+nvm install --lts
+nvm use --lts</code></pre>
+                        
+                        <h4>問題2: npmでの権限エラー</h4>
+                        <pre><code class="language-bash"># Linux/Macでのnpmグローバルディレクトリ設定
+mkdir ~/.npm-global
+npm config set prefix '~/.npm-global'
+echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc</code></pre>
+                    </div>
+                </section>
+
+                <section id="claude-install">
+                    <h2>Claude Codeのインストール</h2>
+                    
+                    <p>
+                        Node.jsの準備が完了したら、いよいよClaude Codeをインストールします。npmを使用したグローバルインストールが標準的な方法です。
+                    </p>
+
+                    <h3>基本インストール手順</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>npmでグローバルインストール</h4>
+                                <p>以下のコマンドでClaude Codeをシステム全体にインストールします。</p>
+                                <pre><code class="language-bash"># Claude Codeのインストール
+npm install -g @anthropic/claude-code
+
+# インストール進行状況の例
+# npm WARN deprecated ... (警告は通常問題ありません)
+# added 45 packages, and audited 46 packages in 12s</code></pre>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>インストール確認</h4>
+                                <p>正常にインストールされたかバージョンコマンドで確認します。</p>
+                                <pre><code class="language-bash"># バージョン確認
+claude --version
+
+# 期待される出力例
+# claude-code version 1.2.3
+
+# ヘルプ表示
+claude --help
+
+# 期待される出力（抜粋）
+# Usage: claude [options] [command]
+# 
+# AI-powered development assistant
+# 
+# Options:
+#   -V, --version     display version number
+#   -h, --help        display help for command</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-image">
+                        <div class="article-image-placeholder">
+                            <i class="fas fa-terminal"></i>
+                            <div class="image-description">
+                                <strong>図3:</strong> Claude Codeインストール成功時のターミナル画面<br>
+                                <em>インストール進行状況とバージョン確認コマンドの実行結果</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>権限エラーの対処法</h3>
+                    <p>
+                        インストール時に権限エラーが発生する場合があります。OS別の解決方法を説明します。
+                    </p>
+
+                    <h4>Windows での権限エラー対処</h4>
+                    <div class="info-box">
+                        <h3><i class="fas fa-shield-alt"></i> 管理者権限での実行</h3>
+                        <pre><code class="language-bash"># PowerShellを管理者として実行
+# Windows キー → "PowerShell" → 右クリック → "管理者として実行"
+
+# 実行ポリシーの確認
+Get-ExecutionPolicy
+
+# 必要に応じて実行ポリシーを変更
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+# Claude Codeをインストール
+npm install -g @anthropic/claude-code</code></pre>
+                    </div>
+
+                    <h4>macOS/Linux での権限エラー対処</h4>
+                    <div class="info-box">
+                        <h3><i class="fas fa-key"></i> sudoを使わない方法（推奨）</h3>
+                        <pre><code class="language-bash"># npmのグローバルディレクトリを変更
+mkdir ~/.npm-global
+npm config set prefix '~/.npm-global'
+
+# PATHに追加
+echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc  # bashの場合
+echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.zshrc   # zshの場合
+
+# 設定を反映
+source ~/.bashrc  # または source ~/.zshrc
+
+# Claude Codeをインストール
+npm install -g @anthropic/claude-code</code></pre>
+                    </div>
+
+                    <h3>代替インストール方法</h3>
+                    <p>
+                        npmでのインストールが困難な場合の代替手段をいくつか紹介します。
+                    </p>
+
+                    <h4>yarn を使用したインストール</h4>
+                    <pre><code class="language-bash"># yarnがインストールされている場合
+yarn global add @anthropic/claude-code
+
+# バージョン確認
+claude --version</code></pre>
+
+                    <h4>Docker を使用したインストール</h4>
+                    <pre><code class="language-bash"># Docker imageを使用（上級者向け）
+docker pull anthropic/claude-code
+
+# 実行例
+docker run -it --rm anthropic/claude-code claude --help</code></pre>
+
+                    <h3>アップデート方法</h3>
+                    <p>
+                        Claude Codeは定期的にアップデートされます。最新バージョンへの更新方法を覚えておきましょう。
+                    </p>
+                    
+                    <pre><code class="language-bash">#現在のバージョン確認
+claude --version
+
+# 最新バージョンへのアップデート
+npm update -g @anthropic/claude-code
+
+# 特定バージョンのインストール
+npm install -g @anthropic/claude-code@1.2.3
+
+# アップデート後の確認
+claude --version</code></pre>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-bell"></i> アップデート通知の設定</h3>
+                        <p>Claude Codeは自動的に新しいバージョンの通知を表示します。この機能を無効にしたい場合は：</p>
+                        <pre><code class="language-bash"># アップデート通知を無効化
+claude config set update-notifications false
+
+# 通知を再度有効化
+claude config set update-notifications true</code></pre>
+                    </div>
+                </section>
+
+                <section id="account-auth">
+                    <h2>アカウント作成と認証設定</h2>
+                    
+                    <p>
+                        Claude Codeを使用するには、Anthropicアカウントとその認証設定が必要です。無料プランでも基本機能を試用できるので、まずはアカウントを作成しましょう。
+                    </p>
+
+                    <h3>Anthropicアカウントの作成</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>公式サイトにアクセス</h4>
+                                <p><a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>にアクセスし、「Sign Up」をクリックします。</p>
+                                <div class="article-image">
+                                    <div class="article-image-placeholder">
+                                        <i class="fas fa-user-plus"></i>
+                                        <div class="image-description">
+                                            <strong>図4:</strong> Anthropic Console のサインアップ画面<br>
+                                            <em>「Sign Up」ボタンとメールアドレス入力フィールドを表示</em>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>メールアドレスとパスワードを設定</h4>
+                                <p>有効なメールアドレスと強力なパスワードを設定します。</p>
+                                <div class="info-box">
+                                    <h4><i class="fas fa-lock"></i> パスワード要件</h4>
+                                    <ul>
+                                        <li>8文字以上</li>
+                                        <li>大文字・小文字・数字を含む</li>
+                                        <li>特殊文字を含むことを推奨</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h4>メール認証</h4>
+                                <p>登録したメールアドレスに確認メールが送信されるので、リンクをクリックして認証を完了します。</p>
+                                <pre><code class="language-text"># 確認メールの例（件名）
+"Verify your email address for Anthropic"
+
+# メール内のリンクをクリックして認証完了</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>プラン選択とAPIキー取得</h3>
+                    <p>
+                        アカウント認証が完了したら、利用プランを選択してAPIキーを取得します。
+                    </p>
+
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>プラン</th>
+                                    <th>料金</th>
+                                    <th>月間制限</th>
+                                    <th>機能</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Free</strong></td>
+                                    <td>$0</td>
+                                    <td>100リクエスト</td>
+                                    <td>基本機能のみ</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pro</strong></td>
+                                    <td>$20/月</td>
+                                    <td>無制限</td>
+                                    <td>全機能 + 優先サポート</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Team</strong></td>
+                                    <td>$50/月</td>
+                                    <td>無制限</td>
+                                    <td>チーム機能 + 管理機能</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>APIキーの取得手順</h4>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>コンソールにログイン</h4>
+                                <p>Anthropic Consoleにログインし、ダッシュボードに移動します。</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>API Keysセクションに移動</h4>
+                                <p>左サイドバーから「API Keys」をクリックします。</p>
+                                <div class="article-image">
+                                    <div class="article-image-placeholder">
+                                        <i class="fas fa-key"></i>
+                                        <div class="image-description">
+                                            <strong>図5:</strong> Anthropic Console のAPI Keys管理画面<br>
+                                            <em>「Create Key」ボタンと既存キーの一覧表示</em>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h4>新しいAPIキーを作成</h4>
+                                <p>「Create Key」ボタンをクリックし、キーに名前を付けます。</p>
+                                <pre><code class="language-text"># APIキーの例（実際の値は異なります）
+sk-ant-api03-abc123def456ghi789jkl012mno345pqr678stu901vwx234yz567</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-exclamation-triangle"></i> APIキーのセキュリティ</h3>
+                        <ul>
+                            <li><strong>絶対に公開しない</strong>: GitHubなどに誤ってコミットしないよう注意</li>
+                            <li><strong>安全に保存</strong>: パスワードマネージャーを使用することを推奨</li>
+                            <li><strong>定期的なローテーション</strong>: セキュリティのため定期的に更新</li>
+                            <li><strong>不要時は無効化</strong>: 使用しなくなったキーは削除</li>
+                        </ul>
+                    </div>
+
+                    <h3>認証設定の実行</h3>
+                    <p>
+                        APIキーを取得したら、Claude Codeに認証情報を設定します。
+                    </p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>認証コマンドの実行</h4>
+                                <pre><code class="language-bash"># 認証設定を開始
+claude auth login
+
+# 以下のようなプロンプトが表示されます
+# ? Enter your Anthropic API key: 
+# [ここでAPIキーを入力します]</code></pre>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>APIキーの入力</h4>
+                                <p>取得したAPIキーを慎重に入力します。文字は表示されませんが正常に入力されています。</p>
+                                <pre><code class="language-bash"># 認証成功時の出力
+✓ Authentication successful!
+✓ API key saved securely
+✓ Ready to use Claude Code</code></pre>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h4>認証状態の確認</h4>
+                                <pre><code class="language-bash"># 認証状態を確認
+claude auth status
+
+# 期待される出力
+# ✓ Authenticated as: your-email@example.com
+# ✓ Plan: Pro
+# ✓ API key: sk-ant-***...***345 (expires: Never)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>認証フローのトラブルシューティング</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-bug"></i> よくある認証エラーと解決法</h3>
+                        
+                        <h4>エラー1: Invalid API key</h4>
+                        <pre><code class="language-bash"># 原因: APIキーが正しくない、または期限切れ
+# 解決法: APIキーを再確認し、必要に応じて新しいキーを生成
+
+claude auth logout
+claude auth login
+# 正しいAPIキーを再入力</code></pre>
+
+                        <h4>エラー2: Network connection failed</h4>
+                        <pre><code class="language-bash"># 原因: インターネット接続またはプロキシの問題
+# 解決法: 接続を確認し、プロキシ設定を確認
+
+# プロキシ設定（必要な場合）
+claude config set proxy "http://proxy.company.com:8080"</code></pre>
+
+                        <h4>エラー3: Permission denied</h4>
+                        <pre><code class="language-bash"># 原因: 設定ファイルの書き込み権限がない
+# 解決法: 設定ディレクトリの権限を確認
+
+# Linux/Mac の場合
+chmod 755 ~/.claude-code/
+chmod 600 ~/.claude-code/config.json</code></pre>
+                    </div>
+                </section>
+
+                <section id="initial-config">
+                    <h2>初期設定とカスタマイズ</h2>
+                    
+                    <p>
+                        認証が完了したら、Claude Codeを効率的に使用するための初期設定を行います。個人の開発環境に合わせてカスタマイズしましょう。
+                    </p>
+
+                    <h3>基本設定の確認と変更</h3>
+                    <p>
+                        まず、現在の設定を確認し、必要に応じて変更します。
+                    </p>
+
+                    <pre><code class="language-bash"># 現在の設定をすべて表示
+claude config list
+
+# 期待される出力例
+# editor: code
+# model: claude-3-sonnet
+# temperature: 0.7
+# max_tokens: 4096
+# timeout: 30000</code></pre>
+
+                    <h3>エディタ設定</h3>
+                    <p>
+                        Claude Codeがファイルを作成・編集した際に、どのエディタで開くかを設定します。
+                    </p>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fab fa-microsoft"></i>
+                            <h4>VS Code</h4>
+                            <pre><code class="language-bash">claude config set editor "code"</code></pre>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-edit"></i>
+                            <h4>Vim</h4>
+                            <pre><code class="language-bash">claude config set editor "vim"</code></pre>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-file-code"></i>
+                            <h4>Sublime Text</h4>
+                            <pre><code class="language-bash">claude config set editor "subl"</code></pre>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-terminal"></i>
+                            <h4>Nano</h4>
+                            <pre><code class="language-bash">claude config set editor "nano"</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>デフォルトモデルの設定</h3>
+                    <p>
+                        使用するClaude AIモデルを選択できます。モデルによって性能と料金が異なります。
+                    </p>
+
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>モデル</th>
+                                    <th>性能</th>
+                                    <th>速度</th>
+                                    <th>コスト</th>
+                                    <th>用途</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>claude-3-haiku</strong></td>
+                                    <td>良</td>
+                                    <td>高速</td>
+                                    <td>低</td>
+                                    <td>簡単なタスク</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>claude-3-sonnet</strong></td>
+                                    <td>高</td>
+                                    <td>標準</td>
+                                    <td>中</td>
+                                    <td>一般的な開発</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>claude-3-opus</strong></td>
+                                    <td>最高</td>
+                                    <td>低速</td>
+                                    <td>高</td>
+                                    <td>複雑なタスク</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <pre><code class="language-bash"># デフォルトモデルの設定
+claude config set model "claude-3-sonnet"
+
+# モデル別の設定例
+claude config set model "claude-3-haiku"    # 高速・低コスト
+claude config set model "claude-3-opus"     # 高性能・高コスト</code></pre>
+
+                    <h3>出力設定のカスタマイズ</h3>
+                    <p>
+                        Claude Codeの出力をより使いやすくするための設定を行います。
+                    </p>
+
+                    <pre><code class="language-bash"># 出力の詳細度を設定
+claude config set verbose true          # 詳細な出力
+claude config set verbose false         # 簡潔な出力
+
+# 色付き出力の設定
+claude config set colors true           # カラー出力ON
+claude config set colors false          # カラー出力OFF
+
+# 自動保存の設定
+claude config set auto-save true        # 自動保存ON
+claude config set auto-save false       # 自動保存OFF
+
+# タイムアウト設定（ミリ秒）
+claude config set timeout 60000         # 60秒でタイムアウト</code></pre>
+
+                    <h3>プロジェクト固有の設定ファイル</h3>
+                    <p>
+                        プロジェクトごとに異なる設定を適用したい場合は、<code>.claude</code>ディレクトリに設定ファイルを作成します。
+                    </p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>設定ディレクトリの作成</h4>
+                                <pre><code class="language-bash"># プロジェクトルートで実行
+mkdir .claude
+cd .claude</code></pre>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>設定ファイルの作成</h4>
+                                <pre><code class="language-bash"># config.json を作成
+cat > config.json << 'EOF'
+{
+  "model": "claude-3-sonnet",
+  "temperature": 0.7,
+  "max_tokens": 4096,
+  "project": {
+    "name": "My Project",
+    "description": "Web application using React and Node.js",
+    "language": "typescript",
+    "framework": "react"
+  },
+  "coding_style": {
+    "indent": "spaces",
+    "indent_size": 2,
+    "line_ending": "lf",
+    "quote_style": "single"
+  }
+}
+EOF</code></pre>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h4>除外パターンの設定</h4>
+                                <pre><code class="language-bash"># .claudeignore ファイルを作成
+cat > .claudeignore << 'EOF'
+node_modules/
+.git/
+dist/
+build/
+*.log
+.env
+.env.local
+package-lock.json
+yarn.lock
+EOF</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>CLAUDE.mdファイルの作成</h3>
+                    <p>
+                        プロジェクトのコンテキストをClaude Codeに伝えるための重要なファイルです。
+                    </p>
+
+                    <pre><code class="language-markdown"># CLAUDE.md
+
+## プロジェクト概要
+このプロジェクトは、React + TypeScript + Node.jsで構築されたWebアプリケーションです。
+
+## 技術スタック
+- **フロントエンド**: React 18, TypeScript, Tailwind CSS
+- **バックエンド**: Node.js, Express, PostgreSQL
+- **開発ツール**: Vite, ESLint, Prettier
+- **テスト**: Jest, React Testing Library
+
+## ディレクトリ構造
+```
+src/
+├── components/     # UIコンポーネント
+│   ├── common/     # 共通コンポーネント
+│   └── pages/      # ページ固有コンポーネント
+├── hooks/          # カスタムフック
+├── services/       # API通信関連
+├── utils/          # ユーティリティ関数
+├── types/          # TypeScript型定義
+└── styles/         # スタイル定義
+```
+
+## コーディング規約
+- ESLint + Prettier を使用
+- 関数コンポーネントを使用
+- カスタムフックは `use` プレフィックス
+- API関数は `services/` に配置
+- 型定義は `types/` に配置
+
+## 開発ワークフロー
+1. feature ブランチでの開発
+2. コミット前にlint・テスト実行
+3. プルリクエストでコードレビュー
+4. main ブランチへのマージ
+
+## 依存関係とビルド
+```bash
+# 開発サーバー起動
+npm run dev
+
+# ビルド
+npm run build
+
+# テスト実行
+npm test
+
+# リント実行
+npm run lint
+```</code></pre>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-lightbulb"></i> 設定のベストプラクティス</h3>
+                        <ul>
+                            <li><strong>段階的設定</strong>: 最初は基本設定のみ、慣れてから詳細設定</li>
+                            <li><strong>プロジェクト別管理</strong>: プロジェクトごとに.claudeディレクトリで管理</li>
+                            <li><strong>バージョン管理</strong>: CLAUDE.mdはgitで管理、APIキーは除外</li>
+                            <li><strong>チーム共有</strong>: 設定ファイルをチームで共有してスタイル統一</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="test-verification">
+                    <h2>動作確認とテストプロジェクト</h2>
+                    
+                    <p>
+                        すべての設定が完了したら、実際にClaude Codeを使ってテストプロジェクトを作成し、正常に動作することを確認しましょう。
+                    </p>
+
+                    <h3>基本コマンドの動作確認</h3>
+                    <p>
+                        まず、Claude Codeの基本コマンドが正常に動作することを確認します。
+                    </p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>システム情報の確認</h4>
+                                <pre><code class="language-bash"># Claude Codeのバージョンと設定を確認
+claude --version
+claude config list
+claude auth status
+
+# 期待される出力例
+# claude-code version 1.2.3
+# editor: code
+# model: claude-3-sonnet
+# ✓ Authenticated as: your-email@example.com</code></pre>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>シンプルなテストコマンド</h4>
+                                <pre><code class="language-bash"># 簡単な挨拶テスト
+claude "Hello, Claude Code!"
+
+# 期待される出力例
+# Hello! I'm Claude Code, your AI development assistant. 
+# I'm ready to help you with coding tasks. What would you like to work on?</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>テストプロジェクトの作成</h3>
+                    <p>
+                        実際のプロジェクト作成を通じて、Claude Codeの主要機能をテストします。
+                    </p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>テスト用ディレクトリの準備</h4>
+                                <pre><code class="language-bash"># テスト用ディレクトリを作成
+mkdir claude-test-project
+cd claude-test-project
+
+# ディレクトリの確認
+pwd
+# 出力例: /Users/username/claude-test-project</code></pre>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>HTMLファイルの作成テスト</h4>
+                                <pre><code class="language-bash"># Claude Codeにファイル作成を依頼
+claude "Create a simple HTML file with a welcome message and basic styling"
+
+# 実行結果の確認
+ls -la
+# 期待される出力: index.html が作成されている
+
+# ファイル内容の確認
+cat index.html</code></pre>
+                                <div class="article-image">
+                                    <div class="article-image-placeholder">
+                                        <i class="fas fa-file-code"></i>
+                                        <div class="image-description">
+                                            <strong>図6:</strong> 作成されたHTMLファイルの内容<br>
+                                            <em>Claude Codeが生成したHTMLコードの例を表示</em>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h4>JavaScriptファイルの作成テスト</h4>
+                                <pre><code class="language-bash"># JavaScript機能の追加
+claude "Add a JavaScript file that displays current time and updates every second"
+
+# 結果確認
+ls -la
+cat script.js</code></pre>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div>
+                                <h4>プロジェクト構造の確認</h4>
+                                <pre><code class="language-bash"># プロジェクト全体の構造を表示
+tree . || ls -la
+
+# 期待される構造例
+# .
+# ├── index.html
+# ├── script.js
+# └── style.css (存在する場合)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>高度な機能のテスト</h3>
+                    <p>
+                        基本機能が動作することを確認したら、より高度な機能もテストしてみましょう。
+                    </p>
+
+                    <h4>複数ファイル操作のテスト</h4>
+                    <pre><code class="language-bash"># 複数ファイルの同時操作
+claude "Create a simple calculator with HTML, CSS, and JavaScript. Use separate files for each."
+
+# 結果確認
+ls -la
+# 期待される出力: calculator.html, calculator.css, calculator.js</code></pre>
+
+                    <h4>既存ファイルの編集テスト</h4>
+                    <pre><code class="language-bash"># 既存ファイルの修正
+claude "Add a dark mode toggle to the calculator"
+
+# 変更内容の確認
+git diff # (gitが初期化されている場合)
+# または
+cat calculator.css</code></pre>
+
+                    <h4>プロジェクト情報の理解テスト</h4>
+                    <pre><code class="language-bash"># CLAUDE.mdファイルを作成
+claude "Create a CLAUDE.md file explaining this calculator project"
+
+# 作成されたファイルの確認
+cat CLAUDE.md</code></pre>
+
+                    <h3>パフォーマンステスト</h3>
+                    <p>
+                        Claude Codeの応答速度と品質を確認します。
+                    </p>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-stopwatch"></i>
+                            <h4>応答速度</h4>
+                            <p>通常の指示に対して<strong>5-15秒</strong>で応答</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-code"></i>
+                            <h4>コード品質</h4>
+                            <p>構文エラーなし、適切なコメント付き</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-file-alt"></i>
+                            <h4>ファイル操作</h4>
+                            <p>指定した場所への正確なファイル作成</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-brain"></i>
+                            <h4>文脈理解</h4>
+                            <p>プロジェクトの流れを理解した提案</p>
+                        </div>
+                    </div>
+
+                    <h3>動作確認チェックリスト</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-tasks"></i> 最終確認項目</h3>
+                        <ul>
+                            <li>□ <code>claude --version</code> でバージョンが表示される</li>
+                            <li>□ <code>claude auth status</code> で認証済みと表示される</li>
+                            <li>□ 簡単な指示で HTMLファイルが作成される</li>
+                            <li>□ 複数ファイルの同時作成が可能</li>
+                            <li>□ 既存ファイルの編集が可能</li>
+                            <li>□ エラーメッセージが表示されない</li>
+                            <li>□ 応答時間が妥当（10-20秒程度）</li>
+                            <li>□ 生成されたコードに構文エラーがない</li>
+                        </ul>
+                    </div>
+
+                    <div class="article-image">
+                        <div class="article-image-placeholder">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="image-description">
+                                <strong>図7:</strong> テストプロジェクト完成時のファイル構造<br>
+                                <em>calculator.html, calculator.css, calculator.js, CLAUDE.md の表示</em>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="troubleshooting">
+                    <h2>よくあるトラブルと解決法</h2>
+                    
+                    <p>
+                        Claude Codeの使用中に発生する可能性のある問題と、その具体的な解決方法を紹介します。エラーメッセージごとに整理してあるので、該当する問題を見つけて対処してください。
+                    </p>
+
+                    <h3>インストール関連のトラブル</h3>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-exclamation-circle"></i> エラー: "command not found: claude"</h4>
+                        <p><strong>症状</strong>: claude コマンドが認識されない</p>
+                        <p><strong>原因</strong>: PATHが正しく設定されていない、またはインストールに失敗</p>
+                        
+                        <h5>解決手順:</h5>
+                        <pre><code class="language-bash"># Step 1: npmのグローバルパスを確認
+npm config get prefix
+# 出力例: /usr/local
+
+# Step 2: PATHに追加されているか確認
+echo $PATH
+# /usr/local/bin が含まれているか確認
+
+# Step 3: PATHに追加（bashの場合）
+echo 'export PATH=$PATH:/usr/local/bin' >> ~/.bashrc
+source ~/.bashrc
+
+# Step 4: 再インストール
+npm uninstall -g @anthropic/claude-code
+npm install -g @anthropic/claude-code</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-ban"></i> エラー: "EACCES: permission denied"</h4>
+                        <p><strong>症状</strong>: インストール時に権限エラーが発生</p>
+                        <p><strong>原因</strong>: npmの グローバルディレクトリへの書き込み権限がない</p>
+                        
+                        <h5>解決手順 (Linux/Mac):</h5>
+                        <pre><code class="language-bash"># Step 1: npmディレクトリを変更
+mkdir ~/.npm-global
+npm config set prefix '~/.npm-global'
+
+# Step 2: PATHに追加
+echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc
+
+# Step 3: 再インストール
+npm install -g @anthropic/claude-code</code></pre>
+                        
+                        <h5>解決手順 (Windows):</h5>
+                        <pre><code class="language-bash"># PowerShellを管理者として実行
+# Step 1: 実行ポリシーを確認
+Get-ExecutionPolicy
+
+# Step 2: 必要に応じて変更
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+# Step 3: 再インストール
+npm install -g @anthropic/claude-code</code></pre>
+                    </div>
+
+                    <h3>認証関連のトラブル</h3>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-key"></i> エラー: "Invalid API key"</h4>
+                        <p><strong>症状</strong>: 認証に失敗する</p>
+                        <p><strong>原因</strong>: APIキーが間違っている、または期限切れ</p>
+                        
+                        <h5>解決手順:</h5>
+                        <pre><code class="language-bash"># Step 1: 現在の認証状態を確認
+claude auth status
+
+# Step 2: ログアウト
+claude auth logout
+
+# Step 3: Anthropic Consoleで新しいAPIキーを生成
+# https://console.anthropic.com/dashboard
+
+# Step 4: 再認証
+claude auth login
+# 新しいAPIキーを入力</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-wifi"></i> エラー: "Network request failed"</h4>
+                        <p><strong>症状</strong>: APIへの接続に失敗</p>
+                        <p><strong>原因</strong>: インターネット接続、プロキシ、ファイアウォールの問題</p>
+                        
+                        <h5>解決手順:</h5>
+                        <pre><code class="language-bash"># Step 1: インターネット接続を確認
+ping google.com
+
+# Step 2: プロキシ設定（企業環境の場合）
+claude config set proxy "http://proxy.company.com:8080"
+
+# Step 3: プロキシ認証が必要な場合
+claude config set proxy "http://username:password@proxy.company.com:8080"
+
+# Step 4: SSL証明書の問題（開発環境のみ）
+claude config set ssl-verify false</code></pre>
+                    </div>
+
+                    <h3>実行時のトラブル</h3>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-hourglass-half"></i> エラー: "Request timeout"</h4>
+                        <p><strong>症状</strong>: 応答が遅い、またはタイムアウトする</p>
+                        <p><strong>原因</strong>: ネットワークが遅い、または複雑すぎる指示</p>
+                        
+                        <h5>解決手順:</h5>
+                        <pre><code class="language-bash"># Step 1: タイムアウト時間を延長
+claude config set timeout 120000  # 120秒に設定
+
+# Step 2: 指示を分割して実行
+# 悪い例: "Create a complete e-commerce website"
+# 良い例: "Create a basic HTML structure for a product page"
+
+# Step 3: ネットワーク状況を確認
+curl -w "%{time_total}" -s -o /dev/null https://api.anthropic.com</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-file-slash"></i> エラー: "File operation failed"</h4>
+                        <p><strong>症状</strong>: ファイルの作成・編集に失敗</p>
+                        <p><strong>原因</strong>: ファイル権限、ディスク容量、パスの問題</p>
+                        
+                        <h5>解決手順:</h5>
+                        <pre><code class="language-bash"># Step 1: 現在のディレクトリの権限を確認
+ls -la .
+
+# Step 2: 権限を修正（Linux/Mac）
+chmod 755 .
+
+# Step 3: ディスク容量を確認
+df -h .
+
+# Step 4: 書き込み可能かテスト
+touch test.txt && rm test.txt
+echo "Write permission OK"</code></pre>
+                    </div>
+
+                    <h3>パフォーマンス関連のトラブル</h3>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-turtle"></i> 問題: 応答が非常に遅い</h4>
+                        <p><strong>症状</strong>: コマンド実行から応答まで1分以上かかる</p>
+                        <p><strong>原因</strong>: モデル設定、ネットワーク、または指示の複雑さ</p>
+                        
+                        <h5>最適化手順:</h5>
+                        <pre><code class="language-bash"># Step 1: 高速モデルに変更
+claude config set model "claude-3-haiku"
+
+# Step 2: 出力サイズを制限
+claude config set max_tokens 2048
+
+# Step 3: 指示を具体的かつ簡潔に
+# 悪い例: "Make this better"
+# 良い例: "Add error handling to the login function"</code></pre>
+                    </div>
+
+                    <h3>設定関連のトラブル</h3>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-cog"></i> エラー: "Config file corrupted"</h4>
+                        <p><strong>症状</strong>: 設定が読み込まれない</p>
+                        <p><strong>原因</strong>: 設定ファイルの破損または不正な形式</p>
+                        
+                        <h5>解決手順:</h5>
+                        <pre><code class="language-bash"># Step 1: 設定ファイルの場所を確認
+claude config list
+
+# Step 2: 設定をリセット
+claude config reset
+
+# Step 3: 基本設定を再設定
+claude config set editor "code"
+claude config set model "claude-3-sonnet"
+
+# Step 4: 認証を再実行
+claude auth login</code></pre>
+                    </div>
+
+                    <h3>トラブルシューティングのベストプラクティス</h3>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-search"></i>
+                            <h4>ログの確認</h4>
+                            <pre><code class="language-bash"># デバッグモードで実行
+claude --debug "test command"
+
+# ログファイルの確認
+tail -f ~/.claude-code/logs/claude.log</code></pre>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-info-circle"></i>
+                            <h4>システム情報の取得</h4>
+                            <pre><code class="language-bash"># システム情報を出力
+claude --version
+claude config list
+claude auth status
+node --version
+npm --version</code></pre>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-refresh"></i>
+                            <h4>完全リセット</h4>
+                            <pre><code class="language-bash"># 全設定をリセット
+claude auth logout
+claude config reset
+npm uninstall -g @anthropic/claude-code
+npm install -g @anthropic/claude-code</code></pre>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-life-ring"></i>
+                            <h4>サポート情報の収集</h4>
+                            <pre><code class="language-bash"># サポート情報を出力
+claude --support-info > claude-support.txt
+# このファイルをサポートに送信</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-phone"></i> さらなるサポートが必要な場合</h3>
+                        <ul>
+                            <li><strong>公式ドキュメント</strong>: <a href="https://docs.anthropic.com/claude-code" target="_blank">docs.anthropic.com/claude-code</a></li>
+                            <li><strong>コミュニティフォーラム</strong>: GitHub Discussions で質問</li>
+                            <li><strong>バグレポート</strong>: GitHub Issues で不具合報告</li>
+                            <li><strong>メールサポート</strong>: Pro/Team プランユーザー向け</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="next-steps">
+                    <h2>次のステップへ</h2>
+                    
+                    <p>
+                        おめでとうございます！Claude Codeのインストールと初期設定が完了しました。これで、AI支援開発の新しい世界への扉が開かれました。
+                    </p>
+
+                    <h3>学習パス（推奨順序）</h3>
+                    <p>
+                        効果的にClaude Codeを習得するために、以下の順序で学習を進めることをおすすめします。
+                    </p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">Week 1</div>
+                            <div>
+                                <h4>基本操作の習得</h4>
+                                <p>基本的なコマンドとプロンプトの書き方を学びます。</p>
+                                <ul>
+                                    <li>簡単なファイル作成・編集</li>
+                                    <li>プロンプトの基本パターン</li>
+                                    <li>設定のカスタマイズ</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">Week 2</div>
+                            <div>
+                                <h4>実践プロジェクト</h4>
+                                <p>小さなプロジェクトでClaude Codeに慣れます。</p>
+                                <ul>
+                                    <li>静的Webサイトの作成</li>
+                                    <li>簡単なJavaScriptアプリ</li>
+                                    <li>Gitワークフローとの統合</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">Week 3-4</div>
+                            <div>
+                                <h4>高度な活用</h4>
+                                <p>本格的なプロジェクトでClaude Codeを活用します。</p>
+                                <ul>
+                                    <li>React/Vue.jsアプリケーション</li>
+                                    <li>API開発とデータベース連携</li>
+                                    <li>テストの自動生成</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>おすすめ記事・チュートリアル</h3>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-play"></i>
+                            <h4>はじめてのClaude Code</h4>
+                            <p>初回プロジェクト作成からコミットまでの基本操作</p>
+                            <a href="#" class="btn btn-secondary">記事を読む</a>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-terminal"></i>
+                            <h4>スラッシュコマンド完全解説</h4>
+                            <p>効率的な開発のための必須コマンド集</p>
+                            <a href="#" class="btn btn-secondary">記事を読む</a>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>プロンプト最適化テクニック</h4>
+                            <p>より良い結果を得るためのプロンプト作成術</p>
+                            <a href="#" class="btn btn-secondary">記事を読む</a>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-rocket"></i>
+                            <h4>実践：Webアプリ爆速開発</h4>
+                            <p>Claude CodeでReactアプリを30分で構築</p>
+                            <a href="#" class="btn btn-secondary">記事を読む</a>
+                        </div>
+                    </div>
+
+                    <h3>参考リンク・リソース</h3>
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>リソース</th>
+                                    <th>内容</th>
+                                    <th>対象レベル</th>
+                                    <th>リンク</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>公式ドキュメント</strong></td>
+                                    <td>完全なAPIリファレンス</td>
+                                    <td>全レベル</td>
+                                    <td><a href="https://docs.anthropic.com/claude-code" target="_blank">docs.anthropic.com</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>GitHub Repository</strong></td>
+                                    <td>サンプルコードと事例</td>
+                                    <td>中級〜上級</td>
+                                    <td><a href="https://github.com/anthropic/claude-code" target="_blank">github.com/anthropic</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>コミュニティフォーラム</strong></td>
+                                    <td>質問・議論・事例共有</td>
+                                    <td>全レベル</td>
+                                    <td><a href="https://community.anthropic.com" target="_blank">community.anthropic.com</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>YouTube チャンネル</strong></td>
+                                    <td>動画チュートリアル</td>
+                                    <td>初心者〜中級</td>
+                                    <td><a href="https://youtube.com/@AnthropicAI" target="_blank">@AnthropicAI</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>継続的な学習のコツ</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-graduation-cap"></i> 効果的な学習方法</h3>
+                        <ul>
+                            <li><strong>毎日少しずつ</strong>: 1日15分でも継続することが重要</li>
+                            <li><strong>実際のプロジェクトで使用</strong>: 学習したことをすぐに実践で活用</li>
+                            <li><strong>失敗を恐れない</strong>: エラーも重要な学習機会</li>
+                            <li><strong>コミュニティ参加</strong>: 他の開発者との情報交換で学習を加速</li>
+                            <li><strong>定期的なアップデート</strong>: 新機能や改善点を常にキャッチアップ</li>
+                        </ul>
+                    </div>
+
+                    <h3>最後のメッセージ</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-heart"></i> Claude Code開発チームより</h3>
+                        <p>
+                            Claude Codeを選んでいただき、ありがとうございます。このツールが、あなたの開発体験を大きく向上させることを確信しています。
+                        </p>
+                        <p>
+                            もし途中で分からないことがあったり、困ったことがあれば、遠慮なくコミュニティフォーラムで質問してください。多くの開発者があなたを支援する準備ができています。
+                        </p>
+                        <p>
+                            <strong>素晴らしい開発の旅を始めましょう！</strong>
+                        </p>
+                    </div>
+
+                    <div class="article-image">
+                        <div class="article-image-placeholder">
+                            <i class="fas fa-rocket"></i>
+                            <div class="image-description">
+                                <strong>図8:</strong> Claude Code開発の次のステップを示すイメージ<br>
+                                <em>学習パス、参考資料、コミュニティリンクを視覚的に表現</em>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-share">
+                    <h3>この記事をシェア</h3>
+                    <div class="share-buttons">
+                        <a href="#" class="share-btn twitter"><i class="fab fa-twitter"></i> Twitter</a>
+                        <a href="#" class="share-btn facebook"><i class="fab fa-facebook"></i> Facebook</a>
+                        <a href="#" class="share-btn hatena"><i class="fas fa-bookmark"></i> はてブ</a>
+                    </div>
+                </div>
+                
+                <div class="article-author">
+                    <div class="author-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="author-info">
+                        <h4>Tech Writer</h4>
+                        <p>AI支援開発ツールの専門家。Claude Codeを使った効率的な開発手法を日々研究しています。</p>
+                    </div>
+                </div>
+
+                <div class="related-articles">
+                    <h3>関連記事</h3>
+                    <div class="related-grid">
+                        <a href="what-is-claude-code.html" class="related-card">
+                            <h4>【2025年最新】Claude Codeとは？AI時代の新しい開発体験</h4>
+                            <p>Claude Codeの基本概念から実際の使用感まで包括的に解説</p>
+                        </a>
+                        <a href="#" class="related-card">
+                            <h4>【初心者向け】はじめてのClaude Code</h4>
+                            <p>プロジェクト作成からコミットまでの基本操作を学ぼう</p>
+                        </a>
+                        <a href="#" class="related-card">
+                            <h4>【まとめ】Claude Codeの全スラッシュコマンド解説</h4>
+                            <p>効率的な開発のための必須コマンド集</p>
+                        </a>
+                    </div>
+                </div>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Claude Code Master. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

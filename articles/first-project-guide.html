@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【初心者向け】はじめてのClaude Code - プロジェクト作成からコミットまで | Claude Code完全ガイド</title>
+    <meta name="description" content="Claude Code初心者向けの実践ガイド。プロジェクト作成から初回コミットまでの手順を、よくある間違いと対処法と共に詳しく解説します。">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/article.css">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="../index.html" class="brand-link">
+                        <i class="fas fa-robot"></i>
+                        Claude Code完全ガイド
+                    </a>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">ホーム</a></li>
+                    <li><a href="#" class="nav-link">入門編</a></li>
+                    <li><a href="#" class="nav-link">基本操作</a></li>
+                    <li><a href="#" class="nav-link">実践編</a></li>
+                    <li><a href="#" class="nav-link">応用編</a></li>
+                    <li><a href="#" class="nav-link">Tips</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="search-btn" aria-label="検索">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切替">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="article-main">
+        <article class="article-container">
+            <!-- Article Header -->
+            <header class="article-header">
+                <div class="article-meta-top">
+                    <span class="article-category">初心者向け</span>
+                    <span class="article-date">2025年1月5日</span>
+                    <span class="article-readtime">読了時間: 15分</span>
+                </div>
+                
+                <h1 class="article-headline">【初心者向け】はじめてのClaude Code - プロジェクト作成からコミットまで</h1>
+                
+                <p class="article-lead">
+                    Claude Codeを初めて使う方向けの実践ガイドです。プロジェクト作成から初回コミットまでの全手順を、実際に簡単なWebページを作りながら学んでいきます。よくある初心者の間違いと対処法も詳しく解説します。
+                </p>
+
+                <div class="article-image">
+                    <div class="article-image-placeholder">
+                        <i class="fas fa-code"></i>
+                        <div class="image-description">
+                            <strong>初心者でも安心して学習できる実践ガイド</strong><br>
+                            実際にWebページを作りながらClaude Codeの基本操作をマスターしましょう
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Table of Contents -->
+            <nav class="article-toc">
+                <h2 class="toc-title">
+                    <i class="fas fa-list"></i>
+                    目次
+                </h2>
+                <ol class="toc-list">
+                    <li><a href="#section1">Claude Codeでのプロジェクト作成の基本</a></li>
+                    <li><a href="#section2">ファイル作成と編集の実践</a></li>
+                    <li><a href="#section3">簡単なWebページ作成のハンズオン</a></li>
+                    <li><a href="#section4">よくある初心者の間違いとその対処法</a></li>
+                    <li><a href="#section5">Git連携の基本操作</a></li>
+                    <li><a href="#section6">コミット作成の手順</a></li>
+                    <li><a href="#section7">トラブルシューティング</a></li>
+                    <li><a href="#section8">次のステップへの案内</a></li>
+                </ol>
+            </nav>
+
+            <!-- Article Body -->
+            <div class="article-body">
+                <!-- Section 1 -->
+                <section id="section1">
+                    <h2>1. Claude Codeでのプロジェクト作成の基本</h2>
+                    
+                    <p>Claude Codeでプロジェクトを開始する方法は、従来のエディタとは大きく異なります。AIがあなたのパートナーとして、プロジェクトの構成から実装まで一緒に考えてくれる点が最大の特徴です。</p>
+
+                    <h3>プロジェクトの準備</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-lightbulb"></i> まず確認しておくこと</h3>
+                        <ul>
+                            <li>Claude Codeが正しくインストールされているか</li>
+                            <li>作業用のフォルダが決まっているか</li>
+                            <li>どんなWebページを作りたいかのイメージがあるか</li>
+                        </ul>
+                    </div>
+
+                    <p>今回は「自己紹介サイト」を作ることを想定して進めていきます。これは初心者にとって最適な練習プロジェクトです。</p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h3>作業フォルダを作成</h3>
+                                <p>まず、プロジェクト用のフォルダを作成します。例：<code>my-first-website</code></p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h3>Claude Codeを起動</h3>
+                                <p>ターミナルまたはコマンドプロンプトで作成したフォルダに移動し、<code>claude-code .</code>と入力</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h3>プロジェクトの目的を伝える</h3>
+                                <p>「自己紹介サイトを作りたいです」など、シンプルに目的を伝えましょう</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2 -->
+                <section id="section2">
+                    <h2>2. ファイル作成と編集の実践</h2>
+                    
+                    <p>Claude Codeでは、ファイルの作成や編集をClaude AIに依頼することができます。これにより、コードを書く前に構造を整理し、効率的に開発を進められます。</p>
+
+                    <h3>基本的なファイル作成の流れ</h3>
+                    
+                    <div class="code-comparison">
+                        <div class="code-before">
+                            <h4>従来の方法</h4>
+                            <pre><code class="language-bash"># 手動でファイルを作成
+touch index.html
+touch style.css
+touch script.js
+
+# エディタを開いて編集開始
+code index.html</code></pre>
+                        </div>
+                        <div class="code-after">
+                            <h4>Claude Codeの場合</h4>
+                            <pre><code class="language-bash"># Claude Codeに依頼するだけ
+claude> 自己紹介サイト用のファイル構成を作成してください。
+       HTMLファイル、CSSファイル、必要に応じてJavaScriptファイルも。</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-star"></i> Claude Codeの強み</h3>
+                        <ul>
+                            <li><strong>構造提案</strong>：適切なファイル構成を提案してくれる</li>
+                            <li><strong>自動作成</strong>：必要なファイルを一括で作成</li>
+                            <li><strong>内容生成</strong>：基本的なコードも自動生成</li>
+                            <li><strong>説明付き</strong>：なぜその構成にしたかも説明してくれる</li>
+                        </ul>
+                    </div>
+
+                    <h3>実際の依頼例</h3>
+                    <p>以下のような自然な日本語でClaude Codeに依頼できます：</p>
+
+                    <pre><code class="language-text">「シンプルで美しい自己紹介サイトを作りたいです。
+以下の内容を含めたいと思います：
+- プロフィール情報
+- スキル紹介
+- 連絡先情報
+- レスポンシブデザイン対応
+
+適切なファイル構成と基本的なコードを作成してください。」</code></pre>
+                </section>
+
+                <!-- Section 3 -->
+                <section id="section3">
+                    <h2>3. 簡単なWebページ作成のハンズオン</h2>
+                    
+                    <p>実際にClaude Codeを使って、シンプルな自己紹介サイトを一緒に作ってみましょう。このハンズオンを通じて、Claude Codeの使い方を体感できます。</p>
+
+                    <h3>Step 1: HTMLファイルの作成</h3>
+                    <p>まず、Claude Codeに以下のように依頼してください：</p>
+
+                    <pre><code class="language-text">「index.htmlファイルを作成してください。
+内容は以下のようにしたいです：
+- 自分の名前とキャッチフレーズ
+- プロフィール写真の場所（画像はあとで追加）
+- 趣味やスキルの紹介セクション
+- SNSリンクを置く場所
+- シンプルで見やすいデザイン」</code></pre>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-tips"></i> 依頼のコツ</h3>
+                        <ul>
+                            <li><strong>具体的に</strong>：「シンプル」だけでなく「どんなシンプルさ」かを伝える</li>
+                            <li><strong>段階的に</strong>：一度にすべてを求めず、段階的に改善していく</li>
+                            <li><strong>目的明確</strong>：何のためのサイトかを明確にする</li>
+                        </ul>
+                    </div>
+
+                    <h3>Step 2: CSSで見た目を整える</h3>
+                    <p>HTMLが完成したら、次はスタイリングです：</p>
+
+                    <pre><code class="language-text">「style.cssファイルを作成して、以下の点を考慮したデザインにしてください：
+- モダンで清潔感のあるデザイン
+- スマホでも見やすいレスポンシブ対応
+- 読みやすいフォントと色使い
+- ホバーエフェクトなどの軽いアニメーション」</code></pre>
+
+                    <h3>Step 3: 改善とカスタマイズ</h3>
+                    <p>作成されたサイトをレビューして、改善点を見つけましょう：</p>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-palette"></i>
+                            <h4>色の調整</h4>
+                            <p>「もう少し温かみのある色にしてください」</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h4>レスポンシブ改善</h4>
+                            <p>「スマホでの表示を確認して調整してください」</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-text-height"></i>
+                            <h4>フォント調整</h4>
+                            <p>「見出しをもう少し大きくしてください」</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-plus"></i>
+                            <h4>機能追加</h4>
+                            <p>「お問い合わせフォームを追加してください」</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4 -->
+                <section id="section4">
+                    <h2>4. よくある初心者の間違いとその対処法</h2>
+                    
+                    <p>Claude Codeを使い始めたばかりの方が陥りがちな間違いと、それぞれの対処法をまとめました。これらを知っておくことで、スムーズに開発を進められます。</p>
+
+                    <h3>間違い1: 曖昧すぎる依頼</h3>
+                    <div class="code-comparison">
+                        <div class="code-before">
+                            <h4>❌ 曖昧な依頼</h4>
+                            <pre><code class="language-text">「かっこいいサイトを作ってください」</code></pre>
+                        </div>
+                        <div class="code-after">
+                            <h4>✅ 具体的な依頼</h4>
+                            <pre><code class="language-text">「ミニマルデザインの自己紹介サイトを作ってください。
+白を基調とした清潔感のあるデザインで、
+プロフィール、スキル、作品紹介のセクションを含めてください。」</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>間違い2: 一度にすべてを求める</h3>
+                    <div class="pros-cons-grid">
+                        <div class="cons">
+                            <h3><i class="fas fa-times"></i> 避けるべき依頼</h3>
+                            <ul>
+                                <li>「完璧なWebサイトを一度で作ってください」</li>
+                                <li>「すべての機能を盛り込んで作ってください」</li>
+                                <li>「プロレベルのサイトを作ってください」</li>
+                            </ul>
+                        </div>
+                        <div class="pros">
+                            <h3><i class="fas fa-check"></i> 推奨する依頼</h3>
+                            <ul>
+                                <li>「まずは基本的な構造を作ってください」</li>
+                                <li>「段階的に機能を追加していきましょう」</li>
+                                <li>「シンプルなものから始めましょう」</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>間違い3: エラーを理解せずに進める</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-exclamation-triangle"></i> エラーが出たときの対処法</h3>
+                        <ul>
+                            <li><strong>パニックにならない</strong>：エラーは学習の機会です</li>
+                            <li><strong>エラーメッセージを読む</strong>：まずはメッセージを確認</li>
+                            <li><strong>Claude Codeに相談</strong>：「このエラーの意味と解決方法を教えてください」</li>
+                            <li><strong>段階的に修正</strong>：一度にすべてを修正しようとしない</li>
+                        </ul>
+                    </div>
+
+                    <h3>間違い4: ファイル管理を怠る</h3>
+                    <p>プロジェクトが大きくなってくると、ファイル管理が重要になります：</p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h3>適切なフォルダ構成</h3>
+                                <p>CSS、画像、JavaScriptファイルはそれぞれ専用フォルダに分ける</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h3>わかりやすいファイル名</h3>
+                                <p><code>page1.html</code>ではなく<code>about.html</code>のような意味のある名前を使用</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h3>定期的な整理</h3>
+                                <p>不要になったファイルは削除し、プロジェクトをクリーンに保つ</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5 -->
+                <section id="section5">
+                    <h2>5. Git連携の基本操作</h2>
+                    
+                    <p>Claude CodeはGitとの連携が非常にスムーズです。バージョン管理の基本を押さえて、安全に開発を進めましょう。</p>
+
+                    <h3>Gitリポジトリの初期化</h3>
+                    <p>プロジェクトをGitで管理するための最初のステップです：</p>
+
+                    <pre><code class="language-text">「このプロジェクトをGitで管理したいです。
+リポジトリの初期化と、適切な.gitignoreファイルの作成をお願いします。」</code></pre>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-info-circle"></i> Gitとは？</h3>
+                        <p>Gitは、ファイルの変更履歴を管理するツールです。何か問題が起きても、以前の状態に戻すことができるため、安心して開発を進められます。</p>
+                    </div>
+
+                    <h3>ファイルの変更を追跡する</h3>
+                    <p>Claude Codeでファイルを編集したら、その変更をGitに記録しましょう：</p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h3>変更状況を確認</h3>
+                                <p>「現在の変更状況を確認してください」とClaude Codeに依頼</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h3>変更をステージに追加</h3>
+                                <p>「変更をステージに追加してください」と依頼</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h3>コミット準備</h3>
+                                <p>コミットメッセージを考える（次の章で詳しく説明）</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>リモートリポジトリとの連携</h3>
+                    <p>GitHubなどのリモートリポジトリと連携することで、作品を公開したり、バックアップを取ったりできます：</p>
+
+                    <pre><code class="language-text">「GitHubにこのプロジェクトをプッシュしたいです。
+リモートリポジトリの設定とプッシュの手順を教えてください。」</code></pre>
+                </section>
+
+                <!-- Section 6 -->
+                <section id="section6">
+                    <h2>6. コミット作成の手順</h2>
+                    
+                    <p>コミットは、作業の節目を記録する重要な機能です。適切なコミットメッセージを書くことで、後から変更内容を理解しやすくなります。</p>
+
+                    <h3>良いコミットメッセージの書き方</h3>
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>悪い例</th>
+                                    <th>良い例</th>
+                                    <th>理由</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>修正</td>
+                                    <td>ヘッダーのレスポンシブデザインを修正</td>
+                                    <td>何を修正したかが明確</td>
+                                </tr>
+                                <tr>
+                                    <td>更新</td>
+                                    <td>プロフィールセクションにスキル一覧を追加</td>
+                                    <td>何を追加したかが具体的</td>
+                                </tr>
+                                <tr>
+                                    <td>変更</td>
+                                    <td>カラーテーマを青系から緑系に変更</td>
+                                    <td>変更内容と理由が分かる</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>コミットのタイミング</h3>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-plus"></i>
+                            <h4>機能追加時</h4>
+                            <p>新しい機能を追加したとき</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-bug"></i>
+                            <h4>バグ修正時</h4>
+                            <p>問題を解決したとき</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-paint-brush"></i>
+                            <h4>デザイン変更時</h4>
+                            <p>見た目を大きく変更したとき</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-cogs"></i>
+                            <h4>設定変更時</h4>
+                            <p>プロジェクト設定を変更したとき</p>
+                        </div>
+                    </div>
+
+                    <h3>Claude Codeでのコミット作成</h3>
+                    <p>Claude Codeを使えば、適切なコミットメッセージも提案してもらえます：</p>
+
+                    <pre><code class="language-text">「現在の変更内容を確認して、適切なコミットメッセージを提案してください。
+その後、コミットを作成してください。」</code></pre>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-magic"></i> Claude Codeの提案例</h3>
+                        <p>Claude Codeは変更内容を分析して、以下のような提案をしてくれます：</p>
+                        <ul>
+                            <li>「feat: 自己紹介ページにスキルセクションを追加」</li>
+                            <li>「fix: モバイル表示時のレイアウト崩れを修正」</li>
+                            <li>「style: カラーパレットを統一し可読性を向上」</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 7 -->
+                <section id="section7">
+                    <h2>7. トラブルシューティング</h2>
+                    
+                    <p>Claude Codeを使っていると、様々な問題に遭遇することがあります。よくある問題とその解決方法を知っておきましょう。</p>
+
+                    <h3>よくある問題と解決方法</h3>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">🔧</div>
+                            <div>
+                                <h3>Claude Codeが応答しない</h3>
+                                <p><strong>原因：</strong> ネットワーク接続の問題、またはサービスの一時的な障害<br>
+                                <strong>解決方法：</strong> インターネット接続を確認し、しばらく待ってから再試行</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">🔧</div>
+                            <div>
+                                <h3>作成されたコードが動作しない</h3>
+                                <p><strong>原因：</strong> ファイルパスの間違い、タイポ、ブラウザキャッシュ<br>
+                                <strong>解決方法：</strong> 「コードが動作しません。エラーを確認してください」とClaude Codeに依頼</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">🔧</div>
+                            <div>
+                                <h3>期待した結果にならない</h3>
+                                <p><strong>原因：</strong> 依頼内容が不明確、または複雑すぎる<br>
+                                <strong>解決方法：</strong> より具体的に要望を伝え直す</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">🔧</div>
+                            <div>
+                                <h3>Gitでエラーが発生</h3>
+                                <p><strong>原因：</strong> コンフリクト、設定不備、権限問題<br>
+                                <strong>解決方法：</strong> エラーメッセージをClaude Codeに見せて解決方法を聞く</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>効果的な質問の仕方</h3>
+                    <div class="code-comparison">
+                        <div class="code-before">
+                            <h4>❌ 悪い質問</h4>
+                            <pre><code class="language-text">「動きません」
+「エラーです」
+「おかしいです」</code></pre>
+                        </div>
+                        <div class="code-after">
+                            <h4>✅ 良い質問</h4>
+                            <pre><code class="language-text">「CSSファイルを読み込んでいるはずなのに、
+スタイルが適用されません。
+HTMLファイルでの読み込み方法を確認してください」
+
+「以下のエラーメッセージが表示されます：
+[エラーメッセージをコピー]
+解決方法を教えてください」</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-question-circle"></i> 質問時のポイント</h3>
+                        <ul>
+                            <li><strong>具体的に</strong>：何をしようとして、何が起きたかを明確に</li>
+                            <li><strong>エラーメッセージを含める</strong>：正確な情報を提供</li>
+                            <li><strong>期待する結果を伝える</strong>：どうなってほしいかを明確に</li>
+                            <li><strong>試したことを報告</strong>：既に試行錯誤した内容があれば共有</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 8 -->
+                <section id="section8">
+                    <h2>8. 次のステップへの案内</h2>
+                    
+                    <p>基本的なWebページ作成とGit操作をマスターしたら、次のレベルに進みましょう。Claude Codeの真価はより複雑なプロジェクトで発揮されます。</p>
+
+                    <h3>学習の進め方</h3>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4>継続学習</h4>
+                            <p>毎日少しずつでもClaude Codeを使って、慣れていきましょう</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-project-diagram"></i>
+                            <h4>プロジェクト発展</h4>
+                            <p>作成したサイトに新しい機能を追加していきましょう</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-users"></i>
+                            <h4>コミュニティ参加</h4>
+                            <p>他の開発者と交流して、知識を深めましょう</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-book"></i>
+                            <h4>知識拡張</h4>
+                            <p>関連技術（HTML、CSS、JavaScript）も学習しましょう</p>
+                        </div>
+                    </div>
+
+                    <h3>次に読むべき記事</h3>
+                    <div class="info-box">
+                        <h3><i class="fas fa-arrow-right"></i> おすすめの学習順序</h3>
+                        <ol>
+                            <li><strong>【基本操作編】</strong> Claude Codeのファイル管理術</li>
+                            <li><strong>【基本操作編】</strong> プロンプト書き方の基本</li>
+                            <li><strong>【実践編】</strong> レスポンシブWebサイト作成</li>
+                            <li><strong>【実践編】</strong> JavaScriptとの連携</li>
+                            <li><strong>【応用編】</strong> フレームワークを使った開発</li>
+                        </ol>
+                    </div>
+
+                    <h3>実践課題</h3>
+                    <p>今回学んだ内容を定着させるため、以下の課題に挑戦してみてください：</p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">📝</div>
+                            <div>
+                                <h3>課題1: サイトの拡張</h3>
+                                <p>作成した自己紹介サイトに、お問い合わせフォームを追加してください</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">📝</div>
+                            <div>
+                                <h3>課題2: スタイル改善</h3>
+                                <p>ダークモード切り替え機能を追加してください</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">📝</div>
+                            <div>
+                                <h3>課題3: ポートフォリオ化</h3>
+                                <p>作品紹介ページを追加して、ポートフォリオサイトにしてください</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>学習リソース</h3>
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>分野</th>
+                                    <th>おすすめリソース</th>
+                                    <th>学習目的</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>HTML/CSS基礎</td>
+                                    <td>MDN Web Docs、W3Schools</td>
+                                    <td>Web技術の基礎固め</td>
+                                </tr>
+                                <tr>
+                                    <td>JavaScript</td>
+                                    <td>JavaScript.info、Codecademy</td>
+                                    <td>動的なWebサイト作成</td>
+                                </tr>
+                                <tr>
+                                    <td>Git/GitHub</td>
+                                    <td>Pro Git（公式書籍）、GitHub Learning Lab</td>
+                                    <td>バージョン管理の深い理解</td>
+                                </tr>
+                                <tr>
+                                    <td>デザイン</td>
+                                    <td>Figma、Adobe XD チュートリアル</td>
+                                    <td>デザインスキル向上</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-box">
+                        <h3><i class="fas fa-star"></i> 成功の秘訣</h3>
+                        <ul>
+                            <li><strong>小さく始める</strong>：複雑なプロジェクトよりも、シンプルなものから</li>
+                            <li><strong>定期的に実践</strong>：週に数回はClaude Codeを使う習慣をつける</li>
+                            <li><strong>失敗を恐れない</strong>：エラーは学習の機会と捉える</li>
+                            <li><strong>コミュニティを活用</strong>：困ったときは他の開発者に相談</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Article Footer -->
+                <footer class="article-footer">
+                    <!-- Share Section -->
+                    <div class="article-share">
+                        <h3>この記事を共有</h3>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn twitter">
+                                <i class="fab fa-twitter"></i>
+                                Twitter
+                            </a>
+                            <a href="#" class="share-btn facebook">
+                                <i class="fab fa-facebook-f"></i>
+                                Facebook
+                            </a>
+                            <a href="#" class="share-btn hatena">
+                                <i class="fas fa-bookmark"></i>
+                                はてな
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Author -->
+                    <div class="article-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Claude Code Guide 編集部</h4>
+                            <p>Claude Codeの活用方法を日々研究し、初心者から上級者まで役立つ情報をお届けします。実際の開発現場での経験を基に、実践的な内容を心がけています。</p>
+                        </div>
+                    </div>
+
+                    <!-- Related Articles -->
+                    <div class="related-articles">
+                        <h3>関連記事</h3>
+                        <div class="related-grid">
+                            <a href="what-is-claude-code.html" class="related-card">
+                                <h4>【2025年最新】Claude Codeとは？AI時代の新しい開発体験</h4>
+                                <p>Claude Codeの基本概念と特徴を詳しく解説</p>
+                            </a>
+                            <a href="installation-guide.html" class="related-card">
+                                <h4>【完全ガイド】Claude Codeのインストールから初期設定まで</h4>
+                                <p>環境別の詳細なセットアップ手順</p>
+                            </a>
+                            <a href="#" class="related-card">
+                                <h4>【基本操作編】効果的なプロンプトの書き方</h4>
+                                <p>Claude Codeとの対話を最適化するテクニック</p>
+                            </a>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>カテゴリー</h4>
+                <ul>
+                    <li><a href="#">入門編</a></li>
+                    <li><a href="#">基本操作編</a></li>
+                    <li><a href="#">実践編</a></li>
+                    <li><a href="#">応用編</a></li>
+                    <li><a href="#">Tips & Tricks</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>人気記事</h4>
+                <ul>
+                    <li><a href="what-is-claude-code.html">Claude Codeとは？</a></li>
+                    <li><a href="installation-guide.html">インストールガイド</a></li>
+                    <li><a href="first-project-guide.html">はじめてのプロジェクト</a></li>
+                    <li><a href="#">プロンプト作成術</a></li>
+                    <li><a href="#">チーム開発のコツ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>リソース</h4>
+                <ul>
+                    <li><a href="#">公式ドキュメント</a></li>
+                    <li><a href="#">サンプルコード</a></li>
+                    <li><a href="#">テンプレート集</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">用語集</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>フォロー</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="Qiita"><i class="fas fa-external-link-alt"></i></a>
+                    <a href="#" aria-label="Zenn"><i class="fas fa-book"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Claude Code完全ガイド. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
