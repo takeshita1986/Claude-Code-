@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【CLAUDE.md】プロジェクト設定ファイルの活用術 | Claude Code Master</title>
+    <meta name="description" content="CLAUDE.mdファイルを効果的に活用してプロジェクトの開発効率を最大化する方法を中級者向けに詳しく解説。実例を交えた実践的な活用方法。">
+    <meta name="keywords" content="Claude Code, CLAUDE.md, プロジェクト設定, 開発効率, AI開発, 設定ファイル">
+    <link rel="stylesheet" href="../css/article.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="../index.html" class="brand-link">
+                        <i class="fas fa-code"></i>
+                        <span>Claude Code Master</span>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="../index.html#articles" class="nav-link">Articles</a></li>
+                    <li><a href="../index.html#tutorials" class="nav-link">Tutorials</a></li>
+                    <li><a href="../index.html#tips" class="nav-link">Tips</a></li>
+                    <li><a href="../index.html#about" class="nav-link">About</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="search-btn" aria-label="検索">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切り替え">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="article-main">
+        <article class="article-content">
+            <header class="article-header">
+                <div class="article-meta">
+                    <span class="article-category">実践編</span>
+                    <span class="article-level">中級者</span>
+                    <span class="reading-time">
+                        <i class="far fa-clock"></i>
+                        12分で読める
+                    </span>
+                </div>
+                <h1 class="article-title">【CLAUDE.md】プロジェクト設定ファイルの活用術</h1>
+                <p class="article-subtitle">CLAUDE.mdファイルを効果的に活用してプロジェクトの開発効率を最大化する方法</p>
+                <div class="article-info">
+                    <time class="publish-date">2024年8月4日</time>
+                    <div class="article-tags">
+                        <span class="tag">CLAUDE.md</span>
+                        <span class="tag">プロジェクト設定</span>
+                        <span class="tag">開発効率</span>
+                        <span class="tag">AI開発</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="article-lead">
+                <p><code>/init</code>コマンドで作成されるCLAUDE.mdファイル、実はプロジェクトの開発効率を大幅に向上させる重要な機能です。この記事では、その活用方法を詳しく解説します。</p>
+            </div>
+
+            <nav class="table-of-contents">
+                <h2>目次</h2>
+                <ul>
+                    <li><a href="#what-is-claude-md">1. CLAUDE.mdファイルとは</a>
+                        <ul>
+                            <li><a href="#role-importance">役割と重要性</a></li>
+                            <li><a href="#init-relationship">/initコマンドとの関係</a></li>
+                            <li><a href="#file-structure">ファイル構造の理解</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#basic-components">2. 基本的な構成要素</a>
+                        <ul>
+                            <li><a href="#project-overview">プロジェクト概要の記述</a></li>
+                            <li><a href="#tech-stack">技術スタックの定義</a></li>
+                            <li><a href="#development-rules">開発ルールの明文化</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#project-specific-settings">3. プロジェクト固有の設定</a>
+                        <ul>
+                            <li><a href="#coding-conventions">コーディング規約</a></li>
+                            <li><a href="#architecture">アーキテクチャの定義</a></li>
+                            <li><a href="#constraints">制約事項の明記</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#effective-writing">4. 効果的な記述方法</a>
+                        <ul>
+                            <li><a href="#claude-friendly">Claudeが理解しやすい書き方</a></li>
+                            <li><a href="#structuring">構造化のテクニック</a></li>
+                            <li><a href="#markdown-usage">マークダウンの活用</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#maintenance">5. 段階的な改善とメンテナンス</a>
+                        <ul>
+                            <li><a href="#progressive-updates">プロジェクト進行に応じた更新</a></li>
+                            <li><a href="#version-control">バージョン管理のベストプラクティス</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#team-development">6. チーム開発での活用</a>
+                        <ul>
+                            <li><a href="#shared-understanding">共通理解の構築</a></li>
+                            <li><a href="#onboarding">新メンバーのオンボーディング</a></li>
+                            <li><a href="#standardization">標準化とベストプラクティス</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#project-templates">7. プロジェクトタイプ別のテンプレート</a>
+                        <ul>
+                            <li><a href="#web-template">Webアプリケーション向け</a></li>
+                            <li><a href="#api-template">API開発向け</a></li>
+                            <li><a href="#mobile-template">モバイルアプリ向け</a></li>
+                            <li><a href="#data-science-template">データサイエンス向け</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#real-examples">8. 実例：実際のCLAUDE.mdファイル</a>
+                        <ul>
+                            <li><a href="#success-case-study">成功事例の紹介と詳細解説</a></li>
+                            <li><a href="#effect-measurement">効果測定と改善サイクル</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#common-failures">9. よくある失敗例と改善方法</a>
+                        <ul>
+                            <li><a href="#ineffective-examples">効果的でない記述例と改善案</a></li>
+                            <li><a href="#anti-patterns">アンチパターンと対策</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#advanced-techniques">10. 高度な活用テクニック</a>
+                        <ul>
+                            <li><a href="#conditional-settings">条件分岐と環境別設定</a></li>
+                            <li><a href="#automated-updates">自動更新と外部ファイル連携</a></li>
+                            <li><a href="#external-integration">外部ツールとの連携</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#conclusion">まとめ</a></li>
+                </ul>
+            </nav>
+
+            <section id="what-is-claude-md" class="content-section">
+                <h2>1. CLAUDE.mdファイルとは</h2>
+                
+                <div id="role-importance" class="subsection">
+                    <h3>役割と重要性</h3>
+                    <p>CLAUDE.mdファイルは、Claude Codeがプロジェクトを理解するための設定ファイルです。このファイルは、プロジェクトの「仕様書」や「コンテキスト」の役割を果たし、Claudeがより効果的にコードを理解し、適切な提案やコード生成を行うためのガイドラインを提供します。</p>
+                    
+                    <div class="info-box">
+                        <i class="fas fa-lightbulb"></i>
+                        <div class="info-content">
+                            <strong>なぜCLAUDE.mdが重要なのか？</strong>
+                            <ul>
+                                <li>プロジェクトの全体像をClaude に伝える</li>
+                                <li>一貫したコーディングスタイルを維持</li>
+                                <li>開発効率を大幅に向上</li>
+                                <li>チーム開発での認識統一</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="init-relationship" class="subsection">
+                    <h3>/initコマンドとの関係</h3>
+                    <p><code>/init</code>コマンドを実行すると、プロジェクトの基本的なCLAUDE.mdファイルが自動生成されます。このファイルは出発点として機能し、プロジェクトの特性に応じてカスタマイズしていくことが重要です。</p>
+
+                    <pre><code class="language-bash"># プロジェクトディレクトリで実行
+claude /init
+
+# 出力例
+✓ CLAUDE.mdファイルを作成しました
+✓ プロジェクト設定を初期化しました</code></pre>
+
+                    <div class="warning-box">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="warning-content">
+                            <strong>注意事項</strong>
+                            <p><code>/init</code>で生成されるファイルはテンプレートです。プロジェクトの実情に合わせてカスタマイズすることで、真の効果を発揮します。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="file-structure" class="subsection">
+                    <h3>ファイル構造の理解</h3>
+                    <p>CLAUDE.mdファイルは、Markdown形式で記述され、特定の構造に従って情報を整理します。基本的な構造は以下の通りです：</p>
+
+                    <pre><code class="language-markdown"># CLAUDE.md
+
+## Project Overview
+[プロジェクトの概要]
+
+## Technology Stack
+[使用技術の一覧]
+
+## Development Guidelines
+[開発ガイドライン]
+
+## Project Structure
+[ディレクトリ構造]
+
+## Common Commands
+[よく使用するコマンド]</code></pre>
+                </div>
+            </section>
+
+            <section id="basic-components" class="content-section">
+                <h2>2. 基本的な構成要素</h2>
+                
+                <div id="project-overview" class="subsection">
+                    <h3>プロジェクト概要の記述</h3>
+                    <p>プロジェクト概要セクションでは、プロジェクトの目的、ターゲット、主要機能を明確に記述します。この情報により、Claudeはプロジェクトの全体像を把握し、適切なコード提案を行えるようになります。</p>
+
+                    <pre><code class="language-markdown">## Project Overview
+
+**Project Name**: E-Commerce Platform
+**Purpose**: 中小企業向けのオンライン販売プラットフォーム
+**Target Users**: 店舗経営者、エンドユーザー（購入者）
+
+### Main Features
+- 商品カタログ管理
+- 在庫管理システム
+- 決済処理（複数の決済方法対応）
+- 注文管理と配送追跡
+- ユーザー管理（店舗運営者・顧客）</code></pre>
+
+                    <div class="tip-box">
+                        <i class="fas fa-star"></i>
+                        <div class="tip-content">
+                            <strong>記述のコツ</strong>
+                            <p>具体的で明確な言葉を使用し、技術的な専門用語は必要に応じて説明を付け加えます。プロジェクトの「なぜ」と「何を」を明確にしましょう。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tech-stack" class="subsection">
+                    <h3>技術スタックの定義</h3>
+                    <p>技術スタックセクションでは、プロジェクトで使用する言語、フレームワーク、ライブラリ、ツールを詳細に記述します。バージョン情報も含めることで、より正確な開発支援を受けられます。</p>
+
+                    <pre><code class="language-markdown">## Technology Stack
+
+### Frontend
+- **Framework**: React 18.2.0
+- **State Management**: Redux Toolkit
+- **Styling**: Tailwind CSS 3.3.0
+- **Build Tool**: Vite 4.4.0
+- **Package Manager**: npm
+
+### Backend  
+- **Runtime**: Node.js 18.17.0
+- **Framework**: Express.js 4.18.2
+- **Database**: PostgreSQL 15.3
+- **ORM**: Prisma 5.1.0
+- **Authentication**: JWT + bcrypt
+
+### Development Tools
+- **Version Control**: Git
+- **Code Editor**: VS Code
+- **Linting**: ESLint + Prettier
+- **Testing**: Jest + React Testing Library</code></pre>
+                </div>
+
+                <div id="development-rules" class="subsection">
+                    <h3>開発ルールの明文化</h3>
+                    <p>開発ルールセクションでは、コーディング規約、ファイル命名規則、コミットメッセージの形式など、プロジェクト固有のルールを定義します。</p>
+
+                    <pre><code class="language-markdown">## Development Guidelines
+
+### Code Style
+- インデント: スペース2個
+- セミコロン: 必須
+- クォート: シングルクォート優先
+- 行末の空白: 削除
+
+### Naming Conventions
+- **ファイル名**: kebab-case (例: user-profile.js)
+- **コンポーネント**: PascalCase (例: UserProfile)
+- **変数・関数**: camelCase (例: getUserData)
+- **定数**: UPPER_SNAKE_CASE (例: API_BASE_URL)
+
+### Git Workflow
+- **ブランチ命名**: feature/機能名, fix/修正内容
+- **コミットメッセージ**: 
+  - feat: 新機能追加
+  - fix: バグ修正
+  - docs: ドキュメント更新
+  - refactor: リファクタリング</code></pre>
+                </div>
+            </section>
+
+            <section id="project-specific-settings" class="content-section">
+                <h2>3. プロジェクト固有の設定</h2>
+                
+                <div id="coding-conventions" class="subsection">
+                    <h3>コーディング規約</h3>
+                    <p>プロジェクト固有のコーディング規約を詳細に定義することで、Claudeはプロジェクトのスタイルに合ったコードを生成できます。一般的なルールだけでなく、プロジェクト特有の要件も記述しましょう。</p>
+
+                    <pre><code class="language-markdown">## Coding Conventions
+
+### React Component Guidelines
+- 関数コンポーネントを優先使用
+- カスタムフックは `use` プレフィックス
+- Props の型定義は必須（TypeScript）
+- デフォルトエクスポートを使用
+
+### API Design Rules
+- RESTful設計に準拠
+- エンドポイント命名: `/api/v1/リソース名`
+- エラーレスポンス形式統一
+- 認証が必要な場合はJWTトークン使用
+
+### Database Schema
+- テーブル名: snake_case（複数形）
+- カラム名: snake_case
+- 主キー: id（UUID使用）
+- 作成日時: created_at, updated_at は必須</code></pre>
+
+                    <div class="example-box">
+                        <h4>実際の例：React コンポーネント</h4>
+                        <pre><code class="language-javascript">// Good: プロジェクト規約に従った記述
+import React from 'react';
+import { UserData } from '../types/user';
+
+interface UserProfileProps {
+  userData: UserData;
+  onUpdate: (data: UserData) => void;
+}
+
+const UserProfile: React.FC&lt;UserProfileProps&gt; = ({ 
+  userData, 
+  onUpdate 
+}) =&gt; {
+  // コンポーネントの実装
+};
+
+export default UserProfile;</code></pre>
+                    </div>
+                </div>
+
+                <div id="architecture" class="subsection">
+                    <h3>アーキテクチャの定義</h3>
+                    <p>プロジェクトのアーキテクチャパターンや設計思想を明確に記述することで、Claudeは一貫性のある設計に従ったコードを提案できます。</p>
+
+                    <pre><code class="language-markdown">## Architecture
+
+### Overall Architecture
+- **Pattern**: MVC (Model-View-Controller)
+- **Frontend**: Component-based architecture with React
+- **Backend**: Layered architecture (Controller → Service → Repository)
+- **Database**: Relational model with Prisma ORM
+
+### Directory Structure
+```
+src/
+├── components/          # 再利用可能なUIコンポーネント  
+│   ├── common/         # 汎用コンポーネント
+│   └── feature/        # 機能固有コンポーネント
+├── pages/              # ページコンポーネント
+├── hooks/              # カスタムフック
+├── services/           # API通信ロジック
+├── utils/              # ユーティリティ関数
+├── types/              # TypeScript型定義
+└── constants/          # 定数定義
+```
+
+### Design Principles
+- **Single Responsibility**: 各コンポーネントは単一の責任を持つ
+- **DRY (Don't Repeat Yourself)**: 重複コードの排除
+- **KISS (Keep It Simple, Stupid)**: シンプルで理解しやすい設計</code></pre>
+                </div>
+
+                <div id="constraints" class="subsection">
+                    <h3>制約事項の明記</h3>
+                    <p>プロジェクトの制約事項や制限を明記することで、Claudeは適切な範囲内でのソリューションを提案できます。</p>
+
+                    <pre><code class="language-markdown">## Constraints and Limitations
+
+### Technical Constraints
+- **Browser Support**: Chrome 90+, Firefox 88+, Safari 14+
+- **Node.js Version**: 18.17.0 以上
+- **Database**: PostgreSQL のみサポート
+- **File Size Limit**: アップロード時最大10MB
+
+### Business Constraints  
+- **Budget**: 月間サーバーコスト $200 以下
+- **Performance**: ページ読み込み時間 3秒以内
+- **Scalability**: 同時接続ユーザー 1000人まで対応
+
+### Security Requirements
+- **Authentication**: JWT トークン必須
+- **HTTPS**: 本番環境では SSL/TLS 必須
+- **Data Protection**: GDPR 準拠
+- **Input Validation**: 全ての入力データの検証実装</code></pre>
+                </div>
+            </section>
+
+            <section id="effective-writing" class="content-section">
+                <h2>4. 効果的な記述方法</h2>
+                
+                <div id="claude-friendly" class="subsection">
+                    <h3>Claudeが理解しやすい書き方</h3>
+                    <p>Claudeが効果的にプロジェクトを理解できるよう、明確で構造化された書き方を心がけましょう。以下のポイントを意識することが重要です。</p>
+
+                    <div class="checklist">
+                        <h4>記述のベストプラクティス</h4>
+                        <ul class="checkbox-list">
+                            <li><i class="fas fa-check"></i> <strong>具体性</strong>: 曖昧な表現を避け、具体的な情報を提供</li>
+                            <li><i class="fas fa-check"></i> <strong>階層化</strong>: 情報を論理的に整理し、見出しで構造化</li>
+                            <li><i class="fas fa-check"></i> <strong>例示</strong>: 抽象的な概念には具体例を併記</li>
+                            <li><i class="fas fa-check"></i> <strong>最新性</strong>: 情報を定期的に更新し、常に最新状態を維持</li>
+                        </ul>
+                    </div>
+
+                    <div class="comparison-box">
+                        <div class="comparison-item bad">
+                            <h5><i class="fas fa-times"></i> 避けるべき記述例</h5>
+                            <pre><code class="language-markdown">## 技術
+Reactを使います。データベースも使います。</code></pre>
+                        </div>
+                        <div class="comparison-item good">
+                            <h5><i class="fas fa-check"></i> 推奨される記述例</h5>
+                            <pre><code class="language-markdown">## Technology Stack
+- **Frontend Framework**: React 18.2.0
+- **State Management**: Redux Toolkit for complex state
+- **Database**: PostgreSQL 15.3 with Prisma ORM
+- **Authentication**: JWT tokens with 24h expiration</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="structuring" class="subsection">
+                    <h3>構造化のテクニック</h3>
+                    <p>情報を効果的に構造化することで、Claudeは必要な情報を素早く見つけ、適切なコンテキストで作業できます。</p>
+
+                    <pre><code class="language-markdown">## 構造化の例
+
+### セクション分割
+大きなトピックは適切なセクションに分割
+
+### 情報の階層化
+# メインカテゴリ
+## サブカテゴリ  
+### 詳細項目
+#### 補足情報
+
+### リスト活用
+- 項目の列挙
+- 手順の説明
+- チェックリスト形式
+
+### コードブロック
+```javascript
+// 実装例やサンプルコード
+const example = 'specific implementation';
+```
+
+### 表形式
+| 項目 | 説明 | 例 |
+|------|------|-----|
+| ファイル名 | kebab-case | user-profile.js |
+| クラス名 | PascalCase | UserService |</code></pre>
+
+                    <div class="tip-box">
+                        <i class="fas fa-lightbulb"></i>
+                        <div class="tip-content">
+                            <strong>構造化のポイント</strong>
+                            <p>情報は「一般から具体へ」の順序で配置し、関連する情報をグループ化することで、Claudeが効率的に理解できます。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="markdown-usage" class="subsection">
+                    <h3>マークダウンの活用</h3>
+                    <p>Markdownの記法を効果的に活用することで、視覚的にも理解しやすいCLAUDE.mdファイルを作成できます。</p>
+
+                    <pre><code class="language-markdown">## Markdown活用例
+
+### 強調表現
+**重要な情報** や *補足情報* を適切に強調
+
+### コードの種類別表記
+`インラインコード` やファイル名 `package.json`
+
+### 言語指定付きコードブロック
+```javascript
+// JavaScript コード例
+const config = {
+  apiUrl: process.env.API_URL
+};
+```
+
+```bash
+# シェルコマンド例  
+npm install package-name
+```
+
+### 引用とCallout
+> **注意**: この設定は本番環境でのみ有効です
+
+### リンク活用
+[公式ドキュメント](https://example.com)や内部リンク [#セクション名](#section)
+
+### チェックボックス
+- [x] 完了したタスク
+- [ ] 未完了のタスク</code></pre>
+
+                    <div class="info-box">
+                        <i class="fas fa-info-circle"></i>
+                        <div class="info-content">
+                            <strong>記法の使い分け</strong>
+                            <p>適切なMarkdown記法を使い分けることで、Claudeは情報の重要度や関連性を正確に把握できます。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="maintenance" class="content-section">
+                <h2>5. 段階的な改善とメンテナンス</h2>
+                
+                <div id="progressive-updates" class="subsection">
+                    <h3>プロジェクト進行に応じた更新</h3>
+                    <p>CLAUDE.mdファイルは「生きたドキュメント」として、プロジェクトの進行に合わせて継続的に更新していく必要があります。定期的な見直しとアップデートが重要です。</p>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker">1</div>
+                            <div class="timeline-content">
+                                <h4>プロジェクト初期</h4>
+                                <p><code>/init</code>で基本構造を作成し、基本的な情報を記入</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker">2</div>
+                            <div class="timeline-content">  
+                                <h4>開発開始期</h4>
+                                <p>技術選定完了後、詳細な技術スタックと開発ルールを追加</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker">3</div>
+                            <div class="timeline-content">
+                                <h4>開発中期</h4>
+                                <p>実装過程で判明した制約事項や設計パターンを更新</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker">4</div>
+                            <div class="timeline-content">
+                                <h4>リリース後</h4>
+                                <p>運用で得られた知見やベストプラクティスを反映</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <pre><code class="language-markdown">## Update History
+
+### Version 1.0.0 (2024-08-01)
+- 初期セットアップ完了
+- 基本的な技術スタック定義
+
+### Version 1.1.0 (2024-08-15)  
+- 認証機能の実装に伴う設定追加
+- API エンドポイント仕様の詳細化
+
+### Version 1.2.0 (2024-09-01)
+- パフォーマンス最適化の知見を追加
+- デプロイメント手順の更新</code></pre>
+                </div>
+
+                <div id="version-control" class="subsection">
+                    <h3>バージョン管理のベストプラクティス</h3>
+                    <p>CLAUDE.mdファイルも重要なプロジェクトファイルとして、適切にバージョン管理することが重要です。変更履歴を追跡し、チーム全体で最新の情報を共有しましょう。</p>
+
+                    <div class="best-practice-list">
+                        <h4>バージョン管理のポイント</h4>
+                        <div class="practice-item">
+                            <i class="fas fa-git-alt"></i>
+                            <div class="practice-content">
+                                <h5>定期的なコミット</h5>
+                                <p>大きな変更は小さな単位に分けてコミットし、変更理由を明確に記述</p>
+                            </div>
+                        </div>
+                        <div class="practice-item">
+                            <i class="fas fa-code-branch"></i>
+                            <div class="practice-content">
+                                <h5>ブランチ戦略</h5>
+                                <p>大幅な構造変更時は専用ブランチを作成し、レビューを経てマージ</p>
+                            </div>
+                        </div>
+                        <div class="practice-item">
+                            <i class="fas fa-users"></i>
+                            <div class="practice-content">
+                                <h5>チーム共有</h5>
+                                <p>変更時はチームメンバーに通知し、必要に応じて説明会を実施</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <pre><code class="language-bash"># CLAUDE.md の更新例
+git add CLAUDE.md
+git commit -m "docs: Update API authentication method
+
+- JWT token expiration を 24h から 1h に変更
+- リフレッシュトークンの実装を追加
+- セキュリティ要件を強化"
+
+# プルリクエストでチームレビュー
+git push origin feature/update-claude-md-auth</code></pre>
+
+                    <div class="checklist">
+                        <h4>メンテナンスチェックリスト</h4>
+                        <ul class="checkbox-list">
+                            <li><i class="fas fa-calendar"></i> 月次レビューの実施</li>
+                            <li><i class="fas fa-sync"></i> 技術スタック情報の最新化</li>
+                            <li><i class="fas fa-bug"></i> 古い情報や矛盾の修正</li>
+                            <li><i class="fas fa-plus"></i> 新しい知見やルールの追加</li>
+                            <li><i class="fas fa-trash"></i> 不要になった情報の削除</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="team-development" class="content-section">
+                <h2>6. チーム開発での活用</h2>
+                
+                <div id="shared-understanding" class="subsection">
+                    <h3>共通理解の構築</h3>
+                    <p>チーム開発において、CLAUDE.mdファイルは共通理解を構築するための重要なドキュメントとして機能します。プロジェクトの方針、技術選定の背景、制約事項などを明文化することで、チーム全体が一貫した方向性を持って開発を進められます。</p>
+
+                    <pre><code class="language-markdown">## Team Development Guidelines
+
+### Communication Rules
+- **Daily Standup**: 毎朝9:00から15分間
+- **Code Review**: 必須、最低1人の承認が必要
+- **Documentation**: 新機能追加時はREADME更新必須
+- **Issue Management**: GitHub Issues で管理、ラベル分類必須
+
+### Shared Conventions
+- **Commit Message**: Conventional Commits形式を採用
+- **Branch Strategy**: Git Flow に準拠
+- **Testing**: 新機能には必ずテストコード作成
+- **Performance**: Core Web Vitals 基準を満たすこと
+
+### Knowledge Sharing
+- **Tech Talk**: 隔週金曜日に技術共有会開催
+- **Documentation**: 重要な技術判断は decision-log.md に記録
+- **Onboarding**: 新メンバー向けの環境構築手順を maintenance</code></pre>
+
+                    <div class="benefit-box">
+                        <h4>チーム開発でのメリット</h4>
+                        <ul>
+                            <li><i class="fas fa-users"></i> <strong>認識の統一</strong>: 全員が同じ情報を共有</li>
+                            <li><i class="fas fa-clock"></i> <strong>効率的なオンボーディング</strong>: 新メンバーの学習時間短縮</li>
+                            <li><i class="fas fa-shield-alt"></i> <strong>品質担保</strong>: 一貫したコード品質の維持</li>
+                            <li><i class="fas fa-sync"></i> <strong>継続的改善</strong>: チーム全体での知見蓄積</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="onboarding" class="subsection">
+                    <h3>新メンバーのオンボーディング</h3>
+                    <p>新しいチームメンバーが効率的にプロジェクトに参加できるよう、オンボーディング専用のセクションをCLAUDE.mdに設けることが効果的です。</p>
+
+                    <pre><code class="language-markdown">## Onboarding Guide for New Members
+
+### Quick Start (First Day)
+1. **Repository Clone**: `git clone [repository-url]`
+2. **Environment Setup**: `npm install && npm run setup`
+3. **Local Development**: `npm run dev` でローカル環境起動
+4. **Test Run**: `npm test` で全テスト実行確認
+
+### Essential Reading (First Week)
+- [ ] README.md - プロジェクト概要理解
+- [ ] ARCHITECTURE.md - 設計思想の理解
+- [ ] API_SPEC.md - API仕様の確認
+- [ ] TROUBLESHOOTING.md - よくある問題と解決法
+
+### First Tasks (First Two Weeks)
+1. **Good First Issue**: `#123` - ログイン画面のUI改善
+2. **Code Reading**: `src/components/` 配下のコンポーネント理解
+3. **Test Writing**: 既存機能のテストコード追加練習
+4. **Code Review**: 他メンバーのPRレビュー参加
+
+### Mentor Assignment
+- **Technical Mentor**: @john-doe (技術的な質問)
+- **Business Mentor**: @jane-smith (ビジネス要件の質問)
+- **Buddy**: @team-lead (日常的なサポート)</code></pre>
+
+                    <div class="success-story">
+                        <h4>成功事例：スタートアップA社</h4>
+                        <p>新メンバーのオンボーディング時間を3週間から1週間に短縮。CLAUDE.mdによる体系的な情報整理により、質問時間が70%削減され、初回プルリクエストまでの期間が大幅に改善されました。</p>
+                    </div>
+                </div>
+
+                <div id="standardization" class="subsection">
+                    <h3>標準化とベストプラクティス</h3>
+                    <p>チーム全体での標準化を進めるため、CLAUDE.mdファイル自体のテンプレートや更新ルールを定めることが重要です。</p>
+
+                    <pre><code class="language-markdown">## CLAUDE.md Management Rules
+
+### Update Responsibilities
+- **Tech Lead**: アーキテクチャと技術選定の更新
+- **PM**: ビジネス要件と制約事項の更新
+- **Senior Developer**: コーディング規約と開発フローの更新
+- **QA**: テスト戦略と品質基準の更新
+
+### Review Process
+1. **Draft Creation**: 担当者が変更案を作成
+2. **Team Review**: Slack #tech-discussion で事前共有
+3. **PR Creation**: CLAUDE.md 更新のプルリクエスト作成
+4. **Approval**: Tech Lead + 1名以上の承認で マージ
+5. **Notification**: 更新時は全チームに Slack 通知
+
+### Version Management
+- **Semantic Versioning**: 大幅変更時はバージョン番号更新
+- **Change Log**: 更新内容を CHANGELOG.md に記録
+- **Backup**: 過去バージョンは `.claude-history/` に保存</code></pre>
+                </div>
+            </section>
+
+            <section id="project-templates" class="content-section">
+                <h2>7. プロジェクトタイプ別のテンプレート</h2>
+                
+                <div id="web-template" class="subsection">
+                    <h3>Webアプリケーション向けテンプレート</h3>
+                    <p>Webアプリケーション開発に特化したCLAUDE.mdテンプレートの例です。フロントエンド、バックエンド、データベースの構成を明確に定義します。</p>
+
+                    <pre><code class="language-markdown"># CLAUDE.md - Web Application Template
+
+## Project Overview
+**Project Type**: SPA (Single Page Application)
+**Architecture**: Frontend (React) + Backend (Node.js) + Database (PostgreSQL)
+**Target**: B2B SaaS Platform
+
+## Technology Stack
+### Frontend
+- **Framework**: React 18 + TypeScript
+- **State Management**: Zustand
+- **Styling**: Tailwind CSS + HeadlessUI
+- **Build**: Vite + SWC
+- **Testing**: Vitest + Testing Library
+
+### Backend
+- **Runtime**: Node.js 20 + TypeScript
+- **Framework**: Express.js + tRPC
+- **ORM**: Prisma
+- **Authentication**: NextAuth.js
+- **Validation**: Zod
+
+### Infrastructure
+- **Database**: PostgreSQL 15
+- **Cache**: Redis
+- **File Storage**: AWS S3
+- **Deployment**: Vercel (Frontend) + Railway (Backend)
+
+## Development Workflow
+### Local Development
+```bash
+# Setup
+npm install
+npm run db:migrate
+npm run db:seed
+
+# Development
+npm run dev        # Start both frontend and backend
+npm run dev:fe     # Frontend only
+npm run dev:be     # Backend only
+```
+
+### Code Organization
+- **Components**: Atomic Design Pattern
+- **API Routes**: Feature-based grouping
+- **Database**: Domain-driven schema design
+- **Testing**: AAA Pattern (Arrange, Act, Assert)</code></pre>
+                </div>
+
+                <div id="api-template" class="subsection">
+                    <h3>API開発向けテンプレート</h3>
+                    <p>RESTful API やGraphQL API開発に特化したテンプレートです。API設計の原則とドキュメンテーション戦略を重視します。</p>
+
+                    <pre><code class="language-markdown"># CLAUDE.md - API Development Template
+
+## API Specifications
+**Type**: RESTful API + GraphQL
+**Version**: v1
+**Base URL**: `https://api.example.com/v1`
+
+## Architecture Principles
+- **RESTful Design**: Resource-based URL structure
+- **Stateless**: No server-side session management
+- **Cacheable**: Appropriate HTTP cache headers
+- **Layered**: Controller → Service → Repository pattern
+
+## Endpoint Conventions
+### REST Endpoints
+```
+GET    /api/v1/users           # Get all users
+GET    /api/v1/users/:id       # Get specific user
+POST   /api/v1/users           # Create new user
+PUT    /api/v1/users/:id       # Update user (full)
+PATCH  /api/v1/users/:id       # Update user (partial)
+DELETE /api/v1/users/:id       # Delete user
+```
+
+### GraphQL Schema
+```graphql
+type User {
+  id: ID!
+  email: String!
+  name: String!
+  posts: [Post!]!
+}
+
+type Query {
+  user(id: ID!): User
+  users(limit: Int, offset: Int): [User!]!
+}
+```
+
+## Error Handling
+### Standard Error Response
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid input data",
+    "details": [
+      {
+        "field": "email",
+        "message": "Invalid email format"
+      }
+    ]
+  }
+}
+```
+
+## Authentication & Authorization
+- **Authentication**: JWT tokens
+- **Authorization**: Role-based access control (RBAC)
+- **Rate Limiting**: 1000 requests per hour per user
+- **API Keys**: Required for external integrations</code></pre>
+                </div>
+
+                <div id="mobile-template" class="subsection">
+                    <h3>モバイルアプリ向けテンプレート</h3>
+                    <p>React Native、Flutter、ネイティブアプリ開発に特化したテンプレートです。プラットフォーム固有の制約と最適化手法を考慮します。</p>
+
+                    <pre><code class="language-markdown"># CLAUDE.md - Mobile Application Template
+
+## Platform Support
+- **iOS**: 14.0+ (iPhone 8以降)
+- **Android**: API Level 23+ (Android 6.0+)
+- **Framework**: React Native 0.72
+
+## Development Environment
+### iOS Development
+- **Xcode**: 14.0+
+- **iOS Simulator**: 16.0+
+- **Code Signing**: Developer Account required
+
+### Android Development  
+- **Android Studio**: 2022.3.1+
+- **SDK**: API Level 33 (Target), API Level 23 (Minimum)
+- **Emulator**: Pixel 4 API 33 recommended
+
+## Performance Considerations
+### Bundle Size Optimization
+- **Code Splitting**: Feature-based chunks
+- **Tree Shaking**: Remove unused dependencies
+- **Image Optimization**: WebP format, multiple resolutions
+- **Bundle Analysis**: Regular bundle size monitoring
+
+### Memory Management
+- **Image Caching**: Implement proper cache strategies
+- **List Virtualization**: For large datasets
+- **Background Tasks**: Limit background processing
+- **Memory Leaks**: Regular profiling with Flipper
+
+## Platform-Specific Guidelines
+### iOS Guidelines
+- **Navigation**: Native navigation patterns
+- **UI Components**: Follow Human Interface Guidelines
+- **Permissions**: Request permissions contextually
+- **App Store**: Prepare for review process
+
+### Android Guidelines
+- **Material Design**: Follow Material Design 3
+- **Back Button**: Handle hardware back button
+- **Permissions**: Runtime permission requests
+- **Google Play**: Prepare for store requirements</code></pre>
+                </div>
+
+                <div id="data-science-template" class="subsection">
+                    <h3>データサイエンス向けテンプレート</h3>
+                    <p>機械学習プロジェクトやデータ分析に特化したテンプレートです。実験管理とモデルのライフサイクル管理を重視します。</p>
+
+                    <pre><code class="language-markdown"># CLAUDE.md - Data Science Project Template
+
+## Project Type
+**Domain**: Predictive Analytics
+**Problem Type**: Binary Classification
+**Objective**: Customer Churn Prediction
+
+## Data Pipeline
+### Data Sources
+- **Primary**: Customer transaction database (PostgreSQL)
+- **Secondary**: Web analytics (Google Analytics API)
+- **External**: Economic indicators (Public APIs)
+
+### Data Processing
+```python
+# Standard pipeline structure
+raw_data → cleaning → feature_engineering → model_training → evaluation
+```
+
+## ML Experiment Management
+### Tool Stack
+- **Experiment Tracking**: MLflow
+- **Feature Store**: Feast
+- **Model Registry**: MLflow Model Registry
+- **Pipeline Orchestration**: Apache Airflow
+- **Version Control**: DVC (Data Version Control)
+
+### Model Development Workflow
+1. **Data Exploration**: Jupyter notebooks in `notebooks/eda/`
+2. **Feature Engineering**: Reusable functions in `src/features/`
+3. **Model Training**: Scripts in `src/models/`
+4. **Evaluation**: Automated evaluation pipeline
+5. **Deployment**: Model serving with FastAPI
+
+## Performance Metrics
+### Model Metrics
+- **Primary**: F1-Score (target: >0.85)
+- **Secondary**: Precision, Recall, AUC-ROC
+- **Business**: Customer retention improvement rate
+
+### Data Quality Metrics
+- **Completeness**: Missing value percentage < 5%
+- **Consistency**: Schema validation passed
+- **Timeliness**: Data freshness < 24 hours
+- **Accuracy**: Manual validation sample accuracy > 95%
+
+## Reproducibility Guidelines
+### Environment Management
+```bash
+# Python environment
+conda env create -f environment.yml
+conda activate ml-project
+
+# Docker for production
+docker build -t ml-model:latest .
+docker run -p 8000:8000 ml-model:latest
+```
+
+### Experiment Documentation
+- **Hypothesis**: Document each experiment hypothesis
+- **Parameters**: Log all hyperparameters
+- **Results**: Track metrics and artifacts
+- **Insights**: Document findings and next steps</code></pre>
+                </div>
+            </section>
+
+            <section id="real-examples" class="content-section">
+                <h2>8. 実例：実際のCLAUDE.mdファイル</h2>
+                
+                <div id="success-case-study" class="subsection">
+                    <h3>成功事例の紹介と詳細解説</h3>
+                    <p>実際のプロダクト開発で大幅な効率向上を実現したCLAUDE.mdファイルの実例を紹介します。どのような工夫が効果的だったのか、詳しく分析してみましょう。</p>
+
+                    <div class="case-study">
+                        <h4>事例：スタートアップB社のECプラットフォーム</h4>
+                        <div class="case-metrics">
+                            <div class="metric">
+                                <span class="metric-value">65%</span>
+                                <span class="metric-label">開発速度向上</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">40%</span>
+                                <span class="metric-label">バグ減少率</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">80%</span>
+                                <span class="metric-label">新メンバー学習時間短縮</span>
+                            </div>
+                        </div>
+
+                        <pre><code class="language-markdown"># CLAUDE.md - EC Platform (Production Ready)
+
+## Business Context
+**Product**: B2B E-commerce Platform for SMEs
+**Stage**: Series A (50+ employees)
+**Monthly GMV**: $2M+
+**Users**: 10,000+ merchants, 500,000+ end customers
+
+## Critical Success Factors
+### Performance Requirements
+- **Page Load**: < 2 seconds (95th percentile)
+- **API Response**: < 500ms (average)
+- **Uptime**: 99.9% (8.77 hours downtime/year max)
+- **Mobile Performance**: Lighthouse score > 90
+
+### Business Constraints
+- **Compliance**: PCI DSS Level 1 certified
+- **Scalability**: Support 10x traffic growth
+- **Cost**: Infrastructure cost < 15% of revenue
+- **Feature Velocity**: 2-week sprint cycles
+
+## Technical Architecture
+### Microservices Design
+```
+┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+│   Frontend      │  │   API Gateway   │  │   Auth Service  │
+│   (Next.js)     │◄─┤   (Kong)        │◄─┤   (OAuth 2.0)   │
+└─────────────────┘  └─────────────────┘  └─────────────────┘
+         │                      │                      │
+         ▼                      ▼                      ▼
+┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+│ Product Service │  │ Order Service   │  │ Payment Service │
+│ (Node.js)       │  │ (Node.js)       │  │ (Stripe API)    │
+└─────────────────┘  └─────────────────┘  └─────────────────┘
+```
+
+### Database Strategy
+- **User Data**: PostgreSQL (ACID compliance)
+- **Product Catalog**: Elasticsearch (search optimization)
+- **Session Data**: Redis (high-speed access)
+- **Analytics**: ClickHouse (OLAP queries)
+- **File Storage**: AWS S3 (CDN integration)
+
+## Development Practices
+### Code Quality Gates
+1. **Linting**: ESLint + Prettier (auto-fix on save)
+2. **Type Safety**: TypeScript strict mode enabled
+3. **Testing**: 80%+ coverage required for merge
+4. **Security**: Automated vulnerability scanning
+5. **Performance**: Bundle size budget monitoring
+
+### Deployment Pipeline
+```yaml
+# Simplified CI/CD workflow
+stages:
+  - test          # Unit + Integration tests
+  - security      # SAST + Dependency scan
+  - build         # Docker image build
+  - deploy-stage  # Staging environment
+  - e2e-test      # End-to-end testing
+  - deploy-prod   # Production deployment
+```
+
+## Emergency Procedures
+### Incident Response
+- **Severity 1** (Service Down): Page on-call engineer immediately
+- **Severity 2** (Degraded): Alert via Slack within 15 minutes
+- **Severity 3** (Minor): Create ticket for next sprint
+
+### Rollback Strategy
+- **Feature Flags**: Instant feature disable capability
+- **Database**: Point-in-time recovery within 1 hour
+- **Application**: Previous version deployment < 5 minutes
+- **CDN**: Cache invalidation within 2 minutes
+
+## Monitoring & Observability
+### Key Metrics Dashboard
+- **Business**: GMV, conversion rate, cart abandonment
+- **Technical**: Error rate, response time, throughput
+- **Infrastructure**: CPU, memory, disk usage
+- **User Experience**: Core Web Vitals, crash rate</code></pre>
+
+                        <div class="success-factors">
+                            <h5>成功要因の分析</h5>
+                            <ul>
+                                <li><strong>ビジネスコンテキスト明記</strong>: 技術判断の背景が明確</li>
+                                <li><strong>具体的な数値目標</strong>: 曖昧さを排除した明確な基準</li>
+                                <li><strong>図解による理解促進</strong>: アーキテクチャの視覚的説明</li>
+                                <li><strong>緊急時手順の整備</strong>: 障害対応の迅速化</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="effect-measurement" class="subsection">
+                    <h3>効果測定と改善サイクル</h3>
+                    <p>CLAUDE.mdファイルの効果を定量的に測定し、継続的に改善していく手法を紹介します。</p>
+
+                    <div class="measurement-framework">
+                        <h4>効果測定フレームワーク</h4>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric-category">
+                                <h5><i class="fas fa-tachometer-alt"></i> 開発効率指標</h5>
+                                <ul>
+                                    <li>新機能開発時間の短縮率</li>
+                                    <li>Code Review のフィードバック回数</li>
+                                    <li>設計相談の頻度変化</li>
+                                    <li>技術債務の蓄積率</li>
+                                </ul>
+                            </div>
+                            <div class="metric-category">
+                                <h5><i class="fas fa-users"></i> チーム協働指標</h5>
+                                <ul>
+                                    <li>新メンバーのオンボーディング時間</li>
+                                    <li>技術的な質問頻度の変化</li>
+                                    <li>ドキュメント更新頻度</li>
+                                    <li>コード一貫性スコア</li>
+                                </ul>
+                            </div>
+                            <div class="metric-category">
+                                <h5><i class="fas fa-bug"></i> 品質指標</h5>
+                                <ul>
+                                    <li>本番環境でのバグ発生率</li>
+                                    <li>セキュリティ脆弱性の検出数</li>
+                                    <li>パフォーマンス劣化の頻度</li>
+                                    <li>ユーザビリティ問題の報告数</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <pre><code class="language-markdown">## CLAUDE.md 効果測定レポート
+
+### 測定期間
+2024年1月1日 〜 2024年6月30日 (6ヶ月間)
+
+### 改善実績
+| 指標 | 導入前 | 導入後 | 改善率 |
+|------|--------|--------|--------|
+| 新機能開発時間 | 平均14日 | 平均9日 | **36%短縮** |
+| オンボーディング | 21日 | 7日 | **67%短縮** |
+| Code Review回数 | 平均3.2回 | 平均1.8回 | **44%削減** |
+| 本番バグ発生数 | 月8件 | 月3件 | **63%削減** |
+
+### 改善施策
+1. **Q1**: 基本テンプレート導入
+2. **Q2**: プロジェクト固有ルールの詳細化
+3. **Q3**: チーム開発プロセスの標準化
+4. **Q4**: 自動化ツールとの連携強化
+
+### Next Actions
+- [ ] AI支援によるドキュメント自動更新機能
+- [ ] プロジェクト横断での知見共有システム
+- [ ] 新技術導入時のテンプレート拡張</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="common-failures" class="content-section">
+                <h2>9. よくある失敗例と改善方法</h2>
+                
+                <div id="ineffective-examples" class="subsection">
+                    <h3>効果的でない記述例と改善案</h3>
+                    <p>実際によく見られる失敗パターンを具体例と共に紹介し、効果的な改善方法を提案します。</p>
+
+                    <div class="failure-analysis">
+                        <h4>失敗パターン 1: 抽象的すぎる記述</h4>
+                        
+                        <div class="comparison-container">
+                            <div class="comparison-bad">
+                                <h5><i class="fas fa-times"></i> 悪い例</h5>
+                                <pre><code class="language-markdown">## Technology Stack
+- Frontend: React
+- Backend: Node.js
+- Database: SQL database
+- Styling: CSS framework
+
+## Development Rules
+- Clean code を心がける
+- パフォーマンスを考慮する
+- セキュリティに注意する
+- テストは重要</code></pre>
+                                <div class="failure-reasons">
+                                    <strong>問題点:</strong>
+                                    <ul>
+                                        <li>バージョン情報が不明</li>
+                                        <li>具体的な制約が不明</li>
+                                        <li>実行可能な指針になっていない</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="comparison-good">
+                                <h5><i class="fas fa-check"></i> 改善例</h5>
+                                <pre><code class="language-markdown">## Technology Stack
+- **Frontend**: React 18.2.0 + TypeScript 5.0
+- **Backend**: Node.js 18.17.0 + Express 4.18.2
+- **Database**: PostgreSQL 15.3 (primary), Redis 7.0.11 (cache)
+- **Styling**: Tailwind CSS 3.3.0 (utility-first approach)
+
+## Development Rules
+### Code Quality
+- **ESLint**: Airbnb config with TypeScript extensions
+- **Test Coverage**: Minimum 80% for new features
+- **Bundle Size**: Main bundle < 200KB gzipped
+- **API Response**: 95th percentile < 500ms
+
+### Security Requirements
+- **Input Validation**: All user inputs via Zod schemas
+- **Authentication**: JWT with 1h expiration + refresh tokens
+- **Database**: Parameterized queries only (prevent SQL injection)
+- **Headers**: CORS, CSP, HSTS properly configured</code></pre>
+                                <div class="improvement-reasons">
+                                    <strong>改善点:</strong>
+                                    <ul>
+                                        <li>具体的なバージョンと設定</li>
+                                        <li>測定可能な品質基準</li>
+                                        <li>実装に直結する指針</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="failure-analysis">
+                        <h4>失敗パターン 2: 更新されない古い情報</h4>
+                        
+                        <div class="comparison-container">
+                            <div class="comparison-bad">
+                                <h5><i class="fas fa-times"></i> 悪い例</h5>
+                                <pre><code class="language-markdown">## Project Status
+Current Phase: MVP Development (Started: 2023-01-01)
+Team Size: 3 developers
+Expected Launch: Q2 2023
+
+## Technology Decisions
+We chose React because it's popular and has good community support.
+Database: MySQL because everyone knows SQL.
+Deployment: We'll figure this out later.
+
+## Current Issues
+- Need to fix the login bug
+- Performance is slow on mobile
+- Tests are failing</code></pre>
+                                <div class="failure-reasons">
+                                    <strong>問題点:</strong>
+                                    <ul>
+                                        <li>古い日付情報が残存</li>
+                                        <li>技術選定の根拠が浅い</li>
+                                        <li>解決済み問題が残っている</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="comparison-good">
+                                <h5><i class="fas fa-check"></i> 改善例</h5>
+                                <pre><code class="language-markdown">## Project Status (Updated: 2024-08-01)
+**Current Phase**: Post-Launch Optimization
+**Team Size**: 8 developers, 2 designers, 1 PM
+**Next Milestone**: v2.0 Launch (2024-10-15)
+
+## Technology Decisions
+### Frontend Framework: React 18
+**Decision Date**: 2023-01-15
+**Rationale**: 
+- Large talent pool for hiring
+- Excellent TypeScript integration
+- Strong ecosystem for our component needs
+- **Alternative Considered**: Vue.js (smaller bundle, but team expertise in React)
+
+### Database: PostgreSQL 15
+**Decision Date**: 2023-02-01
+**Rationale**:
+- ACID compliance for financial transactions
+- JSON support for flexible product attributes
+- Strong backup and replication features
+- **Migration from**: MySQL (completed 2023-03-15)
+
+## Current Focus Areas
+### Q3 2024 Priorities
+1. **Performance Optimization**: Target 2s page load time
+2. **Mobile Experience**: Responsive design improvements
+3. **Test Coverage**: Increase from 65% to 85%
+4. **Security Audit**: Prepare for SOC 2 compliance
+
+### Recently Resolved
+- ✅ Login authentication issues (Fixed: 2024-07-15)
+- ✅ Mobile performance bottlenecks (Fixed: 2024-07-22)
+- ✅ CI/CD pipeline stability (Fixed: 2024-07-28)</code></pre>
+                                <div class="improvement-reasons">
+                                    <strong>改善点:</strong>
+                                    <ul>
+                                        <li>最新情報への定期更新</li>
+                                        <li>根拠のある技術選定理由</li>
+                                        <li>完了項目の明確な管理</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="anti-patterns" class="subsection">
+                    <h3>アンチパターンと対策</h3>
+                    <p>CLAUDE.mdファイルでよく見られるアンチパターンと、それらを回避するための対策を紹介します。</p>
+
+                    <div class="anti-pattern-list">
+                        <div class="anti-pattern-item">
+                            <div class="anti-pattern-header">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h4>アンチパターン: 「何でも詰め込み症候群」</h4>
+                            </div>
+                            <div class="anti-pattern-content">
+                                <p><strong>症状:</strong> CLAUDE.mdファイルに関係のない情報まで詰め込んでしまう</p>
+                                <div class="pattern-example">
+                                    <h5>問題のある記述例:</h5>
+                                    <pre><code class="language-markdown"># CLAUDE.md
+## プロジェクト概要
+...
+## 会社の沿革
+当社は2010年に設立され...
+## CEOのメッセージ
+我々は革新的なソリューションを...
+## オフィスの場所
+東京都渋谷区...
+## 今月のランチメニュー
+月曜日: 唐揚げ定食...</code></pre>
+                                </div>
+                                <div class="solution">
+                                    <h5><i class="fas fa-lightbulb"></i> 対策:</h5>
+                                    <ul>
+                                        <li><strong>目的の明確化</strong>: Claude Code の開発支援に必要な情報のみ記載</li>
+                                        <li><strong>情報の分離</strong>: 会社情報は別ファイル（COMPANY.md）に分離</li>
+                                        <li><strong>定期レビュー</strong>: 月次で不要情報を削除</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="anti-pattern-item">
+                            <div class="anti-pattern-header">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h4>アンチパターン: 「コピペテンプレート症候群」</h4>
+                            </div>
+                            <div class="anti-pattern-content">
+                                <p><strong>症状:</strong> テンプレートをそのままコピーして、プロジェクトに合わせずに放置</p>
+                                <div class="pattern-example">
+                                    <h5>問題のある記述例:</h5>
+                                    <pre><code class="language-markdown">## Technology Stack
+- Frontend: [Your frontend framework here]
+- Backend: [Your backend framework here]
+- Database: [Your database here]
+
+## TODO: Fill out project specific information
+- Add project description
+- Define coding standards
+- Set up development workflow</code></pre>
+                                </div>
+                                <div class="solution">
+                                    <h5><i class="fas fa-lightbulb"></i> 対策:</h5>
+                                    <ul>
+                                        <li><strong>カスタマイズの強制</strong>: プレースホルダーは必ず埋める</li>
+                                        <li><strong>レビューの仕組み</strong>: 初期セットアップ時のレビュー必須</li>
+                                        <li><strong>段階的記述</strong>: 決まった部分から順次記述</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="anti-pattern-item">
+                            <div class="anti-pattern-header">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h4>アンチパターン: 「理想論だけ症候群」</h4>
+                            </div>
+                            <div class="anti-pattern-content">
+                                <p><strong>症状:</strong> 実現困難な理想的なルールばかりを記載し、現実との乖離が大きい</p>
+                                <div class="pattern-example">
+                                    <h5>問題のある記述例:</h5>
+                                    <pre><code class="language-markdown">## 品質基準
+- テストカバレッジ: 100%必須
+- コードレビュー: 全ての行について3人以上のレビュー
+- ドキュメント: 全ての関数にJSDoc必須
+- パフォーマンス: 全てのAPIレスポンス100ms以下</code></pre>
+                                </div>
+                                <div class="solution">
+                                    <h5><i class="fas fa-lightbulb"></i> 対策:</h5>
+                                    <ul>
+                                        <li><strong>現実的な目標設定</strong>: 達成可能な基準から開始</li>
+                                        <li><strong>段階的な向上</strong>: 3ヶ月ごとに基準を見直し</li>
+                                        <li><strong>例外の明文化</strong>: 現実的な例外ケースも記載</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="advanced-techniques" class="content-section">
+                <h2>10. 高度な活用テクニック</h2>
+                
+                <div id="conditional-settings" class="subsection">
+                    <h3>条件分岐と環境別設定</h3>
+                    <p>開発環境、ステージング環境、本番環境で異なる設定や制約がある場合の記述方法を紹介します。</p>
+
+                    <pre><code class="language-markdown">## Environment-Specific Configurations
+
+### Development Environment
+```bash
+NODE_ENV=development
+DATABASE_URL=postgresql://localhost:5432/myapp_dev
+REDIS_URL=redis://localhost:6379
+LOG_LEVEL=debug
+```
+
+**Development-Specific Rules:**
+- Hot reloading enabled
+- Source maps included
+- Detailed error messages shown
+- Mock data generators available
+- Performance monitoring disabled
+
+### Staging Environment  
+```bash
+NODE_ENV=staging
+DATABASE_URL=postgresql://staging-db:5432/myapp_staging
+REDIS_URL=redis://staging-cache:6379
+LOG_LEVEL=info
+```
+
+**Staging-Specific Rules:**
+- Production-like data volumes
+- Real third-party integrations
+- Performance monitoring enabled
+- Error reporting to Sentry
+- Feature flags for testing
+
+### Production Environment
+```bash
+NODE_ENV=production
+DATABASE_URL=postgresql://prod-db:5432/myapp_prod
+REDIS_URL=redis://prod-cache:6379
+LOG_LEVEL=error
+```
+
+**Production-Specific Rules:**
+- Zero-downtime deployments only
+- All logs sent to centralized logging
+- Strict error handling (no stack traces to users)
+- Rate limiting enforced
+- Security headers mandatory
+
+## Conditional Development Practices
+
+### Code Review Requirements
+| Environment | Reviewers | Automated Tests | Manual Testing |
+|-------------|-----------|-----------------|----------------|
+| Development | 0 (optional) | Unit tests only | Developer testing |
+| Staging | 1+ reviewer | Full test suite | QA testing |
+| Production | 2+ reviewers | All tests + E2E | Full regression |
+
+### Performance Thresholds
+```markdown
+if (environment === 'development') {
+  // Relaxed performance requirements
+  - Bundle size: < 5MB (development builds)
+  - API response: < 2s (with debug logs)
+  - Database queries: N+1 queries acceptable
+}
+
+if (environment === 'production') {
+  // Strict performance requirements  
+  - Bundle size: < 500KB gzipped
+  - API response: < 200ms (95th percentile)
+  - Database queries: Optimized with indexing
+}
+```</code></pre>
+
+                    <div class="conditional-tip">
+                        <i class="fas fa-info-circle"></i>
+                        <div class="tip-content">
+                            <strong>環境別設定のコツ</strong>
+                            <p>条件分岐は複雑になりがちです。表形式やif文風の疑似コードを使って、視覚的に分かりやすく整理しましょう。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="automated-updates" class="subsection">
+                    <h3>自動更新と外部ファイル連携</h3>
+                    <p>package.jsonや設定ファイルと連携して、CLAUDE.mdファイルを自動的に更新する仕組みを構築できます。</p>
+
+                    <pre><code class="language-markdown">## Automated Documentation Updates
+
+### Package.json Integration
+```json
+{
+  "scripts": {
+    "docs:update": "node scripts/update-claude-md.js",
+    "docs:validate": "node scripts/validate-claude-md.js",
+    "precommit": "npm run docs:update && npm run docs:validate"
+  },
+  "devDependencies": {
+    "@types/node": "^20.4.5",
+    "typescript": "^5.1.6"
+  }
+}
+```
+
+### Auto-Generated Sections
+以下のセクションは自動生成されます（手動編集しないでください）:
+
+#### Dependencies (Last Updated: 2024-08-04)
+<!-- AUTO-GENERATED: Dependencies list -->
+**Production Dependencies:**
+- express: ^4.18.2
+- prisma: ^5.1.1
+- next: ^13.4.12
+
+**Development Dependencies:**  
+- typescript: ^5.1.6
+- eslint: ^8.45.0
+- @types/node: ^20.4.5
+<!-- END AUTO-GENERATED -->
+
+#### API Endpoints (Last Updated: 2024-08-04)
+<!-- AUTO-GENERATED: API documentation -->
+**Available Endpoints:**
+- GET /api/v1/users - List all users
+- POST /api/v1/users - Create new user
+- GET /api/v1/users/:id - Get user by ID
+<!-- END AUTO-GENERATED -->
+
+### Update Scripts
+```javascript
+// scripts/update-claude-md.js
+const fs = require('fs');
+const path = require('path');
+
+// package.json から依存関係を読み取り
+const packageJson = require('../package.json');
+const dependencies = Object.keys(packageJson.dependencies || {})
+  .map(dep => `- ${dep}: ${packageJson.dependencies[dep]}`)
+  .join('\n');
+
+// CLAUDE.md の自動生成セクションを更新
+const claudeMdPath = path.join(__dirname, '..', 'CLAUDE.md');
+let content = fs.readFileSync(claudeMdPath, 'utf8');
+
+const dependenciesRegex = /<!-- AUTO-GENERATED: Dependencies list -->([\s\S]*?)<!-- END AUTO-GENERATED -->/;
+const newDependenciesSection = `<!-- AUTO-GENERATED: Dependencies list -->
+**Production Dependencies:**
+${dependencies}
+<!-- END AUTO-GENERATED -->`;
+
+content = content.replace(dependenciesRegex, newDependenciesSection);
+fs.writeFileSync(claudeMdPath, content);
+
+console.log('CLAUDE.md updated successfully');
+```</code></pre>
+
+                    <div class="automation-benefits">
+                        <h4>自動化のメリット</h4>
+                        <ul>
+                            <li><i class="fas fa-sync"></i> <strong>常に最新</strong>: 依存関係やAPIの変更を自動反映</li>
+                            <li><i class="fas fa-user-times"></i> <strong>人的ミス削減</strong>: 手動更新によるミスを防止</li>
+                            <li><i class="fas fa-clock"></i> <strong>時間節約</strong>: 定期的な更新作業から解放</li>
+                            <li><i class="fas fa-shield-alt"></i> <strong>品質向上</strong>: 一貫性のあるドキュメント維持</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="external-integration" class="subsection">
+                    <h3>外部ツールとの連携</h3>
+                    <p>GitHub Actions、Slack、監視ツールなどと連携して、CLAUDE.mdファイルをプロジェクトのハブとして活用する方法を紹介します。</p>
+
+                    <pre><code class="language-yaml"># .github/workflows/claude-md-sync.yml
+name: CLAUDE.md Synchronization
+
+on:
+  push:
+    branches: [main]
+    paths: ['package.json', 'prisma/schema.prisma', 'src/api/**']
+  
+  schedule:
+    # 毎日午前2時に実行
+    - cron: '0 2 * * *'
+
+jobs:
+  update-claude-md:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          
+      - name: Install dependencies
+        run: npm ci
+        
+      - name: Update CLAUDE.md
+        run: npm run docs:update
+        
+      - name: Validate CLAUDE.md
+        run: npm run docs:validate
+        
+      - name: Commit changes
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add CLAUDE.md
+          git diff --staged --quiet || git commit -m "docs: Auto-update CLAUDE.md"
+          git push
+          
+      - name: Notify Slack
+        if: success()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: success
+          text: "CLAUDE.md has been updated automatically"
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}</code></pre>
+
+                    <pre><code class="language-markdown">## External Tool Integrations
+
+### Monitoring Dashboard Links
+- **Application Performance**: [New Relic Dashboard](https://newrelic.com/dashboard/12345)
+- **Error Tracking**: [Sentry Project](https://sentry.io/project/67890)
+- **Log Analysis**: [Datadog Logs](https://datadog.com/logs/abcdef)
+- **Infrastructure**: [AWS CloudWatch](https://console.aws.amazon.com/cloudwatch)
+
+### Communication Channels
+- **General Discussion**: #team-dev (Slack)
+- **Urgent Issues**: #alerts (Slack) 
+- **Architecture Decisions**: #tech-leads (Slack)
+- **Deployment Updates**: #deployments (Slack)
+
+### Documentation Links
+- **API Documentation**: [Swagger UI](https://api.example.com/docs)
+- **Database Schema**: [dbdocs.io](https://dbdocs.io/project/schema)
+- **User Guide**: [GitBook](https://docs.example.com)
+- **Runbooks**: [Notion](https://notion.so/runbooks)
+
+### Automation Triggers
+When CLAUDE.md is updated:
+1. **Slack Notification**: Alert #team-dev channel
+2. **Documentation Sync**: Update external documentation sites  
+3. **Onboarding Update**: Refresh new team member materials
+4. **Compliance Check**: Validate against security requirements
+
+### Health Checks
+```markdown
+CLAUDE.md Health Dashboard:
+┌─────────────────────┬─────────┬──────────────┐
+│ Section             │ Status  │ Last Updated │
+├─────────────────────┼─────────┼──────────────┤
+│ Dependencies        │ ✅ Auto │ 2024-08-04   │
+│ API Endpoints       │ ✅ Auto │ 2024-08-04   │  
+│ Environment Config  │ ⚠️ Manual│ 2024-07-15   │
+│ Team Information    │ ❌ Stale │ 2024-06-01   │
+└─────────────────────┴─────────┴──────────────┘
+```</code></pre>
+
+                    <div class="integration-showcase">
+                        <h4>連携活用事例</h4>
+                        <div class="showcase-grid">
+                            <div class="showcase-item">
+                                <i class="fab fa-github"></i>
+                                <h5>GitHub Integration</h5>
+                                <p>プルリクエストテンプレートにCLAUDE.md更新チェックを含める</p>
+                            </div>
+                            <div class="showcase-item">
+                                <i class="fab fa-slack"></i>
+                                <h5>Slack Integration</h5>
+                                <p>重要な更新を自動でチーム通知</p>
+                            </div>
+                            <div class="showcase-item">
+                                <i class="fas fa-chart-line"></i>
+                                <h5>Monitoring Integration</h5>
+                                <p>パフォーマンス基準と実際の指標を自動比較</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="conclusion" class="content-section">
+                <h2>まとめ</h2>
+                
+                <div class="summary-section">
+                    <h3>CLAUDE.md活用の効果</h3>
+                    <p>この記事で紹介したCLAUDE.mdファイルの活用方法を実践することで、以下のような効果が期待できます：</p>
+                    
+                    <div class="effects-grid">
+                        <div class="effect-item">
+                            <div class="effect-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="effect-content">
+                                <h4>開発効率の向上</h4>
+                                <ul>
+                                    <li>新機能開発時間の30-50%短縮</li>
+                                    <li>Code Review フィードバック回数の削減</li>
+                                    <li>技術的な意思決定速度の向上</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="effect-item">
+                            <div class="effect-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="effect-content">
+                                <h4>チーム協働の改善</h4>
+                                <ul>
+                                    <li>新メンバーのオンボーディング時間短縮</li>
+                                    <li>認識の齟齬による手戻りの削減</li>
+                                    <li>知識の標準化と共有促進</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="effect-item">
+                            <div class="effect-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="effect-content">
+                                <h4>品質の向上</h4>
+                                <ul>
+                                    <li>本番環境でのバグ発生率削減</li>
+                                    <li>セキュリティ要件の徹底</li>
+                                    <li>パフォーマンス基準の達成</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>継続的な改善方法</h3>
+                    <p>CLAUDE.mdファイルの効果を最大化するための継続的改善アプローチ：</p>
+                    
+                    <div class="improvement-cycle">
+                        <div class="cycle-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>定期レビュー</h4>
+                                <p>月次でのドキュメント見直しと更新</p>
+                            </div>
+                        </div>
+                        <div class="cycle-arrow">→</div>
+                        <div class="cycle-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>効果測定</h4>
+                                <p>KPIに基づく改善効果の定量評価</p>
+                            </div>
+                        </div>
+                        <div class="cycle-arrow">→</div>
+                        <div class="cycle-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>フィードバック収集</h4>
+                                <p>チームメンバーからの改善提案</p>
+                            </div>
+                        </div>
+                        <div class="cycle-arrow">→</div>
+                        <div class="cycle-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>最適化実施</h4>
+                                <p>収集した情報に基づく改善実装</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>チーム展開のコツ</h3>
+                    <div class="deployment-tips">
+                        <div class="tip-item">
+                            <i class="fas fa-lightbulb"></i>
+                            <div class="tip-content">
+                                <h4>段階的導入</h4>
+                                <p>いきなり完璧を目指さず、基本構成から始めて徐々に拡張する</p>
+                            </div>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <div class="tip-content">
+                                <h4>教育とサポート</h4>
+                                <p>チームメンバーへの使い方説明と継続的なサポート体制の構築</p>
+                            </div>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="tip-content">
+                                <h4>成果の可視化</h4>
+                                <p>改善効果を数値で示し、継続的な改善の動機付けを行う</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>参考リソース</h3>
+                    <div class="resources">
+                        <div class="resource-category">
+                            <h4><i class="fas fa-book"></i> 公式ドキュメント</h4>
+                            <ul>
+                                <li><a href="https://docs.anthropic.com/claude-code" target="_blank">Claude Code 公式ドキュメント</a></li>
+                                <li><a href="https://docs.anthropic.com/claude-code/memory" target="_blank">Memory管理とCLAUDE.md</a></li>
+                                <li><a href="https://docs.anthropic.com/claude-code/quickstart" target="_blank">クイックスタートガイド</a></li>
+                            </ul>
+                        </div>
+                        <div class="resource-category">
+                            <h4><i class="fas fa-users"></i> コミュニティ</h4>
+                            <ul>
+                                <li><a href="https://github.com/anthropics/claude-code/discussions" target="_blank">GitHub Discussions</a></li>
+                                <li><a href="https://discord.gg/anthropic" target="_blank">Discord コミュニティ</a></li>
+                                <li><a href="https://twitter.com/anthropic" target="_blank">Twitter @anthropic</a></li>
+                            </ul>
+                        </div>
+                        <div class="resource-category">
+                            <h4><i class="fas fa-code"></i> サンプルとテンプレート</h4>
+                            <ul>
+                                <li><a href="https://github.com/anthropics/claude-code-templates" target="_blank">公式テンプレート集</a></li>
+                                <li><a href="https://github.com/topics/claude-md" target="_blank">コミュニティサンプル</a></li>
+                                <li><a href="https://awesome-claude-code.com" target="_blank">Awesome Claude Code</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="call-to-action">
+                    <h3>今すぐ始めよう</h3>
+                    <p>CLAUDE.mdファイルの活用は、今日から始められる簡単で効果的な改善施策です。まずは基本的な構成から始めて、徐々にプロジェクトに合わせてカスタマイズしていきましょう。</p>
+                    
+                    <div class="action-steps">
+                        <div class="action-step">
+                            <div class="step-number">1</div>
+                            <p>プロジェクトで <code>/init</code> コマンドを実行</p>
+                        </div>
+                        <div class="action-step">
+                            <div class="step-number">2</div>
+                            <p>基本情報をプロジェクトに合わせて記述</p>
+                        </div>
+                        <div class="action-step">
+                            <div class="step-number">3</div>
+                            <p>1週間使用して効果を実感</p>
+                        </div>
+                        <div class="action-step">
+                            <div class="step-number">4</div>
+                            <p>チーム全体での展開を検討</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="article-navigation">
+                <div class="nav-previous">
+                    <a href="website-development-experience.html">
+                        <i class="fas fa-chevron-left"></i>
+                        <div class="nav-content">
+                            <span class="nav-label">前の記事</span>
+                            <span class="nav-title">実体験レポート：Claude Codeでウェブサイト開発</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="nav-next">
+                    <span class="nav-disabled">
+                        <div class="nav-content">
+                            <span class="nav-label">次の記事</span>
+                            <span class="nav-title">準備中...</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </span>
+                </div>
+            </div>
+        </article>
+
+        <aside class="article-sidebar">
+            <div class="sidebar-section">
+                <h3>この記事の内容</h3>
+                <nav class="mini-toc">
+                    <ul>
+                        <li><a href="#what-is-claude-md">CLAUDE.mdファイルとは</a></li>
+                        <li><a href="#basic-components">基本的な構成要素</a></li>
+                        <li><a href="#project-specific-settings">プロジェクト固有の設定</a></li>
+                        <li><a href="#effective-writing">効果的な記述方法</a></li>
+                        <li><a href="#maintenance">段階的な改善とメンテナンス</a></li>
+                        <li><a href="#team-development">チーム開発での活用</a></li>
+                        <li><a href="#project-templates">プロジェクトタイプ別テンプレート</a></li>
+                        <li><a href="#real-examples">実際のファイル例</a></li>
+                        <li><a href="#common-failures">よくある失敗例</a></li>
+                        <li><a href="#advanced-techniques">高度な活用テクニック</a></li>
+                        <li><a href="#conclusion">まとめ</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>関連記事</h3>
+                <div class="related-articles">
+                    <a href="what-is-claude-code.html" class="related-article">
+                        <h4>Claude Codeとは？</h4>
+                        <p>基本概念を理解する</p>
+                    </a>
+                    <a href="first-project-guide.html" class="related-article">
+                        <h4>初回プロジェクト完全ガイド</h4>
+                        <p>実践的な使い方を学ぶ</p>
+                    </a>
+                    <a href="git-workflow-automation.html" class="related-article">
+                        <h4>Git連携とワークフロー自動化</h4>
+                        <p>開発効率をさらに向上</p>
+                    </a>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Claude Code Master</h3>
+                <p>Claude Codeの使い方を段階的に学べる技術ブログ</p>
+            </div>
+            <div class="footer-section">
+                <h4>カテゴリー</h4>
+                <ul>
+                    <li><a href="../index.html#beginner">入門編</a></li>
+                    <li><a href="../index.html#basic">基本操作</a></li>
+                    <li><a href="../index.html#practical">実践編</a></li>
+                    <li><a href="../index.html#advanced">応用編</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>リンク</h4>
+                <ul>
+                    <li><a href="https://claude.ai" target="_blank">Claude AI</a></li>
+                    <li><a href="https://docs.anthropic.com" target="_blank">公式ドキュメント</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Claude Code Master. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

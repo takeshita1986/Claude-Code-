@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Claude Code Master - AI時代の新しい開発体験</title>
+    <link>https://claude-code-master.com</link>
+    <description>Claude Codeの使い方を完全解説。インストールから実践的な活用方法まで、初心者から上級者まで段階的に学べる技術ブログ。</description>
+    <language>ja</language>
+    <copyright>© 2025 Claude Code Master. All rights reserved.</copyright>
+    <lastBuildDate>Mon, 13 Jan 2025 00:00:00 GMT</lastBuildDate>
+    <pubDate>Mon, 13 Jan 2025 00:00:00 GMT</pubDate>
+    <generator>Claude Code Master RSS Generator</generator>
+    <atom:link href="https://claude-code-master.com/rss.xml" rel="self" type="application/rss+xml"/>
+    
+    <!-- 最新記事：Node.js REST API開発 -->
+    <item>
+      <title>【Node.js】REST API開発をClaude Codeで効率化</title>
+      <link>https://claude-code-master.com/articles/nodejs-rest-api-development.html</link>
+      <guid>https://claude-code-master.com/articles/nodejs-rest-api-development.html</guid>
+      <description>Express.js + TypeScript + Prismaを使った本格的なREST API開発をClaude Codeで効率化。JWT認証、データベース設計、テスト、デプロイまで完全網羅。</description>
+      <pubDate>Mon, 13 Jan 2025 00:00:00 GMT</pubDate>
+      <category>実践編</category>
+    </item>
+    
+    <!-- React記事 -->
+    <item>
+      <title>【React】Claude CodeでモダンWebアプリを爆速開発</title>
+      <link>https://claude-code-master.com/articles/react-claude-code-development.html</link>
+      <guid>https://claude-code-master.com/articles/react-claude-code-development.html</guid>
+      <description>Claude Codeを使ってReact + TypeScript + Next.jsの本格的なWebアプリケーションを開発する実践ガイド。実際のコード例とプロンプトで爆速開発を体感。</description>
+      <pubDate>Sun, 12 Jan 2025 00:00:00 GMT</pubDate>
+      <category>実践編</category>
+    </item>
+    
+    <!-- Git記事 -->
+    <item>
+      <title>【Git連携】Claude CodeでGitワークフローを自動化する方法</title>
+      <link>https://claude-code-master.com/articles/git-workflow-automation.html</link>
+      <guid>https://claude-code-master.com/articles/git-workflow-automation.html</guid>
+      <description>Claude CodeとGitの連携機能を活用し、ブランチ管理からデプロイまでを自動化する完全ガイド。自然言語でバージョン管理を効率化。</description>
+      <pubDate>Sat, 11 Jan 2025 00:00:00 GMT</pubDate>
+      <category>実践編</category>
+    </item>
+    
+    <!-- CLAUDE.md記事 -->
+    <item>
+      <title>【CLAUDE.md】プロジェクト設定ファイルの活用術</title>
+      <link>https://claude-code-master.com/articles/claude-md-project-settings.html</link>
+      <guid>https://claude-code-master.com/articles/claude-md-project-settings.html</guid>
+      <description>CLAUDE.mdファイルを効果的に活用してプロジェクトの開発効率を最大化する方法。基本構成から実践的な記述方法まで、中級者向けに詳しく解説。</description>
+      <pubDate>Sat, 11 Jan 2025 00:00:00 GMT</pubDate>
+      <category>実践編</category>
+    </item>
+    
+    <!-- プロンプト上級編 -->
+    <item>
+      <title>【効率化】プロンプトの書き方とベストプラクティス - 上級編</title>
+      <link>https://claude-code-master.com/articles/prompt-writing-advanced.html</link>
+      <guid>https://claude-code-master.com/articles/prompt-writing-advanced.html</guid>
+      <description>プロフェッショナルレベルのプロンプト技術。段階的プロンプト手法、高度なテクニック、再利用可能なテンプレート集で開発効率を最大化。</description>
+      <pubDate>Fri, 10 Jan 2025 00:00:00 GMT</pubDate>
+      <category>効率化編</category>
+    </item>
+    
+    <!-- プロンプト実践編 -->
+    <item>
+      <title>【効率化】プロンプトの書き方とベストプラクティス - 実践編</title>
+      <link>https://claude-code-master.com/articles/prompt-writing-practical.html</link>
+      <guid>https://claude-code-master.com/articles/prompt-writing-practical.html</guid>
+      <description>開発シーン別のプロンプト実例集。バグ修正、機能追加、コードレビューなど実際の場面で使える効果的なプロンプトパターンとDo's &amp; Don'ts。</description>
+      <pubDate>Thu, 09 Jan 2025 00:00:00 GMT</pubDate>
+      <category>効率化編</category>
+    </item>
+    
+    <!-- プロンプト基礎編 -->
+    <item>
+      <title>【効率化】プロンプトの書き方とベストプラクティス - 基礎編</title>
+      <link>https://claude-code-master.com/articles/prompt-writing-basics.html</link>
+      <guid>https://claude-code-master.com/articles/prompt-writing-basics.html</guid>
+      <description>Claude Codeで思い通りの結果を得るための基本的なプロンプト作成術。良いプロンプトの原則、効果的な構造、実用例、よくある間違いを詳しく解説。</description>
+      <pubDate>Wed, 08 Jan 2025 00:00:00 GMT</pubDate>
+      <category>効率化編</category>
+    </item>
+    
+    <!-- スラッシュコマンド記事 -->
+    <item>
+      <title>【まとめ】Claude Codeの全スラッシュコマンド解説</title>
+      <link>https://claude-code-master.com/articles/all-slash-commands-guide.html</link>
+      <guid>https://claude-code-master.com/articles/all-slash-commands-guide.html</guid>
+      <description>Claude Codeで使える全スラッシュコマンドを用途別に整理し、使用例付きで詳しく解説。辞書的に参照できる完全ガイド。</description>
+      <pubDate>Tue, 07 Jan 2025 00:00:00 GMT</pubDate>
+      <category>基本操作編</category>
+    </item>
+    
+    <!-- Web開発体験記事 -->
+    <item>
+      <title>【実践】Claude CodeでWebサイトを作ってみた - 開発体験レポート</title>
+      <link>https://claude-code-master.com/articles/website-development-experience.html</link>
+      <guid>https://claude-code-master.com/articles/website-development-experience.html</guid>
+      <description>実際にClaude Codeを使って、ゼロからWebサイトを構築した体験をレポート。2時間の開発過程を時系列で詳細記録。</description>
+      <pubDate>Mon, 06 Jan 2025 00:00:00 GMT</pubDate>
+      <category>実践</category>
+    </item>
+    
+    <!-- 初心者ガイド記事 -->
+    <item>
+      <title>【初心者向け】はじめてのClaude Code - プロジェクト作成からコミットまで</title>
+      <link>https://claude-code-master.com/articles/first-project-guide.html</link>
+      <guid>https://claude-code-master.com/articles/first-project-guide.html</guid>
+      <description>Claude Code初心者向けの実践ガイド。プロジェクト作成から初回コミットまでの手順を、よくある間違いと対処法と共に詳しく解説。</description>
+      <pubDate>Sun, 05 Jan 2025 00:00:00 GMT</pubDate>
+      <category>初心者向け</category>
+    </item>
+    
+    <!-- 基本記事 -->
+    <item>
+      <title>【2025年最新】Claude Codeとは？AI時代の新しい開発体験</title>
+      <link>https://claude-code-master.com/articles/what-is-claude-code.html</link>
+      <guid>https://claude-code-master.com/articles/what-is-claude-code.html</guid>
+      <description>Claude Codeは、Anthropic社が提供する革新的なAI開発支援ツールです。この記事では、Claude Codeの基本概念から実際の使用感まで、包括的に解説します。</description>
+      <pubDate>Sat, 04 Jan 2025 00:00:00 GMT</pubDate>
+      <category>入門編</category>
+    </item>
+    
+    <!-- インストール記事 -->
+    <item>
+      <title>【完全ガイド】Claude Codeのインストールから初期設定まで</title>
+      <link>https://claude-code-master.com/articles/installation-guide.html</link>
+      <guid>https://claude-code-master.com/articles/installation-guide.html</guid>
+      <description>Windows、Mac、Linuxそれぞれの環境でClaude Codeをセットアップする方法を、スクリーンショット付きで詳しく解説します。</description>
+      <pubDate>Fri, 03 Jan 2025 00:00:00 GMT</pubDate>
+      <category>セットアップ</category>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# サイトマップ
+Sitemap: https://claude-code-master.com/sitemap.xml
+
+# SEO最適化 - 重要ページの優先指定
+Allow: /articles/
+Allow: /css/
+Allow: /js/
+
+# 高価値コンテンツの優先クロール
+User-agent: Googlebot
+Allow: /articles/react-claude-code-development.html
+Allow: /articles/nodejs-rest-api-development.html
+Allow: /articles/what-is-claude-code.html
+Allow: /articles/prompt-writing-basics.html
+
+# 検索エンジン向け最適化
+Crawl-delay: 1

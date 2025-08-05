@@ -1,0 +1,148 @@
+{
+  "articles": [
+    {
+      "id": "what-is-claude-code",
+      "title": "【2025年最新】Claude Codeとは？AI時代の新しい開発体験",
+      "description": "Claude Codeは、Anthropic社が提供する革新的なAI開発支援ツールです。この記事では、Claude Codeの基本概念から実際の使用感まで、包括的に解説します。",
+      "category": "入門編",
+      "date": "2025-01-04",
+      "tags": ["Claude", "AI開発", "入門"],
+      "viewCount": 12345,
+      "likeCount": 567,
+      "commentCount": 89,
+      "featured": true
+    },
+    {
+      "id": "installation-guide",
+      "title": "【完全ガイド】Claude Codeのインストールから初期設定まで",
+      "description": "Windows、Mac、Linuxそれぞれの環境でClaude Codeをセットアップする方法を、スクリーンショット付きで詳しく解説します。",
+      "category": "セットアップ",
+      "date": "2025-01-03",
+      "tags": ["インストール", "セットアップ", "初期設定"],
+      "viewCount": 8901,
+      "likeCount": 234,
+      "commentCount": 56,
+      "featured": false
+    },
+    {
+      "id": "first-project-guide",
+      "title": "【初心者向け】はじめてのClaude Code - プロジェクト作成からコミットまで",
+      "description": "Claude Code初心者向けの実践ガイド。プロジェクト作成から初回コミットまでの手順を、よくある間違いと対処法と共に詳しく解説。",
+      "category": "初心者向け",
+      "date": "2025-01-05",
+      "tags": ["初心者", "実践", "プロジェクト作成", "Git"],
+      "viewCount": 3456,
+      "likeCount": 123,
+      "commentCount": 45,
+      "featured": false
+    },
+    {
+      "id": "website-development-experience",
+      "title": "【実践】Claude CodeでWebサイトを作ってみた - 開発体験レポート",
+      "description": "実際にClaude Codeを使って、ゼロからWebサイトを構築した体験をレポート。2時間の開発過程を時系列で詳細記録。",
+      "category": "実践",
+      "date": "2025-01-06",
+      "tags": ["実践", "Web開発", "体験談", "開発ログ"],
+      "viewCount": 5234,
+      "likeCount": 287,
+      "commentCount": 64,
+      "featured": false
+    },
+    {
+      "id": "all-slash-commands-guide",
+      "title": "【まとめ】Claude Codeの全スラッシュコマンド解説",
+      "description": "Claude Codeで使える全スラッシュコマンドを用途別に整理し、使用例付きで詳しく解説。辞書的に参照できる完全ガイド。",
+      "category": "基本操作編",
+      "date": "2025-01-07",
+      "tags": ["スラッシュコマンド", "基本操作", "完全ガイド", "辞書"],
+      "viewCount": 4567,
+      "likeCount": 234,
+      "commentCount": 89,
+      "featured": true
+    },
+    {
+      "id": "prompt-writing-basics",
+      "title": "【効率化】プロンプトの書き方とベストプラクティス - 基礎編",
+      "description": "Claude Codeで思い通りの結果を得るための基本的なプロンプト作成術。良いプロンプトの原則、効果的な構造、実用例、よくある間違いを詳しく解説。",
+      "category": "効率化編",
+      "date": "2025-01-08",
+      "tags": ["プロンプト", "効率化", "基礎", "ベストプラクティス"],
+      "viewCount": 2134,
+      "likeCount": 156,
+      "commentCount": 32,
+      "featured": true
+    },
+    {
+      "id": "prompt-writing-practical",
+      "title": "【効率化】プロンプトの書き方とベストプラクティス - 実践編",
+      "description": "開発シーン別のプロンプト実例集。バグ修正、機能追加、コードレビューなど実際の場面で使える効果的なプロンプトパターンとDo's & Don'ts。",
+      "category": "効率化編",
+      "date": "2025-01-09",
+      "tags": ["プロンプト", "実践", "シーン別", "問題解決"],
+      "viewCount": 1823,
+      "likeCount": 134,
+      "commentCount": 28,
+      "featured": false
+    },
+    {
+      "id": "prompt-writing-advanced",
+      "title": "【効率化】プロンプトの書き方とベストプラクティス - 上級編",
+      "description": "プロフェッショナルレベルのプロンプト技術。段階的プロンプト手法、高度なテクニック、再利用可能なテンプレート集で開発効率を最大化。",
+      "category": "効率化編",
+      "date": "2025-01-10",
+      "tags": ["プロンプト", "上級", "テンプレート", "チーム開発"],
+      "viewCount": 956,
+      "likeCount": 87,
+      "commentCount": 19,
+      "featured": true
+    },
+    {
+      "id": "claude-md-project-settings",
+      "title": "【CLAUDE.md】プロジェクト設定ファイルの活用術",
+      "description": "CLAUDE.mdファイルを効果的に活用してプロジェクトの開発効率を最大化する方法。基本構成から実践的な記述方法まで、中級者向けに詳しく解説。",
+      "category": "実践編",
+      "date": "2025-01-11",
+      "tags": ["CLAUDE.md", "プロジェクト設定", "開発効率", "実践"],
+      "viewCount": 842,
+      "likeCount": 67,
+      "commentCount": 15,
+      "featured": true
+    },
+    {
+      "id": "git-workflow-automation",
+      "title": "【Git連携】Claude CodeでGitワークフローを自動化する方法",
+      "description": "Claude CodeとGitの連携機能を活用し、ブランチ管理からデプロイまでを自動化する完全ガイド。自然言語でバージョン管理を効率化。",
+      "category": "実践編",
+      "date": "2025-01-11",
+      "tags": ["Git", "GitHub", "ワークフロー", "自動化"],
+      "viewCount": 1456,
+      "likeCount": 167,
+      "commentCount": 43,
+      "featured": true
+    },
+    {
+      "id": "react-claude-code-development",
+      "title": "【React】Claude CodeでモダンWebアプリを爆速開発",
+      "description": "Claude Codeを使ってReact + TypeScript + Next.jsの本格的なWebアプリケーションを開発する実践ガイド。実際のコード例とプロンプトで爆速開発を体感。",
+      "category": "実践編",
+      "date": "2025-01-12",
+      "tags": ["React", "Next.js", "TypeScript", "爆速開発"],
+      "viewCount": 234,
+      "likeCount": 28,
+      "commentCount": 5,
+      "featured": true
+    },
+    {
+      "id": "nodejs-rest-api-development",
+      "title": "【Node.js】REST API開発をClaude Codeで効率化",
+      "description": "Express.js + TypeScript + Prismaを使った本格的なREST API開発をClaude Codeで効率化。JWT認証、データベース設計、テスト、デプロイまで完全網羅。",
+      "category": "実践編",
+      "date": "2025-01-13",
+      "tags": ["Node.js", "Express", "REST API", "TypeScript", "Prisma"],
+      "viewCount": 156,
+      "likeCount": 15,
+      "commentCount": 3,
+      "featured": true
+    }
+  ]
+}

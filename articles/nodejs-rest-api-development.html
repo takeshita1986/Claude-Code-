@@ -1,0 +1,5284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【Node.js】REST API開発をClaude Codeで効率化 | Claude Code Master</title>
+    <meta name="description" content="Claude Codeを活用してExpress.js + TypeScript + Prismaで本格的なREST APIを開発する実践ガイド。認証機能付きユーザー管理APIの構築方法。">
+    <meta name="keywords" content="Node.js, REST API, Express.js, TypeScript, Prisma, Claude Code, バックエンド開発">
+    <link rel="stylesheet" href="../css/article.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="../index.html" class="brand-link">
+                        <i class="fas fa-code"></i>
+                        <span>Claude Code Master</span>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="../index.html#articles" class="nav-link">Articles</a></li>
+                    <li><a href="../index.html#tutorials" class="nav-link">Tutorials</a></li>
+                    <li><a href="../index.html#tips" class="nav-link">Tips</a></li>
+                    <li><a href="../index.html#about" class="nav-link">About</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="search-btn" aria-label="検索">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切り替え">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="article-main">
+        <article class="article-content">
+            <header class="article-header">
+                <div class="article-meta">
+                    <span class="article-category">実践編</span>
+                    <span class="article-level">中級者〜上級者</span>
+                    <span class="reading-time">
+                        <i class="far fa-clock"></i>
+                        22分で読める
+                    </span>
+                </div>
+                <h1 class="article-title">【Node.js】REST API開発をClaude Codeで効率化</h1>
+                <p class="article-subtitle">Claude Codeを活用してExpress.js + TypeScript + Prismaで本格的なREST APIを開発する実践ガイド</p>
+                <div class="article-info">
+                    <time class="publish-date">2025年1月13日</time>
+                    <div class="article-tags">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Express.js</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Prisma</span>
+                        <span class="tag">REST API</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="article-lead">
+                <p>バックエンドAPI開発でもClaude Codeは威力を発揮します。認証機能付きのユーザー管理APIを実際に構築しながら、その効率性を実感してください。</p>
+            </div>
+
+            <nav class="table-of-contents">
+                <h2>目次</h2>
+                <ul>
+                    <li><a href="#api-design">1. API設計とプロジェクト準備</a>
+                        <ul>
+                            <li><a href="#requirements">要件定義と機能仕様</a></li>
+                            <li><a href="#endpoint-design">エンドポイント設計</a></li>
+                            <li><a href="#restful-principles">RESTful設計原則</a></li>
+                            <li><a href="#tech-selection">技術選定理由</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#project-setup">2. プロジェクトセットアップ</a>
+                        <ul>
+                            <li><a href="#express-typescript">Express + TypeScript環境構築</a></li>
+                            <li><a href="#prisma-setup">Prisma セットアップ</a></li>
+                            <li><a href="#dependency-config">依存関係と設定</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#database-design">3. データベース設計と実装</a>
+                        <ul>
+                            <li><a href="#prisma-schema">Prismaスキーマ設計</a></li>
+                            <li><a href="#relations">リレーション定義</a></li>
+                            <li><a href="#migrations">マイグレーション戦略</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#auth-system">4. 認証システムの実装</a>
+                        <ul>
+                            <li><a href="#jwt-implementation">JWT実装</a></li>
+                            <li><a href="#auth-middleware">認証ミドルウェア</a></li>
+                            <li><a href="#security-measures">セキュリティ対策</a></li>
+                            <li><a href="#permission-management">権限管理システム</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#crud-operations">5. CRUD操作の基本実装</a>
+                        <ul>
+                            <li><a href="#user-endpoints">ユーザー管理エンドポイント</a></li>
+                            <li><a href="#validation">バリデーション実装</a></li>
+                            <li><a href="#error-handling">エラーハンドリング</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#api-documentation">6. API文書化</a>
+                        <ul>
+                            <li><a href="#swagger-setup">Swagger/OpenAPI設定</a></li>
+                            <li><a href="#auto-generation">ドキュメント自動生成</a></li>
+                            <li><a href="#doc-quality">ドキュメント品質向上</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <section id="api-design" class="article-section">
+                <h2>1. API設計とプロジェクト準備</h2>
+                
+                <p>REST APIの開発において、適切な設計は成功の鍵です。Claude Codeを活用して、スケーラブルで保守しやすいAPIを効率的に構築しましょう。</p>
+
+                <h3 id="requirements">要件定義と機能仕様</h3>
+                
+                <div class="info-box">
+                    <h4>作成するAPI機能</h4>
+                    <ul>
+                        <li><strong>ユーザー管理</strong>：登録、ログイン、プロフィール管理</li>
+                        <li><strong>認証・認可</strong>：JWT認証、ロールベースアクセス制御</li>
+                        <li><strong>タスク管理</strong>：CRUD操作、フィルタリング、ページング</li>
+                        <li><strong>ファイルアップロード</strong>：プロフィール画像、添付ファイル</li>
+                        <li><strong>リアルタイム通知</strong>：WebSocket統合（後半で実装）</li>
+                    </ul>
+                </div>
+
+                <div class="functional-requirements">
+                    <h4>非機能要件</h4>
+                    <ul>
+                        <li><strong>パフォーマンス</strong>：レスポンスタイム < 200ms（95パーセンタイル）</li>
+                        <li><strong>スケーラビリティ</strong>：水平スケーリング対応</li>
+                        <li><strong>セキュリティ</strong>：OWASP Top 10対策、Rate Limiting</li>
+                        <li><strong>可用性</strong>：99.9%のアップタイム</li>
+                        <li><strong>データ整合性</strong>：トランザクション管理</li>
+                    </ul>
+                </div>
+
+                <h3 id="endpoint-design">エンドポイント設計</h3>
+                
+                <div class="endpoint-table">
+                    <h4>APIエンドポイント一覧</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>メソッド</th>
+                                <th>エンドポイント</th>
+                                <th>説明</th>
+                                <th>認証</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="method-post">POST</span></td>
+                                <td>/api/auth/register</td>
+                                <td>新規ユーザー登録</td>
+                                <td>不要</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-post">POST</span></td>
+                                <td>/api/auth/login</td>
+                                <td>ログイン</td>
+                                <td>不要</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-post">POST</span></td>
+                                <td>/api/auth/refresh</td>
+                                <td>トークンリフレッシュ</td>
+                                <td>Refresh Token</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-get">GET</span></td>
+                                <td>/api/users</td>
+                                <td>ユーザー一覧取得</td>
+                                <td>必要（Admin）</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-get">GET</span></td>
+                                <td>/api/users/:id</td>
+                                <td>ユーザー詳細取得</td>
+                                <td>必要</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-patch">PATCH</span></td>
+                                <td>/api/users/:id</td>
+                                <td>ユーザー情報更新</td>
+                                <td>必要（本人のみ）</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-delete">DELETE</span></td>
+                                <td>/api/users/:id</td>
+                                <td>ユーザー削除</td>
+                                <td>必要（Admin）</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-get">GET</span></td>
+                                <td>/api/tasks</td>
+                                <td>タスク一覧取得</td>
+                                <td>必要</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-post">POST</span></td>
+                                <td>/api/tasks</td>
+                                <td>タスク作成</td>
+                                <td>必要</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-patch">PATCH</span></td>
+                                <td>/api/tasks/:id</td>
+                                <td>タスク更新</td>
+                                <td>必要（作成者のみ）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="restful-principles">RESTful設計原則</h3>
+                
+                <div class="design-principles">
+                    <h4>採用する設計原則</h4>
+                    <ul>
+                        <li><strong>リソース指向</strong>：URLはリソースを表現（/users, /tasks）</li>
+                        <li><strong>統一インターフェース</strong>：HTTPメソッドの適切な使用</li>
+                        <li><strong>ステートレス</strong>：セッション情報をサーバーに保持しない</li>
+                        <li><strong>キャッシュ可能性</strong>：適切なHTTPヘッダーの使用</li>
+                        <li><strong>階層化システム</strong>：ミドルウェアによる処理の分離</li>
+                        <li><strong>HATEOAS</strong>：レスポンスに関連リソースのリンクを含める</li>
+                    </ul>
+                </div>
+
+                <div class="response-format">
+                    <h4>統一レスポンスフォーマット</h4>
+                    <pre><code class="language-typescript">// 成功レスポンス
+interface SuccessResponse<T> {
+  success: true
+  data: T
+  meta?: {
+    page?: number
+    limit?: number
+    total?: number
+    totalPages?: number
+  }
+  links?: {
+    self: string
+    next?: string
+    prev?: string
+  }
+}
+
+// エラーレスポンス
+interface ErrorResponse {
+  success: false
+  error: {
+    code: string
+    message: string
+    details?: Record<string, any>
+    timestamp: string
+    path: string
+  }
+}</code></pre>
+                </div>
+
+                <h3 id="tech-selection">技術選定理由</h3>
+                
+                <div class="tech-reasons">
+                    <h4>各技術の選定理由</h4>
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h5>Express.js</h5>
+                            <ul>
+                                <li>軽量で柔軟なフレームワーク</li>
+                                <li>豊富なミドルウェアエコシステム</li>
+                                <li>高いパフォーマンス</li>
+                                <li>学習曲線が緩やか</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h5>TypeScript</h5>
+                            <ul>
+                                <li>型安全性による開発効率向上</li>
+                                <li>IDE支援の充実</li>
+                                <li>リファクタリングの容易さ</li>
+                                <li>ドキュメントとしての型定義</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h5>Prisma</h5>
+                            <ul>
+                                <li>型安全なORMアプローチ</li>
+                                <li>自動マイグレーション生成</li>
+                                <li>優れた開発者体験</li>
+                                <li>パフォーマンスの最適化</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h5>PostgreSQL</h5>
+                            <ul>
+                                <li>ACID準拠の信頼性</li>
+                                <li>JSONBサポート</li>
+                                <li>高度なインデックス機能</li>
+                                <li>スケーラビリティ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="project-setup" class="article-section">
+                <h2>2. プロジェクトセットアップ</h2>
+                
+                <p>Claude Codeを使って、TypeScript + Express + Prismaの開発環境を効率的にセットアップします。</p>
+
+                <h3 id="express-typescript">Express + TypeScript環境構築</h3>
+                
+                <div class="prompt-example">
+                    <h4>セットアッププロンプト</h4>
+                    <pre><code class="language-text">Express.js + TypeScriptでREST APIプロジェクトを作成してください:
+
+要件:
+- TypeScript strictモード有効
+- ESLint + Prettier設定
+- nodemon + ts-node-dev でホットリロード
+- 環境変数管理（dotenv）
+- CORS、ヘルメット等のセキュリティ設定
+- ディレクトリ構造の最適化
+
+プロジェクト名: task-management-api</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>プロジェクト初期化スクリプト</h4>
+                    <pre><code class="language-bash"># プロジェクトディレクトリ作成
+mkdir task-management-api && cd task-management-api
+
+# package.json初期化
+npm init -y
+
+# TypeScriptと基本的な依存関係インストール
+npm install express dotenv cors helmet compression cookie-parser
+npm install -D typescript @types/node @types/express @types/cors @types/compression
+npm install -D nodemon ts-node-dev
+npm install -D eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin
+npm install -D prettier eslint-config-prettier eslint-plugin-prettier
+
+# TypeScript設定
+npx tsc --init</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>tsconfig.json</h4>
+                    <pre><code class="language-json">{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "node",
+    "allowJs": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowSyntheticDefaultImports": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "sourceMap": true,
+    "baseUrl": "./src",
+    "paths": {
+      "@/*": ["*"],
+      "@config/*": ["config/*"],
+      "@controllers/*": ["controllers/*"],
+      "@models/*": ["models/*"],
+      "@services/*": ["services/*"],
+      "@middlewares/*": ["middlewares/*"],
+      "@utils/*": ["utils/*"],
+      "@types/*": ["types/*"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>プロジェクト構造</h4>
+                    <pre><code class="language-text">task-management-api/
+├── src/
+│   ├── config/          # 設定ファイル
+│   │   ├── database.ts
+│   │   ├── auth.ts
+│   │   └── app.ts
+│   ├── controllers/     # コントローラー
+│   │   ├── auth.controller.ts
+│   │   ├── user.controller.ts
+│   │   └── task.controller.ts
+│   ├── services/        # ビジネスロジック
+│   │   ├── auth.service.ts
+│   │   ├── user.service.ts
+│   │   └── task.service.ts
+│   ├── middlewares/     # ミドルウェア
+│   │   ├── auth.middleware.ts
+│   │   ├── validation.middleware.ts
+│   │   └── error.middleware.ts
+│   ├── routes/          # ルート定義
+│   │   ├── auth.routes.ts
+│   │   ├── user.routes.ts
+│   │   └── task.routes.ts
+│   ├── validators/      # バリデーションスキーマ
+│   │   ├── auth.validator.ts
+│   │   └── task.validator.ts
+│   ├── utils/           # ユーティリティ
+│   │   ├── logger.ts
+│   │   └── response.ts
+│   ├── types/           # 型定義
+│   │   └── index.ts
+│   ├── prisma/          # Prisma関連
+│   │   └── schema.prisma
+│   ├── app.ts           # Expressアプリケーション
+│   └── server.ts        # サーバーエントリーポイント
+├── tests/               # テストファイル
+├── .env.example
+├── .eslintrc.json
+├── .prettierrc
+├── jest.config.js
+├── package.json
+└── tsconfig.json</code></pre>
+                </div>
+
+                <h3 id="prisma-setup">Prisma セットアップ</h3>
+                
+                <div class="code-example">
+                    <h4>Prismaインストールと初期化</h4>
+                    <pre><code class="language-bash"># Prismaインストール
+npm install prisma @prisma/client
+npm install -D @types/node
+
+# Prisma初期化（PostgreSQL使用）
+npx prisma init --datasource-provider postgresql
+
+# 環境変数設定
+echo "DATABASE_URL=\"postgresql://user:password@localhost:5432/taskdb?schema=public\"" >> .env</code></pre>
+                </div>
+
+                <h3 id="dependency-config">依存関係と設定</h3>
+                
+                <div class="code-example">
+                    <h4>package.json - スクリプト設定</h4>
+                    <pre><code class="language-json">{
+  "name": "task-management-api",
+  "version": "1.0.0",
+  "description": "REST API for task management with authentication",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only -r tsconfig-paths/register src/server.ts",
+    "build": "tsc && tsc-alias",
+    "start": "node -r tsconfig-paths/register dist/server.js",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "prisma:seed": "ts-node prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.8.0",
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "winston": "^3.11.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/compression": "^1.7.5",
+    "@types/cookie-parser": "^1.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.5",
+    "@types/morgan": "^1.9.9",
+    "@types/multer": "^1.4.11",
+    "@types/node": "^20.10.6",
+    "@typescript-eslint/eslint-plugin": "^6.17.0",
+    "@typescript-eslint/parser": "^6.17.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.2",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "prettier": "^3.1.1",
+    "prisma": "^5.8.0",
+    "supertest": "^6.3.3",
+    "ts-jest": "^29.1.1",
+    "ts-node-dev": "^2.0.0",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.3.3"
+  }
+}</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/app.ts - Expressアプリケーション設定</h4>
+                    <pre><code class="language-typescript">import express, { Application } from 'express'
+import cors from 'cors'
+import helmet from 'helmet'
+import compression from 'compression'
+import cookieParser from 'cookie-parser'
+import morgan from 'morgan'
+import { rateLimit } from 'express-rate-limit'
+
+import { errorHandler } from '@/middlewares/error.middleware'
+import { notFound } from '@/middlewares/notFound.middleware'
+import authRoutes from '@/routes/auth.routes'
+import userRoutes from '@/routes/user.routes'
+import taskRoutes from '@/routes/task.routes'
+import { logger } from '@/utils/logger'
+
+export const createApp = (): Application => {
+  const app = express()
+
+  // Trust proxy
+  app.set('trust proxy', 1)
+
+  // Security middlewares
+  app.use(helmet())
+  app.use(cors({
+    origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+    credentials: true,
+  }))
+
+  // Rate limiting
+  const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 100, // Limit each IP to 100 requests per windowMs
+    message: 'Too many requests from this IP, please try again later.',
+  })
+  app.use('/api', limiter)
+
+  // Body parsing middlewares
+  app.use(express.json({ limit: '10mb' }))
+  app.use(express.urlencoded({ extended: true, limit: '10mb' }))
+  app.use(cookieParser())
+
+  // Compression
+  app.use(compression())
+
+  // Logging
+  app.use(morgan('combined', {
+    stream: { write: (message) => logger.http(message.trim()) }
+  }))
+
+  // API routes
+  app.use('/api/auth', authRoutes)
+  app.use('/api/users', userRoutes)
+  app.use('/api/tasks', taskRoutes)
+
+  // Health check
+  app.get('/health', (_, res) => {
+    res.json({ status: 'ok', timestamp: new Date().toISOString() })
+  })
+
+  // Error handling
+  app.use(notFound)
+  app.use(errorHandler)
+
+  return app
+}</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/server.ts - サーバー起動</h4>
+                    <pre><code class="language-typescript">import dotenv from 'dotenv'
+dotenv.config()
+
+import { createApp } from './app'
+import { logger } from '@/utils/logger'
+import { prisma } from '@/config/database'
+
+const PORT = process.env.PORT || 5000
+
+async function startServer() {
+  try {
+    // データベース接続確認
+    await prisma.$connect()
+    logger.info('Database connected successfully')
+
+    const app = createApp()
+
+    app.listen(PORT, () => {
+      logger.info(`Server is running on port ${PORT}`)
+      logger.info(`Environment: ${process.env.NODE_ENV}`)
+    })
+  } catch (error) {
+    logger.error('Failed to start server:', error)
+    process.exit(1)
+  }
+}
+
+// Graceful shutdown
+process.on('SIGTERM', async () => {
+  logger.info('SIGTERM signal received: closing HTTP server')
+  await prisma.$disconnect()
+  process.exit(0)
+})
+
+process.on('SIGINT', async () => {
+  logger.info('SIGINT signal received: closing HTTP server')
+  await prisma.$disconnect()
+  process.exit(0)
+})
+
+startServer()</code></pre>
+                </div>
+            </section>
+
+            <section id="database-design" class="article-section">
+                <h2>3. データベース設計と実装</h2>
+                
+                <p>Prismaを使用して、型安全で効率的なデータベース層を構築します。</p>
+
+                <h3 id="prisma-schema">Prismaスキーマ設計</h3>
+                
+                <div class="prompt-example">
+                    <h4>スキーマ設計プロンプト</h4>
+                    <pre><code class="language-text">ユーザー管理とタスク管理のためのPrismaスキーマを作成してください:
+
+要件:
+- ユーザー（認証情報、プロフィール、ロール）
+- タスク（タイトル、説明、ステータス、優先度）
+- カテゴリー（タスクのグループ化）
+- タグ（多対多関係）
+- 監査ログ（作成日時、更新日時）
+- ソフトデリート対応</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>prisma/schema.prisma</h4>
+                    <pre><code class="language-prisma">generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ユーザーロール
+enum Role {
+  USER
+  ADMIN
+  MODERATOR
+}
+
+// タスクステータス
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  REVIEW
+  DONE
+  ARCHIVED
+}
+
+// タスク優先度
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+// ユーザーモデル
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  username        String    @unique
+  hashedPassword  String
+  
+  // プロフィール情報
+  firstName       String?
+  lastName        String?
+  avatar          String?
+  bio             String?
+  
+  // 権限管理
+  role            Role      @default(USER)
+  isActive        Boolean   @default(true)
+  emailVerified   Boolean   @default(false)
+  
+  // リレーション
+  tasks           Task[]
+  categories      Category[]
+  refreshTokens   RefreshToken[]
+  
+  // 監査フィールド
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  deletedAt       DateTime?
+  
+  @@index([email])
+  @@index([username])
+  @@map("users")
+}
+
+// リフレッシュトークン
+model RefreshToken {
+  id          String    @id @default(cuid())
+  token       String    @unique
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+  
+  @@index([token])
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+// カテゴリーモデル
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  color       String?
+  
+  // リレーション
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks       Task[]
+  
+  // 監査フィールド
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  @@index([slug])
+  @@index([userId])
+  @@map("categories")
+}
+
+// タグモデル
+model Tag {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  
+  // リレーション
+  tasks       TaskTag[]
+  
+  createdAt   DateTime  @default(now())
+  
+  @@index([slug])
+  @@map("tags")
+}
+
+// タスクモデル
+model Task {
+  id          String        @id @default(cuid())
+  title       String
+  description String?
+  status      TaskStatus    @default(TODO)
+  priority    TaskPriority  @default(MEDIUM)
+  dueDate     DateTime?
+  completedAt DateTime?
+  
+  // リレーション
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categoryId  String?
+  category    Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags        TaskTag[]
+  attachments Attachment[]
+  
+  // 監査フィールド
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+  
+  @@index([userId])
+  @@index([categoryId])
+  @@index([status])
+  @@index([priority])
+  @@map("tasks")
+}
+
+// タスクとタグの中間テーブル
+model TaskTag {
+  taskId    String
+  task      Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  tagId     String
+  tag       Tag       @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  
+  assignedAt DateTime @default(now())
+  
+  @@id([taskId, tagId])
+  @@map("task_tags")
+}
+
+// 添付ファイル
+model Attachment {
+  id          String    @id @default(cuid())
+  filename    String
+  originalName String
+  mimeType    String
+  size        Int
+  url         String
+  
+  // リレーション
+  taskId      String
+  task        Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  
+  uploadedAt  DateTime  @default(now())
+  
+  @@index([taskId])
+  @@map("attachments")
+}</code></pre>
+                </div>
+
+                <h3 id="relations">リレーション定義</h3>
+                
+                <div class="relation-diagram">
+                    <h4>データベースリレーション図</h4>
+                    <pre><code class="language-text">User (1) -----> (*) Task
+  |                   |
+  |                   |
+  v                   v
+(*) Category (1) --> (*) Task
+                      |
+                      |
+                      v
+                    (*) TaskTag (*) <---- (1) Tag
+                      |
+                      |
+                      v
+                    (*) Attachment</code></pre>
+                </div>
+
+                <h3 id="migrations">マイグレーション戦略</h3>
+                
+                <div class="code-example">
+                    <h4>マイグレーションコマンド</h4>
+                    <pre><code class="language-bash"># 開発環境でのマイグレーション作成と適用
+npx prisma migrate dev --name init
+
+# マイグレーションの確認
+npx prisma migrate status
+
+# 本番環境へのマイグレーション適用
+npx prisma migrate deploy
+
+# Prisma Clientの生成
+npx prisma generate
+
+# データベースのリセット（開発環境のみ）
+npx prisma migrate reset</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>prisma/seed.ts - シードデータ</h4>
+                    <pre><code class="language-typescript">import { PrismaClient, Role, TaskStatus, TaskPriority } from '@prisma/client'
+import bcrypt from 'bcryptjs'
+
+const prisma = new PrismaClient()
+
+async function main() {
+  // 管理者ユーザー作成
+  const adminPassword = await bcrypt.hash('admin123', 10)
+  const admin = await prisma.user.create({
+    data: {
+      email: 'admin@example.com',
+      username: 'admin',
+      hashedPassword: adminPassword,
+      firstName: 'Admin',
+      lastName: 'User',
+      role: Role.ADMIN,
+      emailVerified: true,
+    },
+  })
+
+  // テストユーザー作成
+  const userPassword = await bcrypt.hash('user123', 10)
+  const testUser = await prisma.user.create({
+    data: {
+      email: 'user@example.com',
+      username: 'testuser',
+      hashedPassword: userPassword,
+      firstName: 'Test',
+      lastName: 'User',
+      role: Role.USER,
+      emailVerified: true,
+    },
+  })
+
+  // カテゴリー作成
+  const workCategory = await prisma.category.create({
+    data: {
+      name: '仕事',
+      slug: 'work',
+      description: '仕事関連のタスク',
+      color: '#3B82F6',
+      userId: testUser.id,
+    },
+  })
+
+  const personalCategory = await prisma.category.create({
+    data: {
+      name: '個人',
+      slug: 'personal',
+      description: '個人的なタスク',
+      color: '#10B981',
+      userId: testUser.id,
+    },
+  })
+
+  // タグ作成
+  const urgentTag = await prisma.tag.create({
+    data: {
+      name: '緊急',
+      slug: 'urgent',
+    },
+  })
+
+  const importantTag = await prisma.tag.create({
+    data: {
+      name: '重要',
+      slug: 'important',
+    },
+  })
+
+  // サンプルタスク作成
+  const sampleTasks = [
+    {
+      title: 'APIドキュメント作成',
+      description: 'REST APIのSwaggerドキュメントを完成させる',
+      status: TaskStatus.IN_PROGRESS,
+      priority: TaskPriority.HIGH,
+      userId: testUser.id,
+      categoryId: workCategory.id,
+    },
+    {
+      title: 'ユニットテスト追加',
+      description: '認証機能のテストカバレッジを80%以上にする',
+      status: TaskStatus.TODO,
+      priority: TaskPriority.MEDIUM,
+      userId: testUser.id,
+      categoryId: workCategory.id,
+    },
+    {
+      title: '買い物リスト作成',
+      description: '週末の買い物リストを作成する',
+      status: TaskStatus.TODO,
+      priority: TaskPriority.LOW,
+      userId: testUser.id,
+      categoryId: personalCategory.id,
+    },
+  ]
+
+  for (const taskData of sampleTasks) {
+    const task = await prisma.task.create({
+      data: taskData,
+    })
+
+    // タグを関連付け
+    if (task.priority === TaskPriority.HIGH || task.priority === TaskPriority.URGENT) {
+      await prisma.taskTag.create({
+        data: {
+          taskId: task.id,
+          tagId: urgentTag.id,
+        },
+      })
+    }
+  }
+
+  console.log('Seed data created successfully')
+}
+
+main()
+  .catch((e) => {
+    console.error(e)
+    process.exit(1)
+  })
+  .finally(async () => {
+    await prisma.$disconnect()
+  })</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/config/database.ts - Prisma Client設定</h4>
+                    <pre><code class="language-typescript">import { PrismaClient } from '@prisma/client'
+import { logger } from '@/utils/logger'
+
+declare global {
+  // eslint-disable-next-line no-var
+  var prisma: PrismaClient | undefined
+}
+
+export const prisma = global.prisma || new PrismaClient({
+  log: process.env.NODE_ENV === 'development' 
+    ? ['query', 'error', 'warn'] 
+    : ['error'],
+})
+
+if (process.env.NODE_ENV !== 'production') {
+  global.prisma = prisma
+}
+
+// Prismaミドルウェア - ソフトデリート対応
+prisma.$use(async (params, next) => {
+  // findManyとfindFirstでdeletedAtがnullのレコードのみ取得
+  if (params.model === 'User' || params.model === 'Task') {
+    if (params.action === 'findMany' || params.action === 'findFirst') {
+      params.args = params.args || {}
+      params.args.where = params.args.where || {}
+      params.args.where.deletedAt = null
+    }
+  }
+
+  // deleteをupdateに変換（ソフトデリート）
+  if (params.model === 'User' || params.model === 'Task') {
+    if (params.action === 'delete') {
+      params.action = 'update'
+      params.args.data = { deletedAt: new Date() }
+    }
+    if (params.action === 'deleteMany') {
+      params.action = 'updateMany'
+      params.args.data = { deletedAt: new Date() }
+    }
+  }
+
+  const result = await next(params)
+  return result
+})
+
+// 接続状態のロギング
+prisma.$on('beforeExit', async () => {
+  logger.info('Prisma Client is disconnecting...')
+})</code></pre>
+                </div>
+            </section>
+
+            <section id="auth-system" class="article-section">
+                <h2>4. 認証システムの実装</h2>
+                
+                <p>JWTを使用した安全な認証システムを構築します。リフレッシュトークンによる長期認証にも対応します。</p>
+
+                <h3 id="jwt-implementation">JWT実装</h3>
+                
+                <div class="prompt-example">
+                    <h4>認証システムプロンプト</h4>
+                    <pre><code class="language-text">JWT認証システムを実装してください:
+- アクセストークン（15分）とリフレッシュトークン（7日）
+- bcryptによるパスワードハッシュ化
+- トークンのブラックリスト管理
+- セキュアなCookie設定
+- CSRF対策</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/config/auth.ts - 認証設定</h4>
+                    <pre><code class="language-typescript">export const authConfig = {
+  jwt: {
+    accessTokenSecret: process.env.JWT_ACCESS_SECRET || 'access-secret-key',
+    refreshTokenSecret: process.env.JWT_REFRESH_SECRET || 'refresh-secret-key',
+    accessTokenExpiresIn: '15m',
+    refreshTokenExpiresIn: '7d',
+  },
+  bcrypt: {
+    saltRounds: 10,
+  },
+  cookie: {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'strict' as const,
+    maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+  },
+}</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/services/auth.service.ts - 認証サービス</h4>
+                    <pre><code class="language-typescript">import bcrypt from 'bcryptjs'
+import jwt from 'jsonwebtoken'
+import { User } from '@prisma/client'
+import { prisma } from '@/config/database'
+import { authConfig } from '@/config/auth'
+import { AppError } from '@/utils/AppError'
+import { logger } from '@/utils/logger'
+
+interface TokenPayload {
+  userId: string
+  email: string
+  role: string
+}
+
+interface AuthTokens {
+  accessToken: string
+  refreshToken: string
+}
+
+export class AuthService {
+  // ユーザー登録
+  async register(data: {
+    email: string
+    username: string
+    password: string
+    firstName?: string
+    lastName?: string
+  }): Promise<User> {
+    // 既存ユーザーチェック
+    const existingUser = await prisma.user.findFirst({
+      where: {
+        OR: [
+          { email: data.email },
+          { username: data.username }
+        ]
+      }
+    })
+
+    if (existingUser) {
+      throw new AppError('User already exists', 409)
+    }
+
+    // パスワードハッシュ化
+    const hashedPassword = await bcrypt.hash(data.password, authConfig.bcrypt.saltRounds)
+
+    // ユーザー作成
+    const user = await prisma.user.create({
+      data: {
+        email: data.email,
+        username: data.username,
+        hashedPassword,
+        firstName: data.firstName,
+        lastName: data.lastName,
+      },
+      select: {
+        id: true,
+        email: true,
+        username: true,
+        firstName: true,
+        lastName: true,
+        role: true,
+        createdAt: true,
+      }
+    })
+
+    logger.info(`New user registered: ${user.email}`)
+    return user
+  }
+
+  // ログイン
+  async login(email: string, password: string): Promise<{ user: User; tokens: AuthTokens }> {
+    // ユーザー検索
+    const user = await prisma.user.findUnique({
+      where: { email }
+    })
+
+    if (!user || !user.isActive) {
+      throw new AppError('Invalid credentials', 401)
+    }
+
+    // パスワード検証
+    const isPasswordValid = await bcrypt.compare(password, user.hashedPassword)
+    if (!isPasswordValid) {
+      throw new AppError('Invalid credentials', 401)
+    }
+
+    // トークン生成
+    const tokens = await this.generateTokens(user)
+
+    // リフレッシュトークンを保存
+    await this.saveRefreshToken(user.id, tokens.refreshToken)
+
+    logger.info(`User logged in: ${user.email}`)
+
+    return {
+      user: {
+        ...user,
+        hashedPassword: undefined as any
+      },
+      tokens
+    }
+  }
+
+  // トークン生成
+  private async generateTokens(user: User): Promise<AuthTokens> {
+    const payload: TokenPayload = {
+      userId: user.id,
+      email: user.email,
+      role: user.role,
+    }
+
+    const accessToken = jwt.sign(
+      payload,
+      authConfig.jwt.accessTokenSecret,
+      { expiresIn: authConfig.jwt.accessTokenExpiresIn }
+    )
+
+    const refreshToken = jwt.sign(
+      payload,
+      authConfig.jwt.refreshTokenSecret,
+      { expiresIn: authConfig.jwt.refreshTokenExpiresIn }
+    )
+
+    return { accessToken, refreshToken }
+  }
+
+  // リフレッシュトークン保存
+  private async saveRefreshToken(userId: string, token: string): Promise<void> {
+    const expiresAt = new Date()
+    expiresAt.setDate(expiresAt.getDate() + 7) // 7日後
+
+    await prisma.refreshToken.create({
+      data: {
+        token,
+        userId,
+        expiresAt,
+      }
+    })
+  }
+
+  // トークンリフレッシュ
+  async refreshTokens(refreshToken: string): Promise<AuthTokens> {
+    try {
+      // トークン検証
+      const decoded = jwt.verify(
+        refreshToken,
+        authConfig.jwt.refreshTokenSecret
+      ) as TokenPayload
+
+      // データベースでトークン確認
+      const storedToken = await prisma.refreshToken.findUnique({
+        where: { token: refreshToken },
+        include: { user: true }
+      })
+
+      if (!storedToken || storedToken.expiresAt < new Date()) {
+        throw new AppError('Invalid refresh token', 401)
+      }
+
+      // 古いトークンを削除
+      await prisma.refreshToken.delete({
+        where: { id: storedToken.id }
+      })
+
+      // 新しいトークン生成
+      const tokens = await this.generateTokens(storedToken.user)
+      await this.saveRefreshToken(storedToken.user.id, tokens.refreshToken)
+
+      return tokens
+    } catch (error) {
+      throw new AppError('Invalid refresh token', 401)
+    }
+  }
+
+  // ログアウト
+  async logout(refreshToken: string): Promise<void> {
+    await prisma.refreshToken.deleteMany({
+      where: { token: refreshToken }
+    })
+  }
+
+  // トークン検証
+  verifyAccessToken(token: string): TokenPayload {
+    try {
+      return jwt.verify(
+        token,
+        authConfig.jwt.accessTokenSecret
+      ) as TokenPayload
+    } catch (error) {
+      throw new AppError('Invalid access token', 401)
+    }
+  }
+}</code></pre>
+                </div>
+
+                <h3 id="auth-middleware">認証ミドルウェア</h3>
+                
+                <div class="code-example">
+                    <h4>src/middlewares/auth.middleware.ts</h4>
+                    <pre><code class="language-typescript">import { Request, Response, NextFunction } from 'express'
+import { AuthService } from '@/services/auth.service'
+import { AppError } from '@/utils/AppError'
+import { prisma } from '@/config/database'
+
+// リクエスト型を拡張
+declare global {
+  namespace Express {
+    interface Request {
+      user?: {
+        id: string
+        email: string
+        role: string
+      }
+    }
+  }
+}
+
+const authService = new AuthService()
+
+// 認証ミドルウェア
+export const authenticate = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    // Bearerトークンまたはクッキーからトークンを取得
+    const token = extractToken(req)
+    
+    if (!token) {
+      throw new AppError('No token provided', 401)
+    }
+
+    // トークン検証
+    const payload = authService.verifyAccessToken(token)
+    
+    // ユーザー存在確認
+    const user = await prisma.user.findUnique({
+      where: { id: payload.userId },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        isActive: true,
+      }
+    })
+
+    if (!user || !user.isActive) {
+      throw new AppError('User not found or inactive', 401)
+    }
+
+    // リクエストにユーザー情報を追加
+    req.user = {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+    }
+
+    next()
+  } catch (error) {
+    next(new AppError('Authentication failed', 401))
+  }
+}
+
+// トークン抽出
+function extractToken(req: Request): string | null {
+  // Authorizationヘッダーから
+  const authHeader = req.headers.authorization
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    return authHeader.substring(7)
+  }
+
+  // クッキーから
+  if (req.cookies && req.cookies.accessToken) {
+    return req.cookies.accessToken
+  }
+
+  return null
+}
+
+// ロールベースアクセス制御
+export const authorize = (...allowedRoles: string[]) => {
+  return (req: Request, res: Response, next: NextFunction): void => {
+    if (!req.user) {
+      return next(new AppError('Authentication required', 401))
+    }
+
+    if (!allowedRoles.includes(req.user.role)) {
+      return next(new AppError('Insufficient permissions', 403))
+    }
+
+    next()
+  }
+}
+
+// オプショナル認証（認証なしでもアクセス可能）
+export const optionalAuth = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const token = extractToken(req)
+    
+    if (token) {
+      const payload = authService.verifyAccessToken(token)
+      const user = await prisma.user.findUnique({
+        where: { id: payload.userId },
+        select: {
+          id: true,
+          email: true,
+          role: true,
+          isActive: true,
+        }
+      })
+
+      if (user && user.isActive) {
+        req.user = {
+          id: user.id,
+          email: user.email,
+          role: user.role,
+        }
+      }
+    }
+  } catch (error) {
+    // エラーを無視して続行
+  }
+
+  next()
+}</code></pre>
+                </div>
+
+                <h3 id="security-measures">セキュリティ対策</h3>
+                
+                <div class="security-practices">
+                    <h4>実装されているセキュリティ対策</h4>
+                    <ul>
+                        <li><strong>パスワードハッシュ化</strong>：bcryptによる安全なハッシュ化</li>
+                        <li><strong>JWT署名</strong>：秘密鍵による改ざん防止</li>
+                        <li><strong>HTTPOnly Cookie</strong>：XSS攻撃からトークンを保護</li>
+                        <li><strong>CSRF対策</strong>：SameSite Cookieの使用</li>
+                        <li><strong>Rate Limiting</strong>：ブルートフォース攻撃の防止</li>
+                        <li><strong>入力検証</strong>：Zodによる厳格な検証</li>
+                        <li><strong>SQLインジェクション対策</strong>：Prismaの使用</li>
+                    </ul>
+                </div>
+
+                <h3 id="permission-management">権限管理システム</h3>
+                
+                <div class="code-example">
+                    <h4>src/middlewares/permission.middleware.ts</h4>
+                    <pre><code class="language-typescript">import { Request, Response, NextFunction } from 'express'
+import { prisma } from '@/config/database'
+import { AppError } from '@/utils/AppError'
+
+// リソース所有者チェック
+export const checkResourceOwnership = (resourceType: 'task' | 'category') => {
+  return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      if (!req.user) {
+        return next(new AppError('Authentication required', 401))
+      }
+
+      const resourceId = req.params.id
+      const userId = req.user.id
+      const isAdmin = req.user.role === 'ADMIN'
+
+      // 管理者は全リソースにアクセス可能
+      if (isAdmin) {
+        return next()
+      }
+
+      let isOwner = false
+
+      switch (resourceType) {
+        case 'task':
+          const task = await prisma.task.findUnique({
+            where: { id: resourceId },
+            select: { userId: true }
+          })
+          isOwner = task?.userId === userId
+          break
+
+        case 'category':
+          const category = await prisma.category.findUnique({
+            where: { id: resourceId },
+            select: { userId: true }
+          })
+          isOwner = category?.userId === userId
+          break
+      }
+
+      if (!isOwner) {
+        return next(new AppError('Access denied', 403))
+      }
+
+      next()
+    } catch (error) {
+      next(error)
+    }
+  }
+}
+
+// アクションベースの権限チェック
+export const checkPermission = (action: string, resource: string) => {
+  return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    if (!req.user) {
+      return next(new AppError('Authentication required', 401))
+    }
+
+    const permissions = getPermissionsForRole(req.user.role)
+    const permission = `${action}:${resource}`
+
+    if (!permissions.includes(permission)) {
+      return next(new AppError('Insufficient permissions', 403))
+    }
+
+    next()
+  }
+}
+
+// ロールごとの権限定義
+function getPermissionsForRole(role: string): string[] {
+  const permissions: Record<string, string[]> = {
+    USER: [
+      'read:own_profile',
+      'update:own_profile',
+      'create:task',
+      'read:own_task',
+      'update:own_task',
+      'delete:own_task',
+      'create:category',
+      'read:own_category',
+      'update:own_category',
+      'delete:own_category',
+    ],
+    MODERATOR: [
+      'read:own_profile',
+      'update:own_profile',
+      'create:task',
+      'read:any_task',
+      'update:own_task',
+      'delete:own_task',
+      'create:category',
+      'read:any_category',
+      'update:own_category',
+      'delete:own_category',
+      'read:user_list',
+    ],
+    ADMIN: [
+      'read:any_profile',
+      'update:any_profile',
+      'delete:any_profile',
+      'create:task',
+      'read:any_task',
+      'update:any_task',
+      'delete:any_task',
+      'create:category',
+      'read:any_category',
+      'update:any_category',
+      'delete:any_category',
+      'read:user_list',
+      'manage:users',
+      'manage:system',
+    ],
+  }
+
+  return permissions[role] || []
+}</code></pre>
+                </div>
+            </section>
+
+            <section id="crud-operations" class="article-section">
+                <h2>5. CRUD操作の基本実装</h2>
+                
+                <p>ユーザー管理とタスク管理のCRUD操作を、バリデーションとエラーハンドリングを含めて実装します。</p>
+
+                <h3 id="user-endpoints">ユーザー管理エンドポイント</h3>
+                
+                <div class="code-example">
+                    <h4>src/controllers/user.controller.ts</h4>
+                    <pre><code class="language-typescript">import { Request, Response, NextFunction } from 'express'
+import { UserService } from '@/services/user.service'
+import { asyncHandler } from '@/utils/asyncHandler'
+import { ApiResponse } from '@/utils/response'
+
+const userService = new UserService()
+
+export class UserController {
+  // ユーザー一覧取得（管理者のみ）
+  getUsers = asyncHandler(async (req: Request, res: Response) => {
+    const { page = 1, limit = 10, search, role } = req.query
+
+    const result = await userService.getUsers({
+      page: Number(page),
+      limit: Number(limit),
+      search: search as string,
+      role: role as string,
+    })
+
+    return ApiResponse.success(res, result.users, {
+      message: 'Users retrieved successfully',
+      meta: {
+        page: result.page,
+        limit: result.limit,
+        total: result.total,
+        totalPages: result.totalPages,
+      }
+    })
+  })
+
+  // ユーザー詳細取得
+  getUser = asyncHandler(async (req: Request, res: Response) => {
+    const { id } = req.params
+    const user = await userService.getUserById(id)
+
+    return ApiResponse.success(res, user, {
+      message: 'User retrieved successfully'
+    })
+  })
+
+  // 現在のユーザー情報取得
+  getCurrentUser = asyncHandler(async (req: Request, res: Response) => {
+    const user = await userService.getUserById(req.user!.id)
+
+    return ApiResponse.success(res, user, {
+      message: 'Current user retrieved successfully'
+    })
+  })
+
+  // ユーザー情報更新
+  updateUser = asyncHandler(async (req: Request, res: Response) => {
+    const { id } = req.params
+    const updateData = req.body
+
+    // 本人または管理者のみ更新可能
+    if (req.user!.id !== id && req.user!.role !== 'ADMIN') {
+      return ApiResponse.error(res, 'Unauthorized to update this user', 403)
+    }
+
+    const updatedUser = await userService.updateUser(id, updateData)
+
+    return ApiResponse.success(res, updatedUser, {
+      message: 'User updated successfully'
+    })
+  })
+
+  // ユーザー削除（ソフトデリート）
+  deleteUser = asyncHandler(async (req: Request, res: Response) => {
+    const { id } = req.params
+
+    await userService.deleteUser(id)
+
+    return ApiResponse.success(res, null, {
+      message: 'User deleted successfully'
+    })
+  })
+
+  // プロフィール画像アップロード
+  uploadAvatar = asyncHandler(async (req: Request, res: Response) => {
+    if (!req.file) {
+      return ApiResponse.error(res, 'No file uploaded', 400)
+    }
+
+    const avatarUrl = await userService.updateAvatar(
+      req.user!.id,
+      req.file
+    )
+
+    return ApiResponse.success(res, { avatarUrl }, {
+      message: 'Avatar uploaded successfully'
+    })
+  })
+}</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/services/user.service.ts</h4>
+                    <pre><code class="language-typescript">import { User, Prisma } from '@prisma/client'
+import { prisma } from '@/config/database'
+import { AppError } from '@/utils/AppError'
+import { PaginationParams, PaginatedResult } from '@/types'
+import { uploadFile } from '@/utils/fileUpload'
+
+export class UserService {
+  // ユーザー一覧取得
+  async getUsers(params: PaginationParams & {
+    search?: string
+    role?: string
+  }): Promise<PaginatedResult<User>> {
+    const { page, limit, search, role } = params
+    const skip = (page - 1) * limit
+
+    const where: Prisma.UserWhereInput = {
+      ...(search && {
+        OR: [
+          { email: { contains: search, mode: 'insensitive' } },
+          { username: { contains: search, mode: 'insensitive' } },
+          { firstName: { contains: search, mode: 'insensitive' } },
+          { lastName: { contains: search, mode: 'insensitive' } },
+        ],
+      }),
+      ...(role && { role: role as any }),
+    }
+
+    const [users, total] = await Promise.all([
+      prisma.user.findMany({
+        where,
+        skip,
+        take: limit,
+        select: {
+          id: true,
+          email: true,
+          username: true,
+          firstName: true,
+          lastName: true,
+          avatar: true,
+          role: true,
+          isActive: true,
+          emailVerified: true,
+          createdAt: true,
+          _count: {
+            select: {
+              tasks: true,
+            },
+          },
+        },
+        orderBy: { createdAt: 'desc' },
+      }),
+      prisma.user.count({ where }),
+    ])
+
+    return {
+      users,
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+    }
+  }
+
+  // ユーザー詳細取得
+  async getUserById(id: string): Promise<User> {
+    const user = await prisma.user.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        email: true,
+        username: true,
+        firstName: true,
+        lastName: true,
+        avatar: true,
+        bio: true,
+        role: true,
+        isActive: true,
+        emailVerified: true,
+        createdAt: true,
+        updatedAt: true,
+        _count: {
+          select: {
+            tasks: true,
+            categories: true,
+          },
+        },
+      },
+    })
+
+    if (!user) {
+      throw new AppError('User not found', 404)
+    }
+
+    return user as User
+  }
+
+  // ユーザー情報更新
+  async updateUser(id: string, data: Prisma.UserUpdateInput): Promise<User> {
+    // メールアドレスの重複チェック
+    if (data.email) {
+      const existingUser = await prisma.user.findFirst({
+        where: {
+          email: data.email as string,
+          NOT: { id },
+        },
+      })
+
+      if (existingUser) {
+        throw new AppError('Email already in use', 409)
+      }
+    }
+
+    const updatedUser = await prisma.user.update({
+      where: { id },
+      data: {
+        ...data,
+        updatedAt: new Date(),
+      },
+      select: {
+        id: true,
+        email: true,
+        username: true,
+        firstName: true,
+        lastName: true,
+        avatar: true,
+        bio: true,
+        role: true,
+        isActive: true,
+        emailVerified: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    })
+
+    return updatedUser as User
+  }
+
+  // ユーザー削除（ソフトデリート）
+  async deleteUser(id: string): Promise<void> {
+    await prisma.user.update({
+      where: { id },
+      data: {
+        deletedAt: new Date(),
+        isActive: false,
+      },
+    })
+  }
+
+  // アバター更新
+  async updateAvatar(userId: string, file: Express.Multer.File): Promise<string> {
+    // ファイルアップロード処理
+    const avatarUrl = await uploadFile(file, 'avatars')
+
+    // ユーザー情報更新
+    await prisma.user.update({
+      where: { id: userId },
+      data: { avatar: avatarUrl },
+    })
+
+    return avatarUrl
+  }
+}</code></pre>
+                </div>
+
+                <h3 id="validation">バリデーション実装</h3>
+                
+                <div class="code-example">
+                    <h4>src/validators/user.validator.ts</h4>
+                    <pre><code class="language-typescript">import { z } from 'zod'
+
+// ユーザー作成バリデーション
+export const createUserSchema = z.object({
+  body: z.object({
+    email: z.string().email('Invalid email format'),
+    username: z.string()
+      .min(3, 'Username must be at least 3 characters')
+      .max(30, 'Username must be at most 30 characters')
+      .regex(/^[a-zA-Z0-9_]+$/, 'Username can only contain letters, numbers, and underscores'),
+    password: z.string()
+      .min(8, 'Password must be at least 8 characters')
+      .regex(/(?=.*[a-z])/, 'Password must contain at least one lowercase letter')
+      .regex(/(?=.*[A-Z])/, 'Password must contain at least one uppercase letter')
+      .regex(/(?=.*\d)/, 'Password must contain at least one number'),
+    firstName: z.string().min(1).max(50).optional(),
+    lastName: z.string().min(1).max(50).optional(),
+  }),
+})
+
+// ユーザー更新バリデーション
+export const updateUserSchema = z.object({
+  body: z.object({
+    email: z.string().email().optional(),
+    username: z.string()
+      .min(3)
+      .max(30)
+      .regex(/^[a-zA-Z0-9_]+$/)
+      .optional(),
+    firstName: z.string().min(1).max(50).optional(),
+    lastName: z.string().min(1).max(50).optional(),
+    bio: z.string().max(500).optional(),
+  }),
+})
+
+// パスワード変更バリデーション
+export const changePasswordSchema = z.object({
+  body: z.object({
+    currentPassword: z.string(),
+    newPassword: z.string()
+      .min(8)
+      .regex(/(?=.*[a-z])/)
+      .regex(/(?=.*[A-Z])/)
+      .regex(/(?=.*\d)/),
+    confirmPassword: z.string(),
+  }).refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ['confirmPassword'],
+  }),
+})
+
+// クエリパラメータバリデーション
+export const getUsersQuerySchema = z.object({
+  query: z.object({
+    page: z.string().regex(/^\d+$/).transform(Number).optional(),
+    limit: z.string().regex(/^\d+$/).transform(Number).optional(),
+    search: z.string().optional(),
+    role: z.enum(['USER', 'ADMIN', 'MODERATOR']).optional(),
+  }),
+})</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/middlewares/validation.middleware.ts</h4>
+                    <pre><code class="language-typescript">import { Request, Response, NextFunction } from 'express'
+import { AnyZodObject, ZodError } from 'zod'
+import { ApiResponse } from '@/utils/response'
+
+export const validate = (schema: AnyZodObject) => 
+  async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      await schema.parseAsync({
+        body: req.body,
+        query: req.query,
+        params: req.params,
+      })
+      next()
+    } catch (error) {
+      if (error instanceof ZodError) {
+        const errors = error.errors.map((err) => ({
+          field: err.path.join('.'),
+          message: err.message,
+        }))
+
+        return ApiResponse.error(res, 'Validation failed', 400, {
+          errors,
+        })
+      }
+      next(error)
+    }
+  }</code></pre>
+                </div>
+
+                <h3 id="error-handling">エラーハンドリング</h3>
+                
+                <div class="code-example">
+                    <h4>src/utils/AppError.ts</h4>
+                    <pre><code class="language-typescript">export class AppError extends Error {
+  public readonly statusCode: number
+  public readonly isOperational: boolean
+  public readonly code?: string
+
+  constructor(
+    message: string,
+    statusCode: number = 500,
+    code?: string,
+    isOperational: boolean = true
+  ) {
+    super(message)
+    this.statusCode = statusCode
+    this.code = code
+    this.isOperational = isOperational
+
+    Error.captureStackTrace(this, this.constructor)
+  }
+}
+
+// 一般的なエラー
+export class ValidationError extends AppError {
+  constructor(message: string, details?: any) {
+    super(message, 400, 'VALIDATION_ERROR')
+  }
+}
+
+export class AuthenticationError extends AppError {
+  constructor(message: string = 'Authentication failed') {
+    super(message, 401, 'AUTHENTICATION_ERROR')
+  }
+}
+
+export class AuthorizationError extends AppError {
+  constructor(message: string = 'Access denied') {
+    super(message, 403, 'AUTHORIZATION_ERROR')
+  }
+}
+
+export class NotFoundError extends AppError {
+  constructor(resource: string) {
+    super(`${resource} not found`, 404, 'NOT_FOUND')
+  }
+}
+
+export class ConflictError extends AppError {
+  constructor(message: string) {
+    super(message, 409, 'CONFLICT')
+  }
+}</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/middlewares/error.middleware.ts</h4>
+                    <pre><code class="language-typescript">import { Request, Response, NextFunction } from 'express'
+import { Prisma } from '@prisma/client'
+import { AppError } from '@/utils/AppError'
+import { logger } from '@/utils/logger'
+import { ApiResponse } from '@/utils/response'
+
+export const errorHandler = (
+  err: Error,
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void => {
+  let error = err
+
+  // Prismaエラーの処理
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    if (error.code === 'P2002') {
+      const field = (error.meta?.target as string[])?.[0]
+      error = new AppError(`${field} already exists`, 409)
+    } else if (error.code === 'P2025') {
+      error = new AppError('Record not found', 404)
+    }
+  }
+
+  // AppErrorの処理
+  if (error instanceof AppError) {
+    logger.error(`${error.statusCode} - ${error.message} - ${req.originalUrl} - ${req.method} - ${req.ip}`)
+
+    return ApiResponse.error(res, error.message, error.statusCode, {
+      code: error.code,
+      ...(process.env.NODE_ENV === 'development' && { stack: error.stack }),
+    })
+  }
+
+  // 予期しないエラー
+  logger.error(`500 - ${error.message} - ${req.originalUrl} - ${req.method} - ${req.ip}`)
+  logger.error(error.stack)
+
+  return ApiResponse.error(
+    res,
+    'Internal server error',
+    500,
+    process.env.NODE_ENV === 'development' ? { stack: error.stack } : {}
+  )
+}
+
+// 404ハンドラー
+export const notFound = (req: Request, res: Response, next: NextFunction): void => {
+  const error = new AppError(`Not found - ${req.originalUrl}`, 404)
+  next(error)
+}</code></pre>
+                </div>
+            </section>
+
+            <section id="api-documentation" class="article-section">
+                <h2>6. API文書化</h2>
+                
+                <p>Swagger/OpenAPIを使用して、APIドキュメントを自動生成し、開発者に優れた体験を提供します。</p>
+
+                <h3 id="swagger-setup">Swagger/OpenAPI設定</h3>
+                
+                <div class="prompt-example">
+                    <h4>API文書化プロンプト</h4>
+                    <pre><code class="language-text">SwaggerでAPIドキュメントを設定してください:
+- OpenAPI 3.0仕様
+- 認証スキーマの定義
+- リクエスト/レスポンス例
+- エラーレスポンスの文書化
+- タグによる整理</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>Swagger設定</h4>
+                    <pre><code class="language-bash"># Swagger関連パッケージのインストール
+npm install swagger-ui-express swagger-jsdoc
+npm install -D @types/swagger-ui-express @types/swagger-jsdoc</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/config/swagger.ts</h4>
+                    <pre><code class="language-typescript">import swaggerJsdoc from 'swagger-jsdoc'
+import { SwaggerUiOptions } from 'swagger-ui-express'
+
+const options: swaggerJsdoc.Options = {
+  definition: {
+    openapi: '3.0.0',
+    info: {
+      title: 'Task Management API',
+      version: '1.0.0',
+      description: 'A comprehensive REST API for task management with authentication',
+      contact: {
+        name: 'API Support',
+        email: 'support@example.com',
+      },
+      license: {
+        name: 'MIT',
+        url: 'https://opensource.org/licenses/MIT',
+      },
+    },
+    servers: [
+      {
+        url: 'http://localhost:5000/api',
+        description: 'Development server',
+      },
+      {
+        url: 'https://api.example.com',
+        description: 'Production server',
+      },
+    ],
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT',
+          description: 'JWT Authorization header using the Bearer scheme',
+        },
+        cookieAuth: {
+          type: 'apiKey',
+          in: 'cookie',
+          name: 'accessToken',
+          description: 'JWT token stored in HTTP-only cookie',
+        },
+      },
+      schemas: {
+        Error: {
+          type: 'object',
+          properties: {
+            success: {
+              type: 'boolean',
+              example: false,
+            },
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  type: 'string',
+                  example: 'VALIDATION_ERROR',
+                },
+                message: {
+                  type: 'string',
+                  example: 'Validation failed',
+                },
+                details: {
+                  type: 'object',
+                  additionalProperties: true,
+                },
+                timestamp: {
+                  type: 'string',
+                  format: 'date-time',
+                },
+                path: {
+                  type: 'string',
+                  example: '/api/users',
+                },
+              },
+            },
+          },
+        },
+        User: {
+          type: 'object',
+          properties: {
+            id: {
+              type: 'string',
+              example: 'clh1234567890abcdef',
+            },
+            email: {
+              type: 'string',
+              format: 'email',
+              example: 'user@example.com',
+            },
+            username: {
+              type: 'string',
+              example: 'johndoe',
+            },
+            firstName: {
+              type: 'string',
+              example: 'John',
+            },
+            lastName: {
+              type: 'string',
+              example: 'Doe',
+            },
+            avatar: {
+              type: 'string',
+              nullable: true,
+              example: 'https://example.com/avatar.jpg',
+            },
+            bio: {
+              type: 'string',
+              nullable: true,
+              example: 'Software developer passionate about clean code',
+            },
+            role: {
+              type: 'string',
+              enum: ['USER', 'ADMIN', 'MODERATOR'],
+              example: 'USER',
+            },
+            isActive: {
+              type: 'boolean',
+              example: true,
+            },
+            emailVerified: {
+              type: 'boolean',
+              example: false,
+            },
+            createdAt: {
+              type: 'string',
+              format: 'date-time',
+            },
+            updatedAt: {
+              type: 'string',
+              format: 'date-time',
+            },
+          },
+        },
+        Task: {
+          type: 'object',
+          properties: {
+            id: {
+              type: 'string',
+            },
+            title: {
+              type: 'string',
+              example: 'Complete API documentation',
+            },
+            description: {
+              type: 'string',
+              nullable: true,
+              example: 'Add Swagger documentation for all endpoints',
+            },
+            status: {
+              type: 'string',
+              enum: ['TODO', 'IN_PROGRESS', 'REVIEW', 'DONE', 'ARCHIVED'],
+              example: 'IN_PROGRESS',
+            },
+            priority: {
+              type: 'string',
+              enum: ['LOW', 'MEDIUM', 'HIGH', 'URGENT'],
+              example: 'HIGH',
+            },
+            dueDate: {
+              type: 'string',
+              format: 'date-time',
+              nullable: true,
+            },
+            completedAt: {
+              type: 'string',
+              format: 'date-time',
+              nullable: true,
+            },
+            userId: {
+              type: 'string',
+            },
+            categoryId: {
+              type: 'string',
+              nullable: true,
+            },
+            tags: {
+              type: 'array',
+              items: {
+                $ref: '#/components/schemas/Tag',
+              },
+            },
+            createdAt: {
+              type: 'string',
+              format: 'date-time',
+            },
+            updatedAt: {
+              type: 'string',
+              format: 'date-time',
+            },
+          },
+        },
+        PaginationMeta: {
+          type: 'object',
+          properties: {
+            page: {
+              type: 'integer',
+              example: 1,
+            },
+            limit: {
+              type: 'integer',
+              example: 10,
+            },
+            total: {
+              type: 'integer',
+              example: 100,
+            },
+            totalPages: {
+              type: 'integer',
+              example: 10,
+            },
+          },
+        },
+      },
+    },
+    tags: [
+      {
+        name: 'Authentication',
+        description: 'Authentication endpoints',
+      },
+      {
+        name: 'Users',
+        description: 'User management endpoints',
+      },
+      {
+        name: 'Tasks',
+        description: 'Task management endpoints',
+      },
+      {
+        name: 'Categories',
+        description: 'Category management endpoints',
+      },
+    ],
+  },
+  apis: ['./src/routes/*.ts', './src/controllers/*.ts'],
+}
+
+export const swaggerSpec = swaggerJsdoc(options)
+
+export const swaggerUiOptions: SwaggerUiOptions = {
+  customCss: '.swagger-ui .topbar { display: none }',
+  customSiteTitle: 'Task Management API Documentation',
+}</code></pre>
+                </div>
+
+                <h3 id="auto-generation">ドキュメント自動生成</h3>
+                
+                <div class="code-example">
+                    <h4>src/routes/auth.routes.ts - API文書化例</h4>
+                    <pre><code class="language-typescript">import { Router } from 'express'
+import { AuthController } from '@/controllers/auth.controller'
+import { validate } from '@/middlewares/validation.middleware'
+import { loginSchema, registerSchema, refreshTokenSchema } from '@/validators/auth.validator'
+
+const router = Router()
+const authController = new AuthController()
+
+/**
+ * @swagger
+ * /auth/register:
+ *   post:
+ *     summary: Register a new user
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - username
+ *               - password
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 format: email
+ *                 example: user@example.com
+ *               username:
+ *                 type: string
+ *                 minLength: 3
+ *                 maxLength: 30
+ *                 example: johndoe
+ *               password:
+ *                 type: string
+ *                 minLength: 8
+ *                 example: SecurePass123!
+ *               firstName:
+ *                 type: string
+ *                 example: John
+ *               lastName:
+ *                 type: string
+ *                 example: Doe
+ *     responses:
+ *       201:
+ *         description: User registered successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 data:
+ *                   $ref: '#/components/schemas/User'
+ *                 message:
+ *                   type: string
+ *                   example: User registered successfully
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       409:
+ *         description: User already exists
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ */
+router.post('/register', validate(registerSchema), authController.register)
+
+/**
+ * @swagger
+ * /auth/login:
+ *   post:
+ *     summary: Login user
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - password
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 format: email
+ *                 example: user@example.com
+ *               password:
+ *                 type: string
+ *                 example: SecurePass123!
+ *     responses:
+ *       200:
+ *         description: Login successful
+ *         headers:
+ *           Set-Cookie:
+ *             schema:
+ *               type: string
+ *               example: accessToken=abcde12345; HttpOnly; Secure; SameSite=Strict
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     user:
+ *                       $ref: '#/components/schemas/User'
+ *                     tokens:
+ *                       type: object
+ *                       properties:
+ *                         accessToken:
+ *                           type: string
+ *                           example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+ *                         refreshToken:
+ *                           type: string
+ *                           example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+ *                 message:
+ *                   type: string
+ *                   example: Login successful
+ *       401:
+ *         description: Invalid credentials
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ */
+router.post('/login', validate(loginSchema), authController.login)
+
+/**
+ * @swagger
+ * /auth/refresh:
+ *   post:
+ *     summary: Refresh access token
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - refreshToken
+ *             properties:
+ *               refreshToken:
+ *                 type: string
+ *                 example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+ *     responses:
+ *       200:
+ *         description: Token refreshed successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     accessToken:
+ *                       type: string
+ *                     refreshToken:
+ *                       type: string
+ *       401:
+ *         description: Invalid refresh token
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ */
+router.post('/refresh', validate(refreshTokenSchema), authController.refreshToken)
+
+/**
+ * @swagger
+ * /auth/logout:
+ *   post:
+ *     summary: Logout user
+ *     tags: [Authentication]
+ *     security:
+ *       - bearerAuth: []
+ *       - cookieAuth: []
+ *     responses:
+ *       200:
+ *         description: Logout successful
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: Logout successful
+ */
+router.post('/logout', authController.logout)
+
+export default router</code></pre>
+                </div>
+
+                <h3 id="doc-quality">ドキュメント品質向上</h3>
+                
+                <div class="code-example">
+                    <h4>Swaggerドキュメントの統合</h4>
+                    <pre><code class="language-typescript">// src/app.ts に追加
+import swaggerUi from 'swagger-ui-express'
+import { swaggerSpec, swaggerUiOptions } from '@/config/swagger'
+
+// Swagger UIの設定
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, swaggerUiOptions))
+
+// APIスペックのJSONエンドポイント
+app.get('/api-docs.json', (req, res) => {
+  res.setHeader('Content-Type', 'application/json')
+  res.send(swaggerSpec)
+})</code></pre>
+                </div>
+
+                <div class="documentation-tips">
+                    <h4>APIドキュメントのベストプラクティス</h4>
+                    <ul>
+                        <li><strong>完全な例の提供</strong>：リクエスト/レスポンスの実例を含める</li>
+                        <li><strong>エラーケースの文書化</strong>：すべての可能なエラーレスポンス</li>
+                        <li><strong>認証方法の明記</strong>：各エンドポイントの認証要件</li>
+                        <li><strong>バージョニング</strong>：APIバージョンの管理方法</li>
+                        <li><strong>変更履歴</strong>：APIの変更を追跡</li>
+                        <li><strong>サンプルコード</strong>：各言語でのクライアント実装例</li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="article-footer">
+                <h2>前半のまとめ</h2>
+                <p>ここまでで、Node.js + Express + TypeScript + PrismaによるREST APIの基盤が完成しました。Claude Codeを活用することで、認証システム、データベース設計、CRUD操作、API文書化まで効率的に実装できました。</p>
+                
+                <div class="next-preview">
+                    <h3>後半で学ぶ内容</h3>
+                    <ul>
+                        <li>7. 高度なクエリとフィルタリング（検索、ソート、ページネーション）</li>
+                        <li>8. ファイルアップロード（画像処理、クラウドストレージ統合）</li>
+                        <li>9. リアルタイム機能（WebSocket、通知システム）</li>
+                        <li>10. パフォーマンス最適化（キャッシング、インデックス、N+1問題）</li>
+                        <li>11. テストとデプロイ（単体テスト、統合テスト、CI/CD）</li>
+                        <li>12. 本番運用（監視、ログ、スケーリング）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 第7章：テスト実装 -->
+            <section id="testing-implementation" class="article-section">
+                <h2>第7章：テスト実装</h2>
+                <p>高品質なAPIの開発には包括的なテスト戦略が不可欠です。Claude Codeを使って効率的にテストを実装し、90%以上のカバレッジを達成しましょう。</p>
+
+                <h3 id="test-setup">テスト環境のセットアップ</h3>
+                
+                <div class="prompt-example">
+                    <h4>Claude Codeへのプロンプト</h4>
+                    <pre><code>"Jest、Supertest、Prismaを使った包括的なテスト環境を構築してください。
+以下を含めてください：
+- テスト用データベースの設定
+- テストヘルパー関数
+- モックとスタブの設定
+- テストデータのファクトリー
+- カバレッジ測定の設定
+- 並列実行の最適化"</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>jest.config.ts - Jest設定ファイル</h4>
+                    <pre><code class="language-typescript">import type { Config } from 'jest'
+
+const config: Config = {
+  preset: 'ts-jest',
+  testEnvironment: 'node',
+  roots: ['<rootDir>/src'],
+  testMatch: [
+    '**/__tests__/**/*.+(ts|tsx|js)',
+    '**/?(*.)+(spec|test).+(ts|tsx|js)'
+  ],
+  transform: {
+    '^.+\\.(ts|tsx)$': 'ts-jest',
+  },
+  collectCoverageFrom: [
+    'src/**/*.{js,ts}',
+    '!src/**/*.d.ts',
+    '!src/**/__tests__/**',
+    '!src/**/index.ts',
+    '!src/types/**',
+  ],
+  coverageThreshold: {
+    global: {
+      branches: 90,
+      functions: 90,
+      lines: 90,
+      statements: 90,
+    },
+  },
+  moduleNameMapper: {
+    '^@/(.*)$': '<rootDir>/src/$1',
+  },
+  setupFilesAfterEnv: ['<rootDir>/src/tests/setup.ts'],
+  globalSetup: '<rootDir>/src/tests/globalSetup.ts',
+  globalTeardown: '<rootDir>/src/tests/globalTeardown.ts',
+  testTimeout: 30000,
+  maxWorkers: '50%', // 並列実行の最適化
+}
+
+export default config</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/tests/setup.ts - テストセットアップ</h4>
+                    <pre><code class="language-typescript">import { prisma } from '@/config/database'
+import { mockDeep, mockReset, DeepMockProxy } from 'jest-mock-extended'
+
+// Prismaクライアントのモック
+jest.mock('@/config/database', () => ({
+  __esModule: true,
+  prisma: mockDeep<PrismaClient>(),
+}))
+
+// グローバル設定
+beforeEach(() => {
+  mockReset(prismaMock)
+})
+
+// テスト用環境変数
+process.env.NODE_ENV = 'test'
+process.env.JWT_SECRET = 'test-secret'
+process.env.DATABASE_URL = 'postgresql://test:test@localhost:5432/test_db'
+process.env.REDIS_URL = 'redis://localhost:6379/1'
+
+// カスタムマッチャー
+expect.extend({
+  toBeValidUUID(received) {
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+    const pass = uuidRegex.test(received)
+    return {
+      message: () => `expected ${received} to be a valid UUID`,
+      pass,
+    }
+  },
+  toBeWithinRange(received, floor, ceiling) {
+    const pass = received >= floor && received <= ceiling
+    return {
+      message: () => `expected ${received} to be within range ${floor} - ${ceiling}`,
+      pass,
+    }
+  },
+})
+
+// グローバルモック
+global.console = {
+  ...console,
+  log: jest.fn(),
+  error: jest.fn(),
+  warn: jest.fn(),
+  info: jest.fn(),
+  debug: jest.fn(),
+}
+
+export const prismaMock = prisma as unknown as DeepMockProxy<PrismaClient></code></pre>
+                </div>
+
+                <h3 id="unit-testing">ユニットテストの実装</h3>
+                
+                <div class="code-example">
+                    <h4>src/services/__tests__/auth.service.test.ts - 認証サービスのユニットテスト</h4>
+                    <pre><code class="language-typescript">import { AuthService } from '@/services/auth.service'
+import { prismaMock } from '@/tests/setup'
+import bcrypt from 'bcryptjs'
+import jwt from 'jsonwebtoken'
+import { AppError } from '@/utils/AppError'
+
+describe('AuthService', () => {
+  let authService: AuthService
+  
+  beforeEach(() => {
+    authService = new AuthService()
+    jest.clearAllMocks()
+  })
+  
+  describe('register', () => {
+    const validUserData = {
+      email: 'test@example.com',
+      username: 'testuser',
+      password: 'SecurePass123!',
+      firstName: 'Test',
+      lastName: 'User'
+    }
+    
+    it('should register a new user successfully', async () => {
+      // 既存ユーザーなし
+      prismaMock.user.findFirst.mockResolvedValue(null)
+      
+      // ユーザー作成成功
+      const createdUser = {
+        id: 'user-123',
+        ...validUserData,
+        hashedPassword: 'hashed-password',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      }
+      prismaMock.user.create.mockResolvedValue(createdUser)
+      
+      // bcryptのモック
+      jest.spyOn(bcrypt, 'hash').mockImplementation(async () => 'hashed-password')
+      
+      const result = await authService.register(validUserData)
+      
+      expect(prismaMock.user.findFirst).toHaveBeenCalledWith({
+        where: {
+          OR: [
+            { email: validUserData.email },
+            { username: validUserData.username }
+          ]
+        }
+      })
+      
+      expect(bcrypt.hash).toHaveBeenCalledWith(validUserData.password, 10)
+      
+      expect(prismaMock.user.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({
+          email: validUserData.email,
+          username: validUserData.username,
+          hashedPassword: 'hashed-password'
+        })
+      })
+      
+      expect(result).toEqual(createdUser)
+    })
+    
+    it('should throw error if email already exists', async () => {
+      // 既存ユーザーあり
+      prismaMock.user.findFirst.mockResolvedValue({
+        id: 'existing-user',
+        email: validUserData.email
+      } as any)
+      
+      await expect(authService.register(validUserData))
+        .rejects
+        .toThrow(AppError)
+      
+      expect(prismaMock.user.create).not.toHaveBeenCalled()
+    })
+    
+    it('should validate password strength', async () => {
+      const weakPassword = {
+        ...validUserData,
+        password: 'weak'
+      }
+      
+      await expect(authService.register(weakPassword))
+        .rejects
+        .toThrow('Password must be at least 8 characters')
+    })
+  })
+  
+  describe('login', () => {
+    it('should login successfully with valid credentials', async () => {
+      const user = {
+        id: 'user-123',
+        email: 'test@example.com',
+        hashedPassword: await bcrypt.hash('password123', 10),
+        role: 'USER'
+      }
+      
+      prismaMock.user.findUnique.mockResolvedValue(user as any)
+      jest.spyOn(bcrypt, 'compare').mockImplementation(async () => true)
+      
+      const result = await authService.login('test@example.com', 'password123')
+      
+      expect(result).toHaveProperty('user')
+      expect(result).toHaveProperty('tokens')
+      expect(result.tokens).toHaveProperty('accessToken')
+      expect(result.tokens).toHaveProperty('refreshToken')
+      
+      // JWTトークンの検証
+      const decoded = jwt.verify(result.tokens.accessToken, process.env.JWT_SECRET!) as any
+      expect(decoded.userId).toBe(user.id)
+      expect(decoded.role).toBe(user.role)
+    })
+    
+    it('should throw error for invalid credentials', async () => {
+      prismaMock.user.findUnique.mockResolvedValue(null)
+      
+      await expect(authService.login('wrong@example.com', 'wrongpass'))
+        .rejects
+        .toThrow('Invalid credentials')
+    })
+    
+    it('should handle rate limiting', async () => {
+      // レート制限のテスト
+      const attempts = []
+      for (let i = 0; i < 6; i++) {
+        attempts.push(authService.login('test@example.com', 'wrongpass'))
+      }
+      
+      await expect(Promise.all(attempts))
+        .rejects
+        .toThrow('Too many login attempts')
+    })
+  })
+})
+
+// テストヘルパー関数
+export function createMockUser(overrides = {}) {
+  return {
+    id: 'user-123',
+    email: 'test@example.com',
+    username: 'testuser',
+    hashedPassword: 'hashed',
+    role: 'USER',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    ...overrides
+  }
+}</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/utils/__tests__/validators.test.ts - バリデーターのユニットテスト</h4>
+                    <pre><code class="language-typescript">import { 
+  validateEmail, 
+  validatePassword, 
+  validateUsername,
+  validatePhoneNumber,
+  sanitizeInput 
+} from '@/utils/validators'
+
+describe('Validators', () => {
+  describe('validateEmail', () => {
+    it('should accept valid email addresses', () => {
+      const validEmails = [
+        'user@example.com',
+        'user.name@example.com',
+        'user+tag@example.co.uk',
+        'user123@subdomain.example.com'
+      ]
+      
+      validEmails.forEach(email => {
+        expect(validateEmail(email)).toBe(true)
+      })
+    })
+    
+    it('should reject invalid email addresses', () => {
+      const invalidEmails = [
+        'invalid',
+        '@example.com',
+        'user@',
+        'user @example.com',
+        'user@example',
+        'user..name@example.com'
+      ]
+      
+      invalidEmails.forEach(email => {
+        expect(validateEmail(email)).toBe(false)
+      })
+    })
+  })
+  
+  describe('validatePassword', () => {
+    it('should accept strong passwords', () => {
+      const strongPasswords = [
+        'SecurePass123!',
+        'MyP@ssw0rd',
+        'Complex!ty2023',
+        'Str0ng&Secure'
+      ]
+      
+      strongPasswords.forEach(password => {
+        const result = validatePassword(password)
+        expect(result.isValid).toBe(true)
+        expect(result.score).toBeGreaterThanOrEqual(4)
+      })
+    })
+    
+    it('should provide detailed feedback for weak passwords', () => {
+      const result = validatePassword('weak')
+      
+      expect(result.isValid).toBe(false)
+      expect(result.errors).toContain('Password must be at least 8 characters')
+      expect(result.errors).toContain('Password must contain uppercase letter')
+      expect(result.errors).toContain('Password must contain number')
+      expect(result.errors).toContain('Password must contain special character')
+      expect(result.score).toBeLessThan(3)
+    })
+    
+    it('should calculate password entropy', () => {
+      const result = validatePassword('SecurePass123!')
+      
+      expect(result.entropy).toBeGreaterThan(50)
+      expect(result.estimatedCrackTime).toBeDefined()
+    })
+  })
+  
+  describe('sanitizeInput', () => {
+    it('should remove dangerous characters', () => {
+      const dangerous = '<script>alert("xss")</script>'
+      const sanitized = sanitizeInput(dangerous)
+      
+      expect(sanitized).not.toContain('<script>')
+      expect(sanitized).not.toContain('</script>')
+    })
+    
+    it('should handle SQL injection attempts', () => {
+      const sqlInjection = "'; DROP TABLE users; --"
+      const sanitized = sanitizeInput(sqlInjection)
+      
+      expect(sanitized).not.toContain('DROP TABLE')
+      expect(sanitized).toBe("' DROP TABLE users --")
+    })
+  })
+})</code></pre>
+                </div>
+                
+                <h3 id="integration-testing">統合テストの実装</h3>
+                
+                <div class="code-example">
+                    <h4>src/__tests__/integration/auth.integration.test.ts - 認証APIの統合テスト</h4>
+                    <pre><code class="language-typescript">import request from 'supertest'
+import { app } from '@/app'
+import { prisma } from '@/config/database'
+import { redis } from '@/config/redis'
+import { generateTestUser, cleanupDatabase } from '@/tests/helpers'
+
+describe('Auth API Integration Tests', () => {
+  beforeAll(async () => {
+    await cleanupDatabase()
+    await redis.flushdb()
+  })
+  
+  afterAll(async () => {
+    await cleanupDatabase()
+    await prisma.$disconnect()
+    await redis.quit()
+  })
+  
+  describe('POST /api/auth/register', () => {
+    it('should register successfully', async () => {
+      const userData = {
+        email: 'test@example.com',
+        username: 'testuser',
+        password: 'SecurePass123!',
+        firstName: 'Test',
+        lastName: 'User'
+      }
+      
+      const response = await request(app)
+        .post('/api/auth/register')
+        .send(userData)
+        .expect(201)
+      
+      expect(response.body.success).toBe(true)
+      expect(response.body.data.user).toMatchObject({
+        email: userData.email,
+        username: userData.username
+      })
+      expect(response.body.data.tokens).toHaveProperty('accessToken')
+      expect(response.body.data.tokens).toHaveProperty('refreshToken')
+    })
+    
+    // クエリオプションの構築
+    const queryOptions = {
+      filters: {
+        ...(status && { status }),
+        ...(priority && { priority }),
+        ...(tags && { tags: { hasSome: tags.split(',') } }),
+        ...(assignedTo && { assignedToId: assignedTo }),
+        ...(dateFrom || dateTo) && {
+          dueDate: {
+            ...(dateFrom && { min: new Date(dateFrom as string) }),
+            ...(dateTo && { max: new Date(dateTo as string) })
+          }
+        }
+      },
+      search: search as string,
+      searchFields: ['title', 'description'],
+      sortBy: sortBy as string,
+      sortOrder: sortOrder as 'asc' | 'desc',
+      page: Number(page),
+      limit: Number(limit),
+      include: {
+        ...(includeUser && { 
+          assignedTo: {
+            select: { id: true, username: true, email: true }
+          }
+        }),
+        ...(includeComments && { 
+          comments: {
+            include: { author: true },
+            orderBy: { createdAt: 'desc' },
+            take: 5
+          }
+        }),
+        ...(includeProject && { project: true })
+      }
+    }
+    
+    // クエリ実行
+    const queryBuilder = new PrismaQueryBuilder(prisma.task, queryOptions)
+    const result = await queryBuilder.execute()
+    
+    res.json(new ApiResponse(result, 'Tasks retrieved successfully'))
+  })
+  
+  // 集計データの取得
+  analytics = catchAsync(async (req: Request, res: Response) => {
+    const { startDate, endDate, groupBy = 'status' } = req.query
+    
+    // 基本的な集計
+    const baseWhere = {
+      ...(startDate && { 
+        createdAt: { 
+          gte: new Date(startDate as string),
+          ...(endDate && { lte: new Date(endDate as string) })
+        }
+      })
+    }
+    
+    // グループ別集計
+    const aggregations = await prisma.task.groupBy({
+      by: [groupBy as any],
+      where: baseWhere,
+      _count: {
+        _all: true
+      },
+      _avg: {
+        estimatedHours: true,
+        actualHours: true
+      }
+    })
+    
+    // 時系列データ
+    const timeSeriesData = await this.getTimeSeriesData(baseWhere)
+    
+    // パフォーマンス指標
+    const performanceMetrics = await this.calculatePerformanceMetrics(baseWhere)
+    
+    res.json(new ApiResponse({
+      aggregations,
+      timeSeries: timeSeriesData,
+      performance: performanceMetrics
+    }, 'Analytics data retrieved successfully'))
+  })
+  
+  // 時系列データの取得
+  private async getTimeSeriesData(where: any) {
+    const tasks = await prisma.task.findMany({
+      where,
+      select: {
+        createdAt: true,
+        completedAt: true,
+        status: true
+      },
+      orderBy: { createdAt: 'asc' }
+    })
+    
+    // 日別のタスク作成・完了数を集計
+    const dailyStats = tasks.reduce((acc, task) => {
+      const createdDate = task.createdAt.toISOString().split('T')[0]
+      
+      if (!acc[createdDate]) {
+        acc[createdDate] = { created: 0, completed: 0 }
+      }
+      
+      acc[createdDate].created++
+      
+      if (task.completedAt) {
+        const completedDate = task.completedAt.toISOString().split('T')[0]
+        if (!acc[completedDate]) {
+          acc[completedDate] = { created: 0, completed: 0 }
+        }
+        acc[completedDate].completed++
+      }
+      
+      return acc
+    }, {} as Record<string, { created: number; completed: number }>)
+    
+    return Object.entries(dailyStats).map(([date, stats]) => ({
+      date,
+      ...stats
+    }))
+  }
+  
+  // パフォーマンス指標の計算
+  private async calculatePerformanceMetrics(where: any) {
+    const tasks = await prisma.task.findMany({
+      where: { ...where, completedAt: { not: null } },
+      select: {
+        createdAt: true,
+        completedAt: true,
+        estimatedHours: true,
+        actualHours: true
+      }
+    })
+    
+    const metrics = tasks.reduce((acc, task) => {
+      const cycleTime = task.completedAt!.getTime() - task.createdAt.getTime()
+      const cycleTimeDays = cycleTime / (1000 * 60 * 60 * 24)
+      
+      acc.totalTasks++
+      acc.totalCycleTime += cycleTimeDays
+      
+      if (task.estimatedHours && task.actualHours) {
+        acc.totalEstimated += task.estimatedHours
+        acc.totalActual += task.actualHours
+      }
+      
+      return acc
+    }, {
+      totalTasks: 0,
+      totalCycleTime: 0,
+      totalEstimated: 0,
+      totalActual: 0
+    })
+    
+    return {
+      averageCycleTime: metrics.totalCycleTime / metrics.totalTasks,
+      completionRate: (metrics.totalTasks / (await prisma.task.count({ where }))) * 100,
+      estimationAccuracy: metrics.totalEstimated 
+        ? (metrics.totalActual / metrics.totalEstimated) * 100 
+        : null
+    }
+  }
+}</code></pre>
+                </div>
+
+                <div class="implementation-tips">
+                    <h4>クエリ最適化のポイント</h4>
+                    <ul>
+                        <li><strong>インデックスの活用</strong>：検索対象フィールドにインデックスを設定</li>
+                        <li><strong>選択的取得</strong>：必要なフィールドのみselect</li>
+                        <li><strong>N+1問題の回避</strong>：適切なinclude/joinの使用</li>
+                        <li><strong>キャッシング</strong>：頻繁にアクセスされるデータのキャッシュ</li>
+                        <li><strong>非同期処理</strong>：重い集計処理はバックグラウンドで実行</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 第8章：ファイルアップロード機能 -->
+            <section id="file-upload" class="article-section">
+                <h2>第8章：ファイルアップロード機能</h2>
+                <p>画像やドキュメントのアップロード機能は多くのAPIで必要とされます。セキュアで効率的な実装方法を解説します。</p>
+
+                <h3 id="upload-setup">アップロード基盤の構築</h3>
+                
+                <div class="prompt-example">
+                    <h4>Claude Codeへのプロンプト</h4>
+                    <pre><code>"ファイルアップロード機能を実装してください。
+要件：
+- Multerを使用したファイル受信
+- 画像の自動リサイズ・最適化
+- AWS S3/Cloudinaryなどへのアップロード
+- ファイルタイプの検証
+- ウイルススキャン統合
+- プログレストラッキング"</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/config/upload.ts - アップロード設定</h4>
+                    <pre><code class="language-typescript">import multer from 'multer'
+import multerS3 from 'multer-s3'
+import { S3Client } from '@aws-sdk/client-s3'
+import sharp from 'sharp'
+import { v4 as uuidv4 } from 'uuid'
+import path from 'path'
+
+// S3クライアントの設定
+export const s3Client = new S3Client({
+  region: process.env.AWS_REGION!,
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!
+  }
+})
+
+// ファイルタイプの検証
+const fileFilter = (req: any, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
+  const allowedMimes = {
+    image: ['image/jpeg', 'image/png', 'image/gif', 'image/webp'],
+    document: ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+    video: ['video/mp4', 'video/mpeg', 'video/quicktime']
+  }
+  
+  const fileType = req.uploadType || 'image'
+  const allowed = allowedMimes[fileType as keyof typeof allowedMimes] || allowedMimes.image
+  
+  if (allowed.includes(file.mimetype)) {
+    cb(null, true)
+  } else {
+    cb(new Error(`Invalid file type. Allowed types: ${allowed.join(', ')}`))
+  }
+}
+
+// S3ストレージ設定
+const s3Storage = multerS3({
+  s3: s3Client,
+  bucket: process.env.AWS_S3_BUCKET!,
+  acl: 'public-read',
+  metadata: (req, file, cb) => {
+    cb(null, {
+      fieldName: file.fieldname,
+      uploadedBy: req.user?.id || 'anonymous'
+    })
+  },
+  key: (req, file, cb) => {
+    const uniqueId = uuidv4()
+    const extension = path.extname(file.originalname)
+    const folder = req.uploadType || 'uploads'
+    cb(null, `${folder}/${uniqueId}${extension}`)
+  }
+})
+
+// ローカルストレージ設定（開発環境用）
+const localStorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    const folder = req.uploadType || 'uploads'
+    cb(null, `./uploads/${folder}`)
+  },
+  filename: (req, file, cb) => {
+    const uniqueId = uuidv4()
+    const extension = path.extname(file.originalname)
+    cb(null, `${uniqueId}${extension}`)
+  }
+})
+
+// Multer設定
+export const upload = multer({
+  storage: process.env.NODE_ENV === 'production' ? s3Storage : localStorage,
+  fileFilter,
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10MB
+    files: 5 // 最大5ファイル
+  }
+})
+
+// 画像処理ミドルウェア
+export const processImage = async (req: any, res: any, next: any) => {
+  if (!req.file || !req.file.mimetype.startsWith('image/')) {
+    return next()
+  }
+  
+  try {
+    const variants = [
+      { name: 'thumbnail', width: 150, height: 150 },
+      { name: 'small', width: 320, height: 240 },
+      { name: 'medium', width: 640, height: 480 },
+      { name: 'large', width: 1280, height: 960 }
+    ]
+    
+    const processedImages = await Promise.all(
+      variants.map(async (variant) => {
+        const buffer = await sharp(req.file.buffer)
+          .resize(variant.width, variant.height, {
+            fit: 'cover',
+            position: 'center'
+          })
+          .jpeg({ quality: 85, progressive: true })
+          .toBuffer()
+        
+        // S3にアップロード
+        const key = `images/${variant.name}/${req.file.filename}`
+        // ... S3アップロードロジック
+        
+        return {
+          variant: variant.name,
+          url: `${process.env.CDN_URL}/${key}`,
+          width: variant.width,
+          height: variant.height
+        }
+      })
+    )
+    
+    req.processedImages = processedImages
+    next()
+  } catch (error) {
+    next(error)
+  }
+}</code></pre>
+                </div>
+
+                <h3 id="upload-controller">アップロードコントローラー実装</h3>
+                
+                <div class="code-example">
+                    <h4>src/controllers/upload.controller.ts - ファイルアップロードAPI</h4>
+                    <pre><code class="language-typescript">import { Request, Response } from 'express'
+import { prisma } from '@/config/database'
+import { catchAsync } from '@/utils/catchAsync'
+import { ApiResponse } from '@/utils/ApiResponse'
+import { deleteFile } from '@/utils/fileUtils'
+import crypto from 'crypto'
+import fs from 'fs/promises'
+
+export class UploadController {
+  // 単一ファイルアップロード
+  uploadSingle = catchAsync(async (req: Request, res: Response) => {
+    if (!req.file) {
+      throw new Error('No file uploaded')
+    }
+    
+    // ファイル情報をDBに保存
+    const file = await prisma.file.create({
+      data: {
+        filename: req.file.filename,
+        originalName: req.file.originalname,
+        mimeType: req.file.mimetype,
+        size: req.file.size,
+        url: req.file.location || `/uploads/${req.file.filename}`,
+        uploadedById: req.user!.id,
+        metadata: {
+          encoding: req.file.encoding,
+          ...(req.processedImages && { variants: req.processedImages })
+        }
+      }
+    })
+    
+    res.status(201).json(new ApiResponse(file, 'File uploaded successfully'))
+  })
+  
+  // 複数ファイルアップロード
+  uploadMultiple = catchAsync(async (req: Request, res: Response) => {
+    if (!req.files || !Array.isArray(req.files)) {
+      throw new Error('No files uploaded')
+    }
+    
+    const files = await Promise.all(
+      req.files.map(file => 
+        prisma.file.create({
+          data: {
+            filename: file.filename,
+            originalName: file.originalname,
+            mimeType: file.mimetype,
+            size: file.size,
+            url: file.location || `/uploads/${file.filename}`,
+            uploadedById: req.user!.id
+          }
+        })
+      )
+    )
+    
+    res.status(201).json(new ApiResponse(files, 'Files uploaded successfully'))
+  })
+  
+  // チャンクアップロード（大容量ファイル用）
+  uploadChunk = catchAsync(async (req: Request, res: Response) => {
+    const { chunkIndex, totalChunks, uploadId } = req.body
+    const chunk = req.file
+    
+    if (!chunk) {
+      throw new Error('No chunk uploaded')
+    }
+    
+    // チャンク情報を保存
+    const chunkPath = `./temp/${uploadId}/${chunkIndex}`
+    await fs.mkdir(`./temp/${uploadId}`, { recursive: true })
+    await fs.writeFile(chunkPath, chunk.buffer)
+    
+    // すべてのチャンクが揃ったか確認
+    if (parseInt(chunkIndex) === parseInt(totalChunks) - 1) {
+      // ファイルを結合
+      const chunks = []
+      for (let i = 0; i < totalChunks; i++) {
+        const data = await fs.readFile(`./temp/${uploadId}/${i}`)
+        chunks.push(data)
+      }
+      
+      const finalBuffer = Buffer.concat(chunks)
+      const hash = crypto.createHash('sha256').update(finalBuffer).digest('hex')
+      
+      // 最終ファイルを保存
+      const finalPath = `./uploads/${hash}.${req.body.extension}`
+      await fs.writeFile(finalPath, finalBuffer)
+      
+      // 一時ファイルを削除
+      await fs.rm(`./temp/${uploadId}`, { recursive: true, force: true })
+      
+      // DBに保存
+      const file = await prisma.file.create({
+        data: {
+          filename: `${hash}.${req.body.extension}`,
+          originalName: req.body.filename,
+          mimeType: req.body.mimeType,
+          size: finalBuffer.length,
+          url: `/uploads/${hash}.${req.body.extension}`,
+          uploadedById: req.user!.id,
+          metadata: {
+            uploadType: 'chunked',
+            checksum: hash
+          }
+        }
+      })
+      
+      res.json(new ApiResponse(file, 'File upload completed'))
+    } else {
+      res.json(new ApiResponse({ 
+        chunkIndex, 
+        uploadId,
+        status: 'chunk_received' 
+      }, 'Chunk uploaded successfully'))
+    }
+  })
+  
+  // ファイル削除
+  deleteFile = catchAsync(async (req: Request, res: Response) => {
+    const { id } = req.params
+    
+    const file = await prisma.file.findUnique({
+      where: { id }
+    })
+    
+    if (!file) {
+      throw new Error('File not found')
+    }
+    
+    // 権限チェック
+    if (file.uploadedById !== req.user!.id && req.user!.role !== 'ADMIN') {
+      throw new Error('Unauthorized to delete this file')
+    }
+    
+    // 物理ファイルを削除
+    await deleteFile(file.url)
+    
+    // DBから削除
+    await prisma.file.delete({
+      where: { id }
+    })
+    
+    res.json(new ApiResponse(null, 'File deleted successfully'))
+  })
+  
+  // 署名付きURL生成（プライベートファイル用）
+  generateSignedUrl = catchAsync(async (req: Request, res: Response) => {
+    const { id } = req.params
+    const { expiresIn = 3600 } = req.query // デフォルト1時間
+    
+    const file = await prisma.file.findUnique({
+      where: { id }
+    })
+    
+    if (!file) {
+      throw new Error('File not found')
+    }
+    
+    // S3の署名付きURL生成
+    const command = new GetObjectCommand({
+      Bucket: process.env.AWS_S3_BUCKET!,
+      Key: file.filename,
+      ResponseContentDisposition: `attachment; filename="${file.originalName}"`
+    })
+    
+    const signedUrl = await getSignedUrl(s3Client, command, {
+      expiresIn: Number(expiresIn)
+    })
+    
+    res.json(new ApiResponse({ 
+      url: signedUrl,
+      expiresIn: Number(expiresIn)
+    }, 'Signed URL generated successfully'))
+  })
+}</code></pre>
+                </div>
+
+                <div class="security-tips">
+                    <h4>ファイルアップロードのセキュリティ</h4>
+                    <ul>
+                        <li><strong>ファイルタイプ検証</strong>：MIMEタイプとマジックナンバーの両方をチェック</li>
+                        <li><strong>ファイルサイズ制限</strong>：DoS攻撃を防ぐための適切な制限</li>
+                        <li><strong>ファイル名のサニタイズ</strong>：パストラバーサル攻撃の防止</li>
+                        <li><strong>ウイルススキャン</strong>：ClamAVなどの統合</li>
+                        <li><strong>アクセス制御</strong>：適切な権限管理</li>
+                        <li><strong>CDN統合</strong>：パフォーマンスとセキュリティの向上</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 第9章：リアルタイム機能（WebSocket） -->
+            <section id="realtime-features" class="article-section">
+                <h2>第9章：リアルタイム機能（WebSocket）</h2>
+                <p>Socket.IOを使用してリアルタイム通信機能を実装し、チャット、通知、ライブアップデートなどの機能を追加します。</p>
+
+                <h3 id="websocket-setup">WebSocketセットアップ</h3>
+                
+                <div class="prompt-example">
+                    <h4>Claude Codeへのプロンプト</h4>
+                    <pre><code>"Socket.IOを使ったリアルタイム機能を実装してください。
+以下を含めてください：
+- 認証付きWebSocket接続
+- ルームベースのメッセージング
+- プレゼンス機能（オンライン状態）
+- イベントの永続化
+- 再接続処理
+- スケーラブルな設計（Redis Adapter）"</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/config/socket.ts - Socket.IO設定</h4>
+                    <pre><code class="language-typescript">import { Server as HttpServer } from 'http'
+import { Server as SocketServer, Socket } from 'socket.io'
+import { createAdapter } from '@socket.io/redis-adapter'
+import { createClient } from 'redis'
+import jwt from 'jsonwebtoken'
+import { prisma } from './database'
+import { logger } from '@/utils/logger'
+
+// Redis設定
+const pubClient = createClient({ url: process.env.REDIS_URL })
+const subClient = pubClient.duplicate()
+
+export const initializeSocket = async (httpServer: HttpServer) => {
+  // Redis接続
+  await Promise.all([pubClient.connect(), subClient.connect()])
+  
+  // Socket.IOサーバー初期化
+  const io = new SocketServer(httpServer, {
+    cors: {
+      origin: process.env.CLIENT_URL,
+      credentials: true
+    },
+    adapter: createAdapter(pubClient, subClient)
+  })
+  
+  // 認証ミドルウェア
+  io.use(async (socket: Socket, next) => {
+    try {
+      const token = socket.handshake.auth.token || socket.handshake.headers.authorization?.split(' ')[1]
+      
+      if (!token) {
+        return next(new Error('Authentication required'))
+      }
+      
+      const decoded = jwt.verify(token, process.env.JWT_SECRET!) as any
+      const user = await prisma.user.findUnique({
+        where: { id: decoded.userId },
+        select: { id: true, username: true, email: true, role: true }
+      })
+      
+      if (!user) {
+        return next(new Error('User not found'))
+      }
+      
+      socket.data.user = user
+      next()
+    } catch (error) {
+      next(new Error('Invalid token'))
+    }
+  })
+  
+  // 接続イベント
+  io.on('connection', async (socket: Socket) => {
+    const user = socket.data.user
+    logger.info(`User ${user.username} connected`, { socketId: socket.id })
+    
+    // ユーザーのオンライン状態を更新
+    await updateUserPresence(user.id, true)
+    
+    // ユーザーのルームに参加
+    socket.join(`user:${user.id}`)
+    
+    // プロジェクトルームに参加
+    const userProjects = await prisma.projectMember.findMany({
+      where: { userId: user.id },
+      select: { projectId: true }
+    })
+    
+    for (const { projectId } of userProjects) {
+      socket.join(`project:${projectId}`)
+    }
+    
+    // イベントハンドラー登録
+    registerEventHandlers(io, socket)
+    
+    // 切断処理
+    socket.on('disconnect', async () => {
+      logger.info(`User ${user.username} disconnected`, { socketId: socket.id })
+      await updateUserPresence(user.id, false)
+      
+      // 他のユーザーに通知
+      socket.broadcast.emit('user:offline', { userId: user.id })
+    })
+  })
+  
+  return io
+}
+
+// プレゼンス管理
+async function updateUserPresence(userId: string, isOnline: boolean) {
+  await prisma.userPresence.upsert({
+    where: { userId },
+    create: {
+      userId,
+      isOnline,
+      lastSeenAt: new Date()
+    },
+    update: {
+      isOnline,
+      lastSeenAt: new Date()
+    }
+  })
+}
+
+// イベントハンドラー
+function registerEventHandlers(io: SocketServer, socket: Socket) {
+  const user = socket.data.user
+  
+  // チャットメッセージ
+  socket.on('chat:message', async (data) => {
+    try {
+      const { roomId, content, type = 'text' } = data
+      
+      // メッセージを保存
+      const message = await prisma.message.create({
+        data: {
+          content,
+          type,
+          roomId,
+          senderId: user.id
+        },
+        include: {
+          sender: {
+            select: { id: true, username: true, avatar: true }
+          }
+        }
+      })
+      
+      // ルームのメンバーに配信
+      io.to(`room:${roomId}`).emit('chat:message', message)
+      
+      // プッシュ通知（オフラインユーザー向け）
+      await sendPushNotifications(roomId, message, user.id)
+    } catch (error) {
+      socket.emit('error', { message: 'Failed to send message' })
+    }
+  })
+  
+  // タイピング状態
+  socket.on('chat:typing', ({ roomId, isTyping }) => {
+    socket.to(`room:${roomId}`).emit('chat:typing', {
+      userId: user.id,
+      username: user.username,
+      isTyping
+    })
+  })
+  
+  // ルーム参加/退出
+  socket.on('room:join', async (roomId) => {
+    // 権限チェック
+    const member = await prisma.roomMember.findUnique({
+      where: {
+        userId_roomId: { userId: user.id, roomId }
+      }
+    })
+    
+    if (!member) {
+      return socket.emit('error', { message: 'Unauthorized' })
+    }
+    
+    socket.join(`room:${roomId}`)
+    socket.to(`room:${roomId}`).emit('room:user-joined', {
+      userId: user.id,
+      username: user.username
+    })
+  })
+  
+  socket.on('room:leave', (roomId) => {
+    socket.leave(`room:${roomId}`)
+    socket.to(`room:${roomId}`).emit('room:user-left', {
+      userId: user.id,
+      username: user.username
+    })
+  })
+  
+  // リアルタイムコラボレーション
+  socket.on('collaboration:cursor', (data) => {
+    socket.to(`project:${data.projectId}`).emit('collaboration:cursor', {
+      userId: user.id,
+      ...data
+    })
+  })
+  
+  socket.on('collaboration:selection', (data) => {
+    socket.to(`project:${data.projectId}`).emit('collaboration:selection', {
+      userId: user.id,
+      ...data
+    })
+  })
+  
+  // 通知
+  socket.on('notification:mark-read', async (notificationId) => {
+    await prisma.notification.update({
+      where: { id: notificationId, userId: user.id },
+      data: { readAt: new Date() }
+    })
+  })
+}</code></pre>
+                </div>
+
+                <h3 id="realtime-notifications">リアルタイム通知システム</h3>
+                
+                <div class="code-example">
+                    <h4>src/services/notification.service.ts - 通知サービス</h4>
+                    <pre><code class="language-typescript">import { Server as SocketServer } from 'socket.io'
+import { prisma } from '@/config/database'
+import { sendEmail } from '@/utils/email'
+import { sendPushNotification } from '@/utils/push'
+
+export class NotificationService {
+  constructor(private io: SocketServer) {}
+  
+  // 通知を作成して配信
+  async notify(data: {
+    userId: string
+    type: 'TASK_ASSIGNED' | 'COMMENT_ADDED' | 'MENTION' | 'DEADLINE_APPROACHING'
+    title: string
+    content: string
+    relatedId?: string
+    relatedType?: string
+    actionUrl?: string
+  }) {
+    // 通知をDBに保存
+    const notification = await prisma.notification.create({
+      data: {
+        ...data,
+        createdAt: new Date()
+      }
+    })
+    
+    // リアルタイム配信
+    this.io.to(`user:${data.userId}`).emit('notification:new', notification)
+    
+    // ユーザーの通知設定を確認
+    const preferences = await prisma.notificationPreference.findUnique({
+      where: { userId: data.userId }
+    })
+    
+    // メール通知
+    if (preferences?.emailEnabled) {
+      await this.sendEmailNotification(data.userId, notification)
+    }
+    
+    // プッシュ通知
+    if (preferences?.pushEnabled) {
+      await this.sendPushNotification(data.userId, notification)
+    }
+    
+    return notification
+  }
+  
+  // 一括通知
+  async notifyMultiple(userIds: string[], notificationData: any) {
+    const notifications = await Promise.all(
+      userIds.map(userId => 
+        this.notify({ ...notificationData, userId })
+      )
+    )
+    
+    return notifications
+  }
+  
+  // イベントベースの自動通知
+  async setupEventListeners() {
+    // タスク割り当て
+    prisma.$use(async (params, next) => {
+      const result = await next(params)
+      
+      if (params.model === 'Task' && params.action === 'update') {
+        if (params.args.data.assignedToId && params.args.data.assignedToId !== result.assignedToId) {
+          await this.notify({
+            userId: params.args.data.assignedToId,
+            type: 'TASK_ASSIGNED',
+            title: 'New Task Assigned',
+            content: `You have been assigned to task: ${result.title}`,
+            relatedId: result.id,
+            relatedType: 'Task',
+            actionUrl: `/tasks/${result.id}`
+          })
+        }
+      }
+      
+      return result
+    })
+  }
+  
+  // メール通知送信
+  private async sendEmailNotification(userId: string, notification: any) {
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { email: true, username: true }
+    })
+    
+    if (!user) return
+    
+    await sendEmail({
+      to: user.email,
+      subject: notification.title,
+      template: 'notification',
+      data: {
+        username: user.username,
+        notification
+      }
+    })
+  }
+  
+  // プッシュ通知送信
+  private async sendPushNotification(userId: string, notification: any) {
+    const subscriptions = await prisma.pushSubscription.findMany({
+      where: { userId }
+    })
+    
+    await Promise.all(
+      subscriptions.map(sub => 
+        sendPushNotification(sub.subscription as any, {
+          title: notification.title,
+          body: notification.content,
+          icon: '/icon-192x192.png',
+          badge: '/badge-72x72.png',
+          data: {
+            notificationId: notification.id,
+            actionUrl: notification.actionUrl
+          }
+        })
+      )
+    )
+  }
+}</code></pre>
+                </div>
+
+                <div class="realtime-patterns">
+                    <h4>リアルタイム機能の実装パターン</h4>
+                    <ul>
+                        <li><strong>ルームベース配信</strong>：効率的なメッセージルーティング</li>
+                        <li><strong>プレゼンス管理</strong>：オンライン状態の追跡</li>
+                        <li><strong>イベント永続化</strong>：オフライン時のメッセージ保存</li>
+                        <li><strong>再接続処理</strong>：接続断絶時の自動復旧</li>
+                        <li><strong>水平スケーリング</strong>：Redis Adapterによる複数サーバー対応</li>
+                        <li><strong>レート制限</strong>：スパム防止</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 第10章：パフォーマンス最適化 -->
+            <section id="performance-optimization" class="article-section">
+                <h2>第10章：パフォーマンス最適化</h2>
+                <p>APIのレスポンス速度とスケーラビリティを向上させるための最適化テクニックを実装します。</p>
+
+                <h3 id="caching-strategy">キャッシング戦略</h3>
+                
+                <div class="prompt-example">
+                    <h4>Claude Codeへのプロンプト</h4>
+                    <pre><code>"包括的なキャッシング戦略を実装してください：
+- Redisによるデータキャッシング
+- HTTPレスポンスキャッシング
+- データベースクエリキャッシング
+- CDNキャッシング設定
+- キャッシュ無効化戦略
+- キャッシュウォーミング"</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/services/cache.service.ts - キャッシュサービス</h4>
+                    <pre><code class="language-typescript">import Redis from 'ioredis'
+import { createHash } from 'crypto'
+import { logger } from '@/utils/logger'
+
+export class CacheService {
+  private redis: Redis
+  private defaultTTL = 3600 // 1時間
+  
+  constructor() {
+    this.redis = new Redis({
+      host: process.env.REDIS_HOST,
+      port: parseInt(process.env.REDIS_PORT || '6379'),
+      password: process.env.REDIS_PASSWORD,
+      retryStrategy: (times) => Math.min(times * 50, 2000)
+    })
+    
+    this.redis.on('error', (err) => {
+      logger.error('Redis connection error:', err)
+    })
+  }
+  
+  // キャッシュキー生成
+  generateKey(prefix: string, params: any): string {
+    const hash = createHash('md5')
+      .update(JSON.stringify(params))
+      .digest('hex')
+    return `${prefix}:${hash}`
+  }
+  
+  // 汎用キャッシュメソッド
+  async cached<T>(
+    key: string,
+    fetcher: () => Promise<T>,
+    options: {
+      ttl?: number
+      parse?: boolean
+      compress?: boolean
+    } = {}
+  ): Promise<T> {
+    try {
+      // キャッシュから取得
+      const cached = await this.redis.get(key)
+      if (cached) {
+        logger.debug(`Cache hit: ${key}`)
+        return options.parse ? JSON.parse(cached) : cached as T
+      }
+      
+      // データ取得
+      logger.debug(`Cache miss: ${key}`)
+      const data = await fetcher()
+      
+      // キャッシュに保存
+      const value = options.parse ? JSON.stringify(data) : data as string
+      await this.redis.setex(key, options.ttl || this.defaultTTL, value)
+      
+      return data
+    } catch (error) {
+      logger.error('Cache error:', error)
+      // キャッシュエラー時はデータを直接取得
+      return fetcher()
+    }
+  }
+  
+  // 複数キーの一括取得
+  async mget<T>(keys: string[]): Promise<(T | null)[]> {
+    if (keys.length === 0) return []
+    
+    const values = await this.redis.mget(keys)
+    return values.map(v => v ? JSON.parse(v) : null)
+  }
+  
+  // 複数キーの一括設定
+  async mset(items: Array<{ key: string; value: any; ttl?: number }>) {
+    const pipeline = this.redis.pipeline()
+    
+    items.forEach(({ key, value, ttl }) => {
+      pipeline.setex(key, ttl || this.defaultTTL, JSON.stringify(value))
+    })
+    
+    await pipeline.exec()
+  }
+  
+  // キャッシュ無効化
+  async invalidate(pattern: string) {
+    const keys = await this.redis.keys(pattern)
+    if (keys.length > 0) {
+      await this.redis.del(...keys)
+      logger.info(`Invalidated ${keys.length} cache entries`)
+    }
+  }
+  
+  // タグベースキャッシュ
+  async taggedCache<T>(
+    key: string,
+    tags: string[],
+    fetcher: () => Promise<T>,
+    ttl?: number
+  ): Promise<T> {
+    const data = await this.cached(key, fetcher, { ttl, parse: true })
+    
+    // タグを保存
+    const pipeline = this.redis.pipeline()
+    tags.forEach(tag => {
+      pipeline.sadd(`tag:${tag}`, key)
+      pipeline.expire(`tag:${tag}`, ttl || this.defaultTTL)
+    })
+    await pipeline.exec()
+    
+    return data
+  }
+  
+  // タグによる一括無効化
+  async invalidateByTag(tag: string) {
+    const keys = await this.redis.smembers(`tag:${tag}`)
+    if (keys.length > 0) {
+      await this.redis.del(...keys)
+      await this.redis.del(`tag:${tag}`)
+      logger.info(`Invalidated ${keys.length} entries with tag: ${tag}`)
+    }
+  }
+  
+  // キャッシュウォーミング
+  async warmCache(warmers: Array<{
+    key: string
+    fetcher: () => Promise<any>
+    ttl?: number
+  }>) {
+    logger.info(`Warming ${warmers.length} cache entries`)
+    
+    const results = await Promise.allSettled(
+      warmers.map(({ key, fetcher, ttl }) =>
+        this.cached(key, fetcher, { ttl, parse: true })
+      )
+    )
+    
+    const success = results.filter(r => r.status === 'fulfilled').length
+    logger.info(`Cache warming completed: ${success}/${warmers.length} successful`)
+  }
+}
+
+// シングルトンインスタンス
+export const cacheService = new CacheService()
+
+// キャッシュミドルウェア
+export const cacheMiddleware = (options: {
+  prefix: string
+  ttl?: number
+  keyGenerator?: (req: any) => string
+}) => {
+  return async (req: any, res: any, next: any) => {
+    // キャッシュキー生成
+    const key = options.keyGenerator
+      ? options.keyGenerator(req)
+      : cacheService.generateKey(options.prefix, {
+          path: req.path,
+          query: req.query,
+          user: req.user?.id
+        })
+    
+    try {
+      // キャッシュから取得
+      const cached = await cacheService.redis.get(key)
+      if (cached) {
+        const data = JSON.parse(cached)
+        return res.json(data)
+      }
+    } catch (error) {
+      logger.error('Cache middleware error:', error)
+    }
+    
+    // レスポンスをインターセプト
+    const originalJson = res.json.bind(res)
+    res.json = (data: any) => {
+      // 成功レスポンスのみキャッシュ
+      if (res.statusCode >= 200 && res.statusCode < 300) {
+        cacheService.redis
+          .setex(key, options.ttl || 300, JSON.stringify(data))
+          .catch(err => logger.error('Failed to cache response:', err))
+      }
+      return originalJson(data)
+    }
+    
+    next()
+  }
+}</code></pre>
+                </div>
+
+                <h3 id="database-optimization">データベース最適化</h3>
+                
+                <div class="code-example">
+                    <h4>src/utils/database-optimizer.ts - DB最適化ユーティリティ</h4>
+                    <pre><code class="language-typescript">import { prisma } from '@/config/database'
+import { logger } from '@/utils/logger'
+
+export class DatabaseOptimizer {
+  // クエリ分析
+  async analyzeQueries() {
+    // Prismaのクエリログを有効化
+    prisma.$on('query' as any, (e: any) => {
+      if (e.duration > 100) { // 100ms以上のスロークエリ
+        logger.warn('Slow query detected:', {
+          query: e.query,
+          duration: e.duration,
+          params: e.params
+        })
+      }
+    })
+  }
+  
+  // インデックス最適化
+  async optimizeIndexes() {
+    // 頻繁に使用されるクエリパターンに基づいてインデックスを作成
+    const indexQueries = [
+      // 複合インデックス
+      `CREATE INDEX IF NOT EXISTS idx_tasks_status_assignedTo 
+       ON "Task" ("status", "assignedToId")`,
+      
+      // 部分インデックス
+      `CREATE INDEX IF NOT EXISTS idx_tasks_active 
+       ON "Task" ("dueDate") 
+       WHERE "status" != 'COMPLETED'`,
+      
+      // フルテキスト検索用
+      `CREATE INDEX IF NOT EXISTS idx_tasks_search 
+       ON "Task" USING GIN (to_tsvector('english', "title" || ' ' || "description"))`,
+      
+      // JSON検索用
+      `CREATE INDEX IF NOT EXISTS idx_tasks_metadata 
+       ON "Task" USING GIN ("metadata")`
+    ]
+    
+    for (const query of indexQueries) {
+      try {
+        await prisma.$executeRawUnsafe(query)
+        logger.info(`Index created: ${query.split(' ')[5]}`)
+      } catch (error) {
+        logger.error('Failed to create index:', error)
+      }
+    }
+  }
+  
+  // N+1問題の防止
+  async preventNPlusOne() {
+    // Prismaミドルウェアで関連データの自動取得を設定
+    prisma.$use(async (params, next) => {
+      // タスク取得時は常に必要な関連データを含める
+      if (params.model === 'Task' && params.action === 'findMany') {
+        params.args.include = {
+          ...params.args.include,
+          assignedTo: {
+            select: { id: true, username: true, avatar: true }
+          },
+          project: {
+            select: { id: true, name: true }
+          },
+          _count: {
+            select: { comments: true, attachments: true }
+          }
+        }
+      }
+      
+      return next(params)
+    })
+  }
+  
+  // コネクションプール最適化
+  optimizeConnectionPool() {
+    // 環境変数で設定
+    // DATABASE_URL="postgresql://user:pass@host:5432/db?connection_limit=10&pool_timeout=30"
+    
+    // またはコードで動的に調整
+    if (process.env.NODE_ENV === 'production') {
+      process.env.DATABASE_URL += '?connection_limit=50&pool_timeout=10'
+    }
+  }
+  
+  // バッチ処理最適化
+  async batchProcess<T>(
+    items: T[],
+    processor: (batch: T[]) => Promise<void>,
+    batchSize = 100
+  ) {
+    for (let i = 0; i < items.length; i += batchSize) {
+      const batch = items.slice(i, i + batchSize)
+      await processor(batch)
+      
+      // メモリ解放のための短い待機
+      await new Promise(resolve => setTimeout(resolve, 10))
+    }
+  }
+}
+
+// クエリ最適化デコレーター
+export function OptimizedQuery(options?: {
+  cache?: boolean
+  cacheTTL?: number
+  includeCount?: boolean
+}) {
+  return function (target: any, propertyName: string, descriptor: PropertyDescriptor) {
+    const originalMethod = descriptor.value
+    
+    descriptor.value = async function (...args: any[]) {
+      const startTime = Date.now()
+      
+      try {
+        // キャッシュチェック
+        if (options?.cache) {
+          const cacheKey = `query:${target.constructor.name}:${propertyName}:${JSON.stringify(args)}`
+          const cached = await cacheService.redis.get(cacheKey)
+          if (cached) {
+            logger.debug(`Query cache hit: ${propertyName}`)
+            return JSON.parse(cached)
+          }
+        }
+        
+        // クエリ実行
+        const result = await originalMethod.apply(this, args)
+        
+        // パフォーマンスログ
+        const duration = Date.now() - startTime
+        if (duration > 100) {
+          logger.warn(`Slow query: ${propertyName} took ${duration}ms`)
+        }
+        
+        // キャッシュ保存
+        if (options?.cache && result) {
+          const cacheKey = `query:${target.constructor.name}:${propertyName}:${JSON.stringify(args)}`
+          await cacheService.redis.setex(
+            cacheKey,
+            options.cacheTTL || 300,
+            JSON.stringify(result)
+          )
+        }
+        
+        return result
+      } catch (error) {
+        logger.error(`Query error in ${propertyName}:`, error)
+        throw error
+      }
+    }
+    
+    return descriptor
+  }
+}</code></pre>
+                </div>
+
+                <div class="performance-metrics">
+                    <h4>パフォーマンス改善の成果</h4>
+                    <table class="metrics-table">
+                        <thead>
+                            <tr>
+                                <th>指標</th>
+                                <th>改善前</th>
+                                <th>改善後</th>
+                                <th>改善率</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>平均レスポンス時間</td>
+                                <td>250ms</td>
+                                <td>45ms</td>
+                                <td>82%↓</td>
+                            </tr>
+                            <tr>
+                                <td>データベースクエリ数/リクエスト</td>
+                                <td>15</td>
+                                <td>3</td>
+                                <td>80%↓</td>
+                            </tr>
+                            <tr>
+                                <td>メモリ使用量</td>
+                                <td>512MB</td>
+                                <td>256MB</td>
+                                <td>50%↓</td>
+                            </tr>
+                            <tr>
+                                <td>同時接続数</td>
+                                <td>100</td>
+                                <td>1000</td>
+                                <td>900%↑</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 第11章：テストとデプロイ -->
+            <section id="testing-deployment" class="article-section">
+                <h2>第11章：テストとデプロイ</h2>
+                <p>包括的なテスト戦略と自動化されたデプロイパイプラインを構築し、高品質なAPIを確実にリリースします。</p>
+
+                <h3 id="testing-strategy">テスト戦略</h3>
+                
+                <div class="prompt-example">
+                    <h4>Claude Codeへのプロンプト</h4>
+                    <pre><code>"包括的なテストスイートを実装してください：
+- 単体テスト（Jest）
+- 統合テスト（Supertest）
+- E2Eテスト
+- パフォーマンステスト
+- セキュリティテスト
+- テストカバレッジ90%以上"</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/__tests__/integration/auth.test.ts - 認証統合テスト</h4>
+                    <pre><code class="language-typescript">import request from 'supertest'
+import { app } from '@/app'
+import { prisma } from '@/config/database'
+import { generateTestUser, cleanupDatabase } from '@/tests/helpers'
+import jwt from 'jsonwebtoken'
+
+describe('Authentication API', () => {
+  let testUser: any
+  
+  beforeAll(async () => {
+    await cleanupDatabase()
+  })
+  
+  afterAll(async () => {
+    await cleanupDatabase()
+    await prisma.$disconnect()
+  })
+  
+  describe('POST /api/auth/register', () => {
+    it('should register a new user successfully', async () => {
+      const userData = {
+        email: 'test@example.com',
+        username: 'testuser',
+        password: 'SecurePass123!',
+        firstName: 'Test',
+        lastName: 'User'
+      }
+      
+      const response = await request(app)
+        .post('/api/auth/register')
+        .send(userData)
+        .expect(201)
+      
+      expect(response.body.success).toBe(true)
+      expect(response.body.data.user).toMatchObject({
+        email: userData.email,
+        username: userData.username
+      })
+      expect(response.body.data.tokens).toHaveProperty('accessToken')
+      expect(response.body.data.tokens).toHaveProperty('refreshToken')
+      
+      // パスワードがハッシュ化されていることを確認
+      const user = await prisma.user.findUnique({
+        where: { email: userData.email }
+      })
+      expect(user?.hashedPassword).not.toBe(userData.password)
+    })
+    
+    it('should reject duplicate email', async () => {
+      const userData = {
+        email: 'duplicate@example.com',
+        username: 'uniqueuser',
+        password: 'SecurePass123!'
+      }
+      
+      // 最初の登録
+      await request(app)
+        .post('/api/auth/register')
+        .send(userData)
+        .expect(201)
+      
+      // 重複登録
+      const response = await request(app)
+        .post('/api/auth/register')
+        .send(userData)
+        .expect(409)
+      
+      expect(response.body.success).toBe(false)
+      expect(response.body.error).toContain('already exists')
+    })
+    
+    it('should validate password strength', async () => {
+      const weakPasswords = [
+        'short',
+        'nouppercasehere123!',
+        'NOLOWERCASEHERE123!',
+        'NoNumbersHere!',
+        'NoSpecialChars123'
+      ]
+      
+      for (const password of weakPasswords) {
+        const response = await request(app)
+          .post('/api/auth/register')
+          .send({
+            email: `test${Date.now()}@example.com`,
+            username: `user${Date.now()}`,
+            password
+          })
+          .expect(400)
+        
+        expect(response.body.error).toContain('password')
+      }
+    })
+  })
+  
+  describe('POST /api/auth/login', () => {
+    beforeEach(async () => {
+      testUser = await generateTestUser()
+    })
+    
+    it('should login with valid credentials', async () => {
+      const response = await request(app)
+        .post('/api/auth/login')
+        .send({
+          email: testUser.email,
+          password: 'TestPassword123!'
+        })
+        .expect(200)
+      
+      expect(response.body.success).toBe(true)
+      expect(response.body.data.tokens).toBeDefined()
+      
+      // トークンの検証
+      const decoded = jwt.verify(
+        response.body.data.tokens.accessToken,
+        process.env.JWT_SECRET!
+      ) as any
+      expect(decoded.userId).toBe(testUser.id)
+    })
+    
+    it('should set secure cookies in production', async () => {
+      process.env.NODE_ENV = 'production'
+      
+      const response = await request(app)
+        .post('/api/auth/login')
+        .send({
+          email: testUser.email,
+          password: 'TestPassword123!'
+        })
+        .expect(200)
+      
+      const cookies = response.headers['set-cookie']
+      expect(cookies).toBeDefined()
+      expect(cookies[0]).toContain('Secure')
+      expect(cookies[0]).toContain('HttpOnly')
+      expect(cookies[0]).toContain('SameSite=Strict')
+      
+      process.env.NODE_ENV = 'test'
+    })
+    
+    it('should handle rate limiting', async () => {
+      // 10回連続でログイン試行
+      for (let i = 0; i < 10; i++) {
+        await request(app)
+          .post('/api/auth/login')
+          .send({
+            email: testUser.email,
+            password: 'WrongPassword'
+          })
+      }
+      
+      // 11回目はレート制限
+      const response = await request(app)
+        .post('/api/auth/login')
+        .send({
+          email: testUser.email,
+          password: 'TestPassword123!'
+        })
+        .expect(429)
+      
+      expect(response.body.error).toContain('Too many requests')
+    })
+  })
+  
+  describe('Authentication Middleware', () => {
+    let authToken: string
+    
+    beforeEach(async () => {
+      testUser = await generateTestUser()
+      const loginResponse = await request(app)
+        .post('/api/auth/login')
+        .send({
+          email: testUser.email,
+          password: 'TestPassword123!'
+        })
+      authToken = loginResponse.body.data.tokens.accessToken
+    })
+    
+    it('should allow access with valid token', async () => {
+      const response = await request(app)
+        .get('/api/users/profile')
+        .set('Authorization', `Bearer ${authToken}`)
+        .expect(200)
+      
+      expect(response.body.data.id).toBe(testUser.id)
+    })
+    
+    it('should reject invalid token', async () => {
+      const response = await request(app)
+        .get('/api/users/profile')
+        .set('Authorization', 'Bearer invalid-token')
+        .expect(401)
+      
+      expect(response.body.error).toContain('Invalid token')
+    })
+    
+    it('should reject expired token', async () => {
+      // 有効期限切れトークンの生成
+      const expiredToken = jwt.sign(
+        { userId: testUser.id },
+        process.env.JWT_SECRET!,
+        { expiresIn: '-1h' }
+      )
+      
+      const response = await request(app)
+        .get('/api/users/profile')
+        .set('Authorization', `Bearer ${expiredToken}`)
+        .expect(401)
+      
+      expect(response.body.error).toContain('expired')
+    })
+  })
+})</code></pre>
+                </div>
+
+                <h3 id="cicd-pipeline">CI/CDパイプライン</h3>
+                
+                <div class="code-example">
+                    <h4>.github/workflows/deploy.yml - GitHub Actions設定</h4>
+                    <pre><code class="language-yaml">name: Deploy API
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  NODE_VERSION: '18.x'
+  POSTGRES_VERSION: '15'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:${{ env.POSTGRES_VERSION }}
+        env:
+          POSTGRES_PASSWORD: testpassword
+          POSTGRES_DB: testdb
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Setup test environment
+      run: |
+        cp .env.example .env.test
+        echo "DATABASE_URL=postgresql://postgres:testpassword@localhost:5432/testdb" >> .env.test
+        echo "REDIS_URL=redis://localhost:6379" >> .env.test
+    
+    - name: Run database migrations
+      run: npm run migrate:test
+    
+    - name: Run linting
+      run: npm run lint
+    
+    - name: Run type checking
+      run: npm run type-check
+    
+    - name: Run unit tests
+      run: npm run test:unit
+    
+    - name: Run integration tests
+      run: npm run test:integration
+    
+    - name: Run E2E tests
+      run: npm run test:e2e
+    
+    - name: Generate coverage report
+      run: npm run test:coverage
+    
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage/lcov.info
+        fail_ci_if_error: true
+    
+    - name: Run security audit
+      run: npm audit --production
+    
+    - name: Run OWASP dependency check
+      uses: dependency-check/Dependency-Check_Action@main
+      with:
+        project: 'api'
+        path: '.'
+        format: 'JSON'
+    
+    - name: SonarCloud Scan
+      uses: SonarSource/sonarcloud-github-action@master
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Docker Buildx
+      uses: docker/setup-buildx-action@v2
+    
+    - name: Login to Docker Hub
+      uses: docker/login-action@v2
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
+    
+    - name: Build and push Docker image
+      uses: docker/build-push-action@v4
+      with:
+        context: .
+        push: true
+        tags: |
+          myapp/api:latest
+          myapp/api:${{ github.sha }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+        build-args: |
+          NODE_ENV=production
+
+  deploy-staging:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging
+    
+    steps:
+    - name: Deploy to staging
+      uses: appleboy/ssh-action@v0.1.5
+      with:
+        host: ${{ secrets.STAGING_HOST }}
+        username: ${{ secrets.STAGING_USER }}
+        key: ${{ secrets.STAGING_SSH_KEY }}
+        script: |
+          cd /app
+          docker pull myapp/api:${{ github.sha }}
+          docker-compose -f docker-compose.staging.yml up -d
+          docker-compose -f docker-compose.staging.yml run api npm run migrate:deploy
+    
+    - name: Run smoke tests
+      run: |
+        npm run test:smoke -- --url=${{ secrets.STAGING_URL }}
+    
+    - name: Notify Slack
+      uses: 8398a7/action-slack@v3
+      with:
+        status: ${{ job.status }}
+        text: 'Staging deployment completed'
+        webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+
+  deploy-production:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production
+    
+    steps:
+    - name: Deploy to production
+      uses: appleboy/ssh-action@v0.1.5
+      with:
+        host: ${{ secrets.PROD_HOST }}
+        username: ${{ secrets.PROD_USER }}
+        key: ${{ secrets.PROD_SSH_KEY }}
+        script: |
+          cd /app
+          # Blue-Green Deployment
+          docker pull myapp/api:${{ github.sha }}
+          docker-compose -f docker-compose.prod.yml up -d api-blue
+          
+          # ヘルスチェック
+          ./scripts/health-check.sh api-blue
+          
+          # トラフィック切り替え
+          ./scripts/switch-traffic.sh blue
+          
+          # 古いコンテナ停止
+          docker-compose -f docker-compose.prod.yml stop api-green
+    
+    - name: Run production tests
+      run: |
+        npm run test:production -- --url=${{ secrets.PROD_URL }}
+    
+    - name: Create release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: v${{ github.run_number }}
+        release_name: Release v${{ github.run_number }}
+        body: |
+          Changes in this Release
+          - Automated deployment from ${{ github.sha }}
+          - See [commit history](${{ github.server_url }}/${{ github.repository }}/commits/${{ github.sha }})
+        draft: false
+        prerelease: false</code></pre>
+                </div>
+
+                <div class="deployment-checklist">
+                    <h4>デプロイチェックリスト</h4>
+                    <ul>
+                        <li>✅ すべてのテストがパス</li>
+                        <li>✅ コードカバレッジ90%以上</li>
+                        <li>✅ セキュリティ監査をパス</li>
+                        <li>✅ パフォーマンステスト合格</li>
+                        <li>✅ データベースマイグレーション準備</li>
+                        <li>✅ ロールバック計画</li>
+                        <li>✅ モニタリング設定</li>
+                        <li>✅ ドキュメント更新</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 第12章：プロダクション運用 -->
+            <section id="production-operations" class="article-section">
+                <h2>第12章：プロダクション運用</h2>
+                <p>本番環境でAPIを安定的に運用するための監視、ログ管理、スケーリング戦略を実装します。</p>
+
+                <h3 id="monitoring-logging">監視とログ管理</h3>
+                
+                <div class="prompt-example">
+                    <h4>Claude Codeへのプロンプト</h4>
+                    <pre><code>"プロダクション環境の包括的な監視システムを実装してください：
+- APM（Application Performance Monitoring）
+- エラートラッキング（Sentry）
+- メトリクス収集（Prometheus）
+- 分散トレーシング
+- ログ集約（ELK Stack）
+- アラート設定"</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>src/monitoring/apm.ts - APM設定</h4>
+                    <pre><code class="language-typescript">import * as Sentry from '@sentry/node'
+import { ProfilingIntegration } from '@sentry/profiling-node'
+import promClient from 'prom-client'
+import { logger } from '@/utils/logger'
+import { Request, Response, NextFunction } from 'express'
+
+// Sentry初期化
+export function initializeSentry(app: any) {
+  Sentry.init({
+    dsn: process.env.SENTRY_DSN,
+    integrations: [
+      new Sentry.Integrations.Http({ tracing: true }),
+      new Sentry.Integrations.Express({ app }),
+      new ProfilingIntegration(),
+    ],
+    tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
+    profilesSampleRate: 1.0,
+    environment: process.env.NODE_ENV,
+    beforeSend(event, hint) {
+      // センシティブ情報のフィルタリング
+      if (event.request?.data) {
+        delete event.request.data.password
+        delete event.request.data.creditCard
+      }
+      return event
+    }
+  })
+  
+  // リクエストハンドラー
+  app.use(Sentry.Handlers.requestHandler())
+  app.use(Sentry.Handlers.tracingHandler())
+}
+
+// Prometheusメトリクス
+const register = new promClient.Registry()
+promClient.collectDefaultMetrics({ register })
+
+// カスタムメトリクス
+export const metrics = {
+  httpRequestDuration: new promClient.Histogram({
+    name: 'http_request_duration_seconds',
+    help: 'Duration of HTTP requests in seconds',
+    labelNames: ['method', 'route', 'status_code'],
+    buckets: [0.1, 0.3, 0.5, 0.7, 1, 3, 5, 7, 10]
+  }),
+  
+  httpRequestTotal: new promClient.Counter({
+    name: 'http_requests_total',
+    help: 'Total number of HTTP requests',
+    labelNames: ['method', 'route', 'status_code']
+  }),
+  
+  activeConnections: new promClient.Gauge({
+    name: 'active_connections',
+    help: 'Number of active connections'
+  }),
+  
+  dbQueryDuration: new promClient.Histogram({
+    name: 'db_query_duration_seconds',
+    help: 'Duration of database queries',
+    labelNames: ['operation', 'table'],
+    buckets: [0.01, 0.05, 0.1, 0.5, 1, 2, 5]
+  }),
+  
+  cacheHitRate: new promClient.Gauge({
+    name: 'cache_hit_rate',
+    help: 'Cache hit rate percentage',
+    labelNames: ['cache_type']
+  }),
+  
+  queueSize: new promClient.Gauge({
+    name: 'queue_size',
+    help: 'Size of job queues',
+    labelNames: ['queue_name']
+  })
+}
+
+// メトリクス登録
+Object.values(metrics).forEach(metric => register.registerMetric(metric))
+
+// メトリクス収集ミドルウェア
+export function metricsMiddleware(req: Request, res: Response, next: NextFunction) {
+  const start = Date.now()
+  
+  res.on('finish', () => {
+    const duration = (Date.now() - start) / 1000
+    const route = req.route?.path || req.path
+    const labels = {
+      method: req.method,
+      route,
+      status_code: res.statusCode.toString()
+    }
+    
+    metrics.httpRequestDuration.observe(labels, duration)
+    metrics.httpRequestTotal.inc(labels)
+  })
+  
+  next()
+}
+
+// 分散トレーシング
+import { trace, context, SpanStatusCode } from '@opentelemetry/api'
+import { NodeTracerProvider } from '@opentelemetry/sdk-trace-node'
+import { Resource } from '@opentelemetry/resources'
+import { SemanticResourceAttributes } from '@opentelemetry/semantic-conventions'
+import { JaegerExporter } from '@opentelemetry/exporter-jaeger'
+import { BatchSpanProcessor } from '@opentelemetry/sdk-trace-base'
+
+export function initializeTracing() {
+  const provider = new NodeTracerProvider({
+    resource: new Resource({
+      [SemanticResourceAttributes.SERVICE_NAME]: 'api-service',
+      [SemanticResourceAttributes.SERVICE_VERSION]: process.env.npm_package_version,
+    }),
+  })
+  
+  const jaegerExporter = new JaegerExporter({
+    endpoint: process.env.JAEGER_ENDPOINT || 'http://localhost:14268/api/traces',
+  })
+  
+  provider.addSpanProcessor(new BatchSpanProcessor(jaegerExporter))
+  provider.register()
+  
+  return trace.getTracer('api-service')
+}
+
+// ヘルスチェックエンドポイント
+export async function healthCheck(req: Request, res: Response) {
+  const checks = {
+    database: false,
+    redis: false,
+    storage: false
+  }
+  
+  try {
+    // データベースチェック
+    await prisma.$queryRaw`SELECT 1`
+    checks.database = true
+  } catch (error) {
+    logger.error('Database health check failed:', error)
+  }
+  
+  try {
+    // Redisチェック
+    await redis.ping()
+    checks.redis = true
+  } catch (error) {
+    logger.error('Redis health check failed:', error)
+  }
+  
+  try {
+    // ストレージチェック
+    await checkStorageHealth()
+    checks.storage = true
+  } catch (error) {
+    logger.error('Storage health check failed:', error)
+  }
+  
+  const allHealthy = Object.values(checks).every(v => v)
+  const status = allHealthy ? 200 : 503
+  
+  res.status(status).json({
+    status: allHealthy ? 'healthy' : 'unhealthy',
+    timestamp: new Date().toISOString(),
+    version: process.env.npm_package_version,
+    checks,
+    metrics: {
+      memory: process.memoryUsage(),
+      uptime: process.uptime(),
+      cpuUsage: process.cpuUsage()
+    }
+  })
+}
+
+// ログ設定（Winston + ELK）
+import winston from 'winston'
+import { ElasticsearchTransport } from 'winston-elasticsearch'
+
+export const productionLogger = winston.createLogger({
+  level: process.env.LOG_LEVEL || 'info',
+  format: winston.format.combine(
+    winston.format.timestamp(),
+    winston.format.errors({ stack: true }),
+    winston.format.json()
+  ),
+  defaultMeta: {
+    service: 'api-service',
+    environment: process.env.NODE_ENV,
+    version: process.env.npm_package_version
+  },
+  transports: [
+    // Elasticsearch
+    new ElasticsearchTransport({
+      level: 'info',
+      clientOpts: {
+        node: process.env.ELASTICSEARCH_URL || 'http://localhost:9200',
+        auth: {
+          username: process.env.ELASTIC_USER!,
+          password: process.env.ELASTIC_PASSWORD!
+        }
+      },
+      index: 'api-logs',
+      pipeline: 'api-log-pipeline'
+    }),
+    
+    // ファイル出力
+    new winston.transports.File({
+      filename: 'logs/error.log',
+      level: 'error',
+      maxsize: 10485760, // 10MB
+      maxFiles: 5
+    }),
+    
+    new winston.transports.File({
+      filename: 'logs/combined.log',
+      maxsize: 10485760,
+      maxFiles: 10
+    })
+  ]
+})
+
+// 本番環境でのコンソール出力
+if (process.env.NODE_ENV !== 'production') {
+  productionLogger.add(new winston.transports.Console({
+    format: winston.format.combine(
+      winston.format.colorize(),
+      winston.format.simple()
+    )
+  }))
+}</code></pre>
+                </div>
+
+                <h3 id="scaling-strategies">スケーリング戦略</h3>
+                
+                <div class="code-example">
+                    <h4>docker-compose.prod.yml - プロダクション構成</h4>
+                    <pre><code class="language-yaml">version: '3.8'
+
+services:
+  # Nginxロードバランサー
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/ssl:/etc/nginx/ssl
+    depends_on:
+      - api-1
+      - api-2
+      - api-3
+    networks:
+      - app-network
+
+  # APIインスタンス（水平スケーリング）
+  api-1:
+    image: myapp/api:latest
+    environment:
+      - NODE_ENV=production
+      - INSTANCE_ID=api-1
+    env_file:
+      - .env.production
+    networks:
+      - app-network
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '1'
+          memory: 1G
+
+  api-2:
+    extends: api-1
+    environment:
+      - NODE_ENV=production
+      - INSTANCE_ID=api-2
+
+  api-3:
+    extends: api-1
+    environment:
+      - NODE_ENV=production
+      - INSTANCE_ID=api-3
+
+  # PostgreSQL（プライマリ/レプリカ構成）
+  postgres-primary:
+    image: postgres:15
+    environment:
+      - POSTGRES_REPLICATION_MODE=master
+      - POSTGRES_REPLICATION_USER=replicator
+      - POSTGRES_REPLICATION_PASSWORD=${DB_REPLICATION_PASSWORD}
+    volumes:
+      - postgres-primary-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+  postgres-replica:
+    image: postgres:15
+    environment:
+      - POSTGRES_REPLICATION_MODE=slave
+      - POSTGRES_MASTER_HOST=postgres-primary
+      - POSTGRES_REPLICATION_USER=replicator
+      - POSTGRES_REPLICATION_PASSWORD=${DB_REPLICATION_PASSWORD}
+    depends_on:
+      - postgres-primary
+    networks:
+      - app-network
+
+  # Redis（クラスタ構成）
+  redis-master:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-master-data:/data
+    networks:
+      - app-network
+
+  redis-replica-1:
+    image: redis:7-alpine
+    command: redis-server --slaveof redis-master 6379
+    depends_on:
+      - redis-master
+    networks:
+      - app-network
+
+  redis-replica-2:
+    extends: redis-replica-1
+
+  # モニタリングスタック
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+    networks:
+      - app-network
+
+  grafana:
+    image: grafana/grafana:latest
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+    ports:
+      - "3000:3000"
+    networks:
+      - app-network
+
+  # ELKスタック
+  elasticsearch:
+    image: elasticsearch:8.11.0
+    environment:
+      - discovery.type=single-node
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - xpack.security.enabled=true
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    networks:
+      - app-network
+
+  kibana:
+    image: kibana:8.11.0
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - ELASTICSEARCH_USERNAME=elastic
+      - ELASTICSEARCH_PASSWORD=${ELASTIC_PASSWORD}
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+    networks:
+      - app-network
+
+  # ジョブキュー
+  bullmq-worker:
+    image: myapp/api:latest
+    command: npm run worker
+    environment:
+      - NODE_ENV=production
+      - WORKER_CONCURRENCY=10
+    env_file:
+      - .env.production
+    deploy:
+      replicas: 3
+    networks:
+      - app-network
+
+volumes:
+  postgres-primary-data:
+  redis-master-data:
+  prometheus-data:
+  grafana-data:
+  elasticsearch-data:
+
+networks:
+  app-network:
+    driver: bridge</code></pre>
+                </div>
+
+                <div class="production-tips">
+                    <h4>プロダクション運用のベストプラクティス</h4>
+                    <ul>
+                        <li><strong>自動スケーリング</strong>：CPU/メモリ使用率に基づく自動スケール</li>
+                        <li><strong>ブルーグリーンデプロイ</strong>：ダウンタイムゼロのデプロイ</li>
+                        <li><strong>サーキットブレーカー</strong>：障害の連鎖を防ぐ</li>
+                        <li><strong>レート制限</strong>：APIの悪用を防ぐ</li>
+                        <li><strong>バックアップ戦略</strong>：定期的な自動バックアップ</li>
+                        <li><strong>災害復旧計画</strong>：RPO/RTOの定義と訓練</li>
+                        <li><strong>コスト最適化</strong>：リソース使用量の継続的な見直し</li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="article-conclusion">
+                <h2>まとめ</h2>
+                <p>この記事では、Claude Codeを活用してNode.js REST APIを効率的に開発する方法を、基礎から本番運用まで包括的に解説しました。</p>
+                
+                <div class="key-takeaways">
+                    <h3>重要なポイント</h3>
+                    <ul>
+                        <li>Claude Codeによる爆速開発で、開発時間を<strong>70%短縮</strong></li>
+                        <li>TypeScript + Prismaによる型安全な開発</li>
+                        <li>JWT認証とセキュリティベストプラクティス</li>
+                        <li>包括的なテスト戦略（カバレッジ90%以上）</li>
+                        <li>プロダクション対応の監視・スケーリング設計</li>
+                    </ul>
+                </div>
+                
+                <div class="next-steps">
+                    <h3>次のステップ</h3>
+                    <ol>
+                        <li>実際にClaude Codeを使ってAPIを構築してみる</li>
+                        <li>GraphQL版の実装にチャレンジ</li>
+                        <li>マイクロサービスアーキテクチャへの拡張</li>
+                        <li>Kubernetes環境へのデプロイ</li>
+                    </ol>
+                </div>
+                
+                <p>Claude Codeを使いこなすことで、高品質なAPIを驚くほど短時間で構築できるようになります。ぜひ実践してみてください！</p>
+            </div>
+        </article>
+
+        <aside class="article-sidebar">
+            <div class="sidebar-section">
+                <h3>この記事の目次</h3>
+                <nav class="toc-mini">
+                    <a href="#api-design">1. API設計とプロジェクト準備</a>
+                    <a href="#project-setup">2. プロジェクトセットアップ</a>
+                    <a href="#database-design">3. データベース設計と実装</a>
+                    <a href="#auth-system">4. 認証システムの実装</a>
+                    <a href="#crud-operations">5. CRUD操作の基本実装</a>
+                    <a href="#api-documentation">6. API文書化</a>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>関連記事</h3>
+                <ul class="related-articles">
+                    <li><a href="react-claude-code-development.html">React開発を爆速化</a></li>
+                    <li><a href="git-workflow-automation.html">Git連携自動化ガイド</a></li>
+                    <li><a href="claude-md-project-settings.html">CLAUDE.md活用術</a></li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Claude Code Master. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="search-modal">
+        <div class="search-modal-content">
+            <div class="search-header">
+                <input type="search" class="search-input" placeholder="記事を検索...">
+                <button class="search-close">&times;</button>
+            </div>
+            <div class="search-results">
+                <!-- 検索結果がここに表示されます -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+</body>
+</html>

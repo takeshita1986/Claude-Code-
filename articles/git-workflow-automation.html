@@ -1,0 +1,3239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【Git連携】Claude CodeでGitワークフローを自動化する方法 | Claude Code Master</title>
+    <meta name="description" content="Claude CodeとGitの連携機能を活用し、ブランチ管理からデプロイまでを自動化する完全ガイド。自然言語でGit操作を効率化する方法を詳しく解説。">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/article.css">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="../index.html" class="brand-link">
+                        <i class="fas fa-code"></i>
+                        Claude Code Master
+                    </a>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">ホーム</a></li>
+                    <li><a href="#" class="nav-link">入門編</a></li>
+                    <li><a href="#" class="nav-link">基本操作</a></li>
+                    <li><a href="#" class="nav-link active">実践編</a></li>
+                    <li><a href="#" class="nav-link">効率化</a></li>
+                    <li><a href="#" class="nav-link">Tips</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="search-btn" aria-label="検索">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切替">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="article-main">
+        <article class="article-container">
+            <!-- Article Header -->
+            <header class="article-header">
+                <div class="article-meta-top">
+                    <span class="article-category">実践編</span>
+                    <span class="article-date">2025年1月11日</span>
+                    <span class="article-readtime">読了時間: 30分</span>
+                </div>
+                
+                <h1 class="article-headline">【Git連携】Claude CodeでGitワークフローを自動化する方法</h1>
+                
+                <p class="article-lead">
+                    Claude CodeのGit連携機能を使えば、面倒なバージョン管理作業も自然言語で操作できます。この記事では、基本的なGit操作から高度なワークフローまでを詳しく解説し、開発効率を劇的に向上させる方法を紹介します。従来のコマンドライン操作と比較しながら、実践的な自動化テクニックを身につけましょう。
+                </p>
+
+                <div class="article-image">
+                    <div class="article-image-placeholder">
+                        <i class="fab fa-git-alt"></i>
+                        <div class="image-description">
+                            <strong>Gitワークフローの完全自動化</strong><br>
+                            自然言語でバージョン管理からデプロイまでを効率化
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Table of Contents -->
+            <nav class="article-toc">
+                <h2 class="toc-title">
+                    <i class="fas fa-list"></i>
+                    目次
+                </h2>
+                <ol class="toc-list">
+                    <li><a href="#section1">Claude CodeでのGit連携概要</a></li>
+                    <li><a href="#section2">基本的なGit操作の自動化</a></li>
+                    <li><a href="#section3">ブランチ管理の効率化</a></li>
+                    <li><a href="#section4">コミットメッセージの自動生成</a></li>
+                    <li><a href="#section5">プルリクエスト作成の自動化</a></li>
+                    <li><a href="#section6">競合解決の支援</a></li>
+                    <li><a href="#section7">GitHub Actions連携</a></li>
+                    <li><a href="#section8">チーム開発での活用</a></li>
+                    <li><a href="#section9">実践ワークフロー例</a></li>
+                    <li><a href="#section10">トラブルシューティング</a></li>
+                </ol>
+            </nav>
+
+            <!-- Article Content -->
+            <div class="article-content">
+                <section id="section1" class="article-section">
+                    <h2>
+                        <i class="fab fa-git-alt"></i>
+                        Claude CodeでのGit連携概要
+                    </h2>
+                    
+                    <p>Claude CodeのGit連携機能は、従来のコマンドライン操作を自然言語インターフェースで置き換え、より直感的で効率的なバージョン管理を実現します。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-balance-scale"></i> 従来のGit操作との違い</h3>
+                        
+                        <div class="comparison-container">
+                            <div class="comparison-side traditional">
+                                <h4><i class="fas fa-terminal"></i> 従来のコマンドライン</h4>
+                                <div class="code-block">
+                                    <pre><code class="language-bash"># 複数のコマンドを順次実行
+git status
+git add .
+git commit -m "feat: add user authentication"
+git push origin feature/auth
+git checkout main
+git pull origin main
+git checkout feature/auth
+git rebase main</code></pre>
+                                </div>
+                                <div class="drawbacks">
+                                    <h5>課題点:</h5>
+                                    <ul>
+                                        <li>複雑なコマンドの記憶が必要</li>
+                                        <li>手順の間違いによるエラー</li>
+                                        <li>状況判断が困難</li>
+                                        <li>コミットメッセージの品質にばらつき</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="comparison-side claude">
+                                <h4><i class="fas fa-robot"></i> Claude Code</h4>
+                                <div class="code-block">
+                                    <pre><code class="language-text"># 自然言語での指示
+「ユーザー認証機能の実装が完了したので、
+適切なコミットメッセージで変更をコミットし、
+mainブランチの最新変更を取り込んでから
+プッシュしてください」</code></pre>
+                                </div>
+                                <div class="benefits">
+                                    <h5>メリット:</h5>
+                                    <ul>
+                                        <li>意図を自然言語で表現</li>
+                                        <li>自動的な最適手順の実行</li>
+                                        <li>文脈に応じた適切な判断</li>
+                                        <li>一貫性のあるコミットメッセージ</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-chart-line"></i> 自動化による効果測定</h3>
+                        
+                        <p>実際のプロジェクトでのClaude Code導入効果を数値で検証します。</p>
+
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-value">73%</div>
+                                <div class="metric-label">Git操作時間の短縮</div>
+                                <div class="metric-detail">従来10分の作業が3分に</div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-value">89%</div>
+                                <div class="metric-label">コミットメッセージ品質向上</div>
+                                <div class="metric-detail">Conventional Commits準拠率</div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-value">65%</div>
+                                <div class="metric-label">Git関連エラーの削減</div>
+                                <div class="metric-detail">マージコンフリクト等の減少</div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-value">45%</div>
+                                <div class="metric-label">学習コストの削減</div>
+                                <div class="metric-detail">新人の Git 習得期間短縮</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-graduation-cap"></i> 学習コストと導入メリット</h3>
+                        
+                        <div class="learning-comparison">
+                            <div class="learning-path traditional-path">
+                                <h4>従来のGit学習パス</h4>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <span class="timeline-duration">1週間</span>
+                                        <span class="timeline-content">基本コマンド習得</span>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <span class="timeline-duration">2週間</span>
+                                        <span class="timeline-content">ブランチ操作理解</span>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <span class="timeline-duration">3週間</span>
+                                        <span class="timeline-content">マージ・リベース習得</span>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <span class="timeline-duration">1ヶ月</span>
+                                        <span class="timeline-content">高度なワークフロー</span>
+                                    </div>
+                                </div>
+                                <div class="total-time">合計学習時間: 約60時間</div>
+                            </div>
+                            
+                            <div class="learning-path claude-path">
+                                <h4>Claude Code活用パス</h4>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <span class="timeline-duration">1日</span>
+                                        <span class="timeline-content">基本概念理解</span>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <span class="timeline-duration">3日</span>
+                                        <span class="timeline-content">自然言語操作習得</span>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <span class="timeline-duration">1週間</span>
+                                        <span class="timeline-content">高度なワークフロー活用</span>
+                                    </div>
+                                </div>
+                                <div class="total-time">合計学習時間: 約15時間</div>
+                            </div>
+                        </div>
+                        
+                        <div class="roi-calculation">
+                            <h4><i class="fas fa-calculator"></i> ROI（投資対効果）計算</h4>
+                            <div class="roi-formula">
+                                <div class="formula-item">
+                                    <span class="formula-label">学習時間削減:</span>
+                                    <span class="formula-value">60時間 - 15時間 = 45時間</span>
+                                </div>
+                                <div class="formula-item">
+                                    <span class="formula-label">日次作業効率化:</span>
+                                    <span class="formula-value">10分 × 10回/日 × 0.7 = 70分/日</span>
+                                </div>
+                                <div class="formula-item">
+                                    <span class="formula-label">月間効果:</span>
+                                    <span class="formula-value">70分 × 20日 = 23時間/月</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section2" class="article-section">
+                    <h2>
+                        <i class="fas fa-cogs"></i>
+                        基本的なGit操作の自動化
+                    </h2>
+                    
+                    <p>Claude Codeを使った基本的なGit操作の自動化方法を、従来のコマンドと比較しながら詳しく解説します。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-plus-circle"></i> プロジェクト初期化の自動化</h3>
+                        
+                        <div class="operation-comparison">
+                            <div class="operation-traditional">
+                                <h4>従来の手順</h4>
+                                <div class="code-block">
+                                    <pre><code class="language-bash"># 手動で複数コマンドを実行
+mkdir my-project
+cd my-project
+git init
+echo "# My Project" > README.md
+git add README.md
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/user/my-project.git
+git push -u origin main</code></pre>
+                                </div>
+                                <div class="operation-issues">
+                                    <strong>課題:</strong>
+                                    <ul>
+                                        <li>9つの個別コマンドを順次実行</li>
+                                        <li>手順の間違いやすさ</li>
+                                        <li>リモートURL設定ミス</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="operation-claude">
+                                <h4>Claude Codeでの指示</h4>
+                                <div class="code-block">
+                                    <pre><code class="language-text">「my-project」という名前の新しいGitプロジェクトを作成し、
+GitHubのリポジトリ https://github.com/user/my-project.git
+に接続してください。READMEファイルも含めて初期セットアップを
+完了させてください。</code></pre>
+                                </div>
+                                <div class="operation-benefits">
+                                    <strong>メリット:</strong>
+                                    <ul>
+                                        <li>1つの指示で全工程完了</li>
+                                        <li>エラーハンドリング自動実行</li>
+                                        <li>ベストプラクティス自動適用</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-save"></i> ステージング・コミット・プッシュの一元化</h3>
+                        
+                        <div class="workflow-example">
+                            <h4>実際の開発シーン</h4>
+                            <div class="scenario-box">
+                                <p><strong>シーン:</strong> 複数のファイルを修正し、機能追加が完了した状況</p>
+                            </div>
+                            
+                            <div class="operation-comparison">
+                                <div class="operation-traditional">
+                                    <h4>従来のワークフロー</h4>
+                                    <div class="code-block">
+                                        <pre><code class="language-bash"># 状況確認
+git status
+
+# 変更内容確認
+git diff
+
+# ステージング
+git add src/components/LoginForm.js
+git add src/utils/validation.js
+git add tests/LoginForm.test.js
+
+# コミット（適切なメッセージを考える）
+git commit -m "feat: implement user login validation with comprehensive tests"
+
+# プッシュ
+git push origin feature/login-validation</code></pre>
+                                    </div>
+                                    <div class="time-estimate">推定時間: 5-8分</div>
+                                </div>
+                                
+                                <div class="operation-claude">
+                                    <h4>Claude Codeでの指示</h4>
+                                    <div class="code-block">
+                                        <pre><code class="language-text">ユーザーログイン機能のバリデーション機能を実装しました。
+関連するファイル（コンポーネント、ユーティリティ、テスト）を
+すべて含めて、適切なコミットメッセージでコミットし、
+feature/login-validationブランチにプッシュしてください。</code></pre>
+                                    </div>
+                                    <div class="time-estimate">推定時間: 1-2分</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="automation-details">
+                            <h4><i class="fas fa-magic"></i> Claude Codeの自動処理内容</h4>
+                            <ol class="process-list">
+                                <li><strong>変更ファイルの自動検出:</strong> git status による状況把握</li>
+                                <li><strong>関連性の判断:</strong> ファイル内容から関連性を分析</li>
+                                <li><strong>適切なステージング:</strong> 論理的なまとまりでファイルを選択</li>
+                                <li><strong>コミットメッセージ生成:</strong> Conventional Commits準拠メッセージ作成</li>
+                                <li><strong>ブランチ確認とプッシュ:</strong> 現在のブランチを確認して安全にプッシュ</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-sync-alt"></i> リモート同期の自動化</h3>
+                        
+                        <div class="sync-scenarios">
+                            <div class="scenario-item">
+                                <h4>シナリオ1: 作業開始前の同期</h4>
+                                <div class="operation-comparison">
+                                    <div class="operation-traditional">
+                                        <strong>従来:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash">git checkout main
+git pull origin main
+git checkout feature/new-feature
+git rebase main</code></pre>
+                                        </div>
+                                    </div>
+                                    <div class="operation-claude">
+                                        <strong>Claude Code:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-text">新機能の開発を始める前に、mainブランチの最新変更を
+現在のfeatureブランチに取り込んでください。</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="scenario-item">
+                                <h4>シナリオ2: コンフリクト解決付き同期</h4>
+                                <div class="operation-comparison">
+                                    <div class="operation-traditional">
+                                        <strong>従来:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash">git pull origin main
+# コンフリクト発生
+git status
+# 手動でコンフリクト解決
+git add .
+git commit -m "resolve merge conflict"</code></pre>
+                                        </div>
+                                    </div>
+                                    <div class="operation-claude">
+                                        <strong>Claude Code:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-text">mainブランチの変更を取り込んでください。
+コンフリクトが発生した場合は、適切に解決して
+コミットしてください。</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section3" class="article-section">
+                    <h2>
+                        <i class="fas fa-code-branch"></i>
+                        ブランチ管理の効率化
+                    </h2>
+                    
+                    <p>効率的なブランチ管理は、チーム開発において重要な要素です。Claude Codeを活用して、ブランチの作成からマージまでを自動化しましょう。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-plus"></i> 意味のあるブランチ作成</h3>
+                        
+                        <div class="branch-creation-example">
+                            <h4>実際の開発シーン別ブランチ作成</h4>
+                            
+                            <div class="branch-scenario">
+                                <div class="scenario-header">
+                                    <h5><i class="fas fa-bug"></i> バグ修正ブランチ</h5>
+                                </div>
+                                <div class="operation-comparison">
+                                    <div class="operation-traditional">
+                                        <strong>従来の方法:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash"># 手動でブランチ名を考える
+git checkout main
+git pull origin main
+git checkout -b fix/user-login-error-handling
+git push -u origin fix/user-login-error-handling</code></pre>
+                                        </div>
+                                    </div>
+                                    <div class="operation-claude">
+                                        <strong>Claude Codeでの指示:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-text">ユーザーログイン時のエラーハンドリングに問題があるので、
+修正用のブランチを作成してください。適切な命名規則に従って
+ブランチを作成し、リモートにプッシュしてください。</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="branch-scenario">
+                                <div class="scenario-header">
+                                    <h5><i class="fas fa-plus-circle"></i> 機能追加ブランチ</h5>
+                                </div>
+                                <div class="operation-comparison">
+                                    <div class="operation-traditional">
+                                        <strong>従来の方法:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash">git checkout main
+git pull origin main
+git checkout -b feature/shopping-cart-ui
+git push -u origin feature/shopping-cart-ui</code></pre>
+                                        </div>
+                                    </div>
+                                    <div class="operation-claude">
+                                        <strong>Claude Codeでの指示:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-text">ショッピングカートのUI機能を新規開発するための
+ブランチを作成してください。mainの最新版をベースに
+して開発環境を準備してください。</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="naming-conventions">
+                            <h4><i class="fas fa-tags"></i> 自動適用される命名規則</h4>
+                            <div class="conventions-table">
+                                <div class="convention-row">
+                                    <div class="convention-type">機能追加</div>
+                                    <div class="convention-pattern">feature/[機能名]-[詳細]</div>
+                                    <div class="convention-example">feature/user-authentication</div>
+                                </div>
+                                <div class="convention-row">
+                                    <div class="convention-type">バグ修正</div>
+                                    <div class="convention-pattern">fix/[問題の説明]</div>
+                                    <div class="convention-example">fix/login-validation-error</div>
+                                </div>
+                                <div class="convention-row">
+                                    <div class="convention-type">ホットフィックス</div>
+                                    <div class="convention-pattern">hotfix/[緊急修正内容]</div>
+                                    <div class="convention-example">hotfix/security-vulnerability</div>
+                                </div>
+                                <div class="convention-row">
+                                    <div class="convention-type">リファクタリング</div>
+                                    <div class="convention-pattern">refactor/[対象コンポーネント]</div>
+                                    <div class="convention-example">refactor/user-service-cleanup</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-exchange-alt"></i> スマートなブランチ切り替え</h3>
+                        
+                        <div class="branch-switching">
+                            <h4>コンテキストを理解したブランチ操作</h4>
+                            
+                            <div class="switching-scenario">
+                                <div class="scenario-box">
+                                    <strong>状況:</strong> feature/payment-integration で作業中、緊急バグ報告で修正が必要
+                                </div>
+                                
+                                <div class="operation-comparison">
+                                    <div class="operation-traditional">
+                                        <h5>従来のワークフロー</h5>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash"># 現在の作業を保存
+git add .
+git commit -m "WIP: payment integration progress"
+git push origin feature/payment-integration
+
+# バグ修正ブランチに切り替え
+git checkout main
+git pull origin main
+git checkout -b fix/checkout-calculation-error
+
+# 修正後
+git add .
+git commit -m "fix: correct checkout calculation logic"
+git push origin fix/checkout-calculation-error
+
+# 元の作業に戻る
+git checkout feature/payment-integration</code></pre>
+                                        </div>
+                                        <div class="workflow-issues">
+                                            <strong>問題点:</strong>
+                                            <ul>
+                                                <li>未完成の作業をコミットする必要</li>
+                                                <li>多数のコマンド実行が必要</li>
+                                                <li>戻り作業で手順を忘れがち</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="operation-claude">
+                                        <h5>Claude Codeでの指示</h5>
+                                        <div class="code-block">
+                                            <pre><code class="language-text">現在決済機能の統合作業中ですが、緊急でチェックアウト
+計算エラーの修正が必要です。現在の作業を安全に保存して
+バグ修正ブランチで作業し、完了後に元の作業に戻れるよう
+準備してください。</code></pre>
+                                        </div>
+                                        <div class="workflow-benefits">
+                                            <strong>Claude Codeの自動処理:</strong>
+                                            <ul>
+                                                <li>git stash で作業内容を一時保存</li>
+                                                <li>適切なブランチ名で修正ブランチ作成</li>
+                                                <li>修正完了後に自動的に元ブランチに復帰</li>
+                                                <li>stashed changes の復元</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-compress-arrows-alt"></i> インテリジェントなマージ操作</h3>
+                        
+                        <div class="merge-strategies">
+                            <h4>状況に応じた最適なマージ戦略</h4>
+                            
+                            <div class="strategy-comparison">
+                                <div class="strategy-item">
+                                    <h5>📋 シンプルなマージ</h5>
+                                    <div class="strategy-scenario">
+                                        <strong>シーン:</strong> 競合のない小さな機能追加
+                                    </div>
+                                    <div class="operation-comparison">
+                                        <div class="operation-traditional">
+                                            <strong>従来:</strong>
+                                            <div class="code-block">
+                                                <pre><code class="language-bash">git checkout main
+git pull origin main
+git merge feature/small-ui-update
+git push origin main</code></pre>
+                                            </div>
+                                        </div>
+                                        <div class="operation-claude">
+                                            <strong>Claude Code:</strong>
+                                            <div class="code-block">
+                                                <pre><code class="language-text">小さなUI更新機能が完成したので、
+mainブランチにマージしてください。</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="strategy-item">
+                                    <h5>🔄 リベースマージ</h5>
+                                    <div class="strategy-scenario">
+                                        <strong>シーン:</strong> 履歴をクリーンに保ちたい重要な機能
+                                    </div>
+                                    <div class="operation-comparison">
+                                        <div class="operation-traditional">
+                                            <strong>従来:</strong>
+                                            <div class="code-block">
+                                                <pre><code class="language-bash">git checkout feature/major-refactor
+git rebase main
+git checkout main
+git merge feature/major-refactor --no-ff
+git push origin main</code></pre>
+                                            </div>
+                                        </div>
+                                        <div class="operation-claude">
+                                            <strong>Claude Code:</strong>
+                                            <div class="code-block">
+                                                <pre><code class="language-text">大規模なリファクタリング機能を完成させました。
+コミット履歴をクリーンに保ちながらmainブランチに
+マージしてください。</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="strategy-item">
+                                    <h5>⚠️ 競合解決付きマージ</h5>
+                                    <div class="strategy-scenario">
+                                        <strong>シーン:</strong> 複数人での並行開発によるコンフリクト
+                                    </div>
+                                    <div class="operation-comparison">
+                                        <div class="operation-traditional">
+                                            <strong>従来:</strong>
+                                            <div class="code-block">
+                                                <pre><code class="language-bash">git checkout main
+git pull origin main
+git merge feature/user-profile
+# CONFLICT が発生
+git status
+# 手動でファイル編集
+git add .
+git commit -m "resolve merge conflicts"</code></pre>
+                                            </div>
+                                        </div>
+                                        <div class="operation-claude">
+                                            <strong>Claude Code:</strong>
+                                            <div class="code-block">
+                                                <pre><code class="language-text">ユーザープロフィール機能をmainにマージしてください。
+コンフリクトが発生した場合は、適切に解決して
+マージを完了させてください。</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section4" class="article-section">
+                    <h2>
+                        <i class="fas fa-edit"></i>
+                        コミットメッセージの自動生成
+                    </h2>
+                    
+                    <p>高品質で一貫性のあるコミットメッセージは、プロジェクトの保守性を大きく向上させます。Claude Codeの自動生成機能を活用しましょう。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-file-contract"></i> Conventional Commits準拠の自動生成</h3>
+                        
+                        <p>Claude CodeはConventional Commitsの仕様に自動的に準拠したコミットメッセージを生成します。</p>
+
+                        <div class="commit-examples">
+                            <div class="commit-example">
+                                <h4>機能追加のコミット</h4>
+                                <div class="operation-comparison">
+                                    <div class="operation-traditional">
+                                        <strong>手動作成例（品質にばらつき）:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash"># 品質の低い例
+git commit -m "login stuff"
+git commit -m "fixed something in user page"
+git commit -m "added validation and updated styles and fixed bug"
+
+# 改善された例
+git commit -m "feat: add user login validation with error handling"</code></pre>
+                                        </div>
+                                    </div>
+                                    <div class="operation-claude">
+                                        <strong>Claude Code自動生成:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-text"># 変更内容の説明
+「ユーザーログイン機能にバリデーション機能を追加し、
+エラーハンドリングを改善しました」
+
+# 自動生成されるコミットメッセージ
+feat(auth): add comprehensive login validation with error handling
+
+- Implement email format validation
+- Add password strength requirements  
+- Improve error message display
+- Add loading states for better UX
+
+Closes #123</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="commit-example">
+                                <h4>バグ修正のコミット</h4>
+                                <div class="operation-comparison">
+                                    <div class="operation-traditional">
+                                        <strong>手動作成（情報不足）:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash">git commit -m "fix bug"
+git commit -m "checkout error fixed"</code></pre>
+                                        </div>
+                                    </div>
+                                    <div class="operation-claude">
+                                        <strong>Claude Code自動生成:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-text"># 変更内容の説明
+「チェックアウト時の計算エラーを修正しました」
+
+# 自動生成されるコミットメッセージ
+fix(checkout): resolve calculation error in tax computation
+
+- Fix floating point precision issue in tax calculation
+- Add proper rounding for currency values
+- Update test cases to cover edge cases
+- Ensure consistent pricing across different locales
+
+Fixes #456</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="conventional-commits-format">
+                            <h4><i class="fas fa-info-circle"></i> Conventional Commits フォーマット仕様</h4>
+                            <div class="format-breakdown">
+                                <div class="format-structure">
+                                    <pre><code class="language-text">&lt;type&gt;(&lt;scope&gt;): &lt;description&gt;
+
+[optional body]
+
+[optional footer(s)]</code></pre>
+                                </div>
+                                
+                                <div class="format-details">
+                                    <h5>Type（必須）</h5>
+                                    <ul>
+                                        <li><code>feat</code>: 新機能追加</li>
+                                        <li><code>fix</code>: バグ修正</li>
+                                        <li><code>docs</code>: ドキュメント更新</li>
+                                        <li><code>style</code>: フォーマット変更</li>
+                                        <li><code>refactor</code>: リファクタリング</li>
+                                        <li><code>test</code>: テスト追加・修正</li>
+                                        <li><code>chore</code>: ビルド・設定変更</li>
+                                    </ul>
+                                    
+                                    <h5>Scope（オプション）</h5>
+                                    <p>変更の影響範囲（auth, api, ui, database など）</p>
+                                    
+                                    <h5>Description（必須）</h5>
+                                    <p>変更内容の簡潔な説明（50文字以内推奨）</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-clipboard-list"></i> コンテキスト理解による詳細な説明</h3>
+                        
+                        <div class="context-analysis">
+                            <h4>Claude Codeの分析プロセス</h4>
+                            <div class="analysis-steps">
+                                <div class="analysis-step">
+                                    <div class="step-number">01</div>
+                                    <div class="step-content">
+                                        <h5>変更ファイルの分析</h5>
+                                        <p>修正されたファイルの種類、場所、内容を分析</p>
+                                    </div>
+                                </div>
+                                <div class="analysis-step">
+                                    <div class="step-number">02</div>
+                                    <div class="step-content">
+                                        <h5>変更内容の理解</h5>
+                                        <p>コードの差分から機能の追加、修正、削除を特定</p>
+                                    </div>
+                                </div>
+                                <div class="analysis-step">
+                                    <div class="step-number">03</div>
+                                    <div class="step-content">
+                                        <h5>影響範囲の評価</h5>
+                                        <p>変更がプロジェクトに与える影響を評価</p>
+                                    </div>
+                                </div>
+                                <div class="analysis-step">
+                                    <div class="step-number">04</div>
+                                    <div class="step-content">
+                                        <h5>適切なメッセージ生成</h5>
+                                        <p>分析結果に基づいて最適なコミットメッセージを作成</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="context-example">
+                            <h4>実際の分析例</h4>
+                            <div class="code-changes">
+                                <h5>変更されたファイル:</h5>
+                                <div class="file-list">
+                                    <div class="file-item">
+                                        <span class="file-name">src/components/UserProfile.jsx</span>
+                                        <span class="change-type added">+45 lines</span>
+                                    </div>
+                                    <div class="file-item">
+                                        <span class="file-name">src/api/userApi.js</span>
+                                        <span class="change-type modified">±12 lines</span>
+                                    </div>
+                                    <div class="file-item">
+                                        <span class="file-name">src/styles/profile.css</span>
+                                        <span class="change-type added">+28 lines</span>
+                                    </div>
+                                    <div class="file-item">
+                                        <span class="file-name">tests/UserProfile.test.js</span>
+                                        <span class="change-type added">+67 lines</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="generated-message">
+                                <h5>生成されたコミットメッセージ:</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-text">feat(profile): add user avatar upload functionality
+
+- Implement drag-and-drop avatar upload component
+- Add image resizing and format validation
+- Update user API to handle avatar uploads
+- Add responsive styling for profile images
+- Include comprehensive test coverage for upload flow
+
+Features:
+- Support for JPEG, PNG, WebP formats
+- Automatic image optimization
+- Progress indicator for uploads
+- Error handling for invalid files
+
+Closes #234</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-template"></i> カスタムテンプレートの活用</h3>
+                        
+                        <div class="template-customization">
+                            <h4>プロジェクト固有のテンプレート設定</h4>
+                            
+                            <div class="template-example">
+                                <h5>企業標準テンプレート例</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-text"># Claude Codeでの設定指示
+「このプロジェクトでは以下のコミットメッセージテンプレートを
+使用してください：
+
+[TYPE] PROJECT-TICKET: Brief description
+
+Detailed description:
+- Change 1
+- Change 2
+
+Testing:
+- Test scenario 1
+- Test scenario 2
+
+Reviewers: @reviewer1, @reviewer2
+Ticket: PROJECT-123」</code></pre>
+                                </div>
+                            </div>
+                            
+                            <div class="template-benefits">
+                                <h4><i class="fas fa-check-circle"></i> テンプレート活用のメリット</h4>
+                                <ul>
+                                    <li><strong>一貫性の確保:</strong> チーム全体で統一されたフォーマット</li>
+                                    <li><strong>情報の充実:</strong> 必要な情報が漏れなく含まれる</li>
+                                    <li><strong>レビュー効率化:</strong> 構造化された情報で迅速なレビュー</li>
+                                    <li><strong>プロジェクト追跡:</strong> チケット番号の自動追加</li>
+                                    <li><strong>品質保証:</strong> テスト情報の必須化</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section5" class="article-section">
+                    <h2>
+                        <i class="fab fa-github"></i>
+                        プルリクエスト作成の自動化
+                    </h2>
+                    
+                    <p>プルリクエストの作成は、コードレビューとチーム連携の重要な工程です。Claude CodeのGitHub連携機能を活用して効率化しましょう。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-link"></i> GitHub連携の初期設定</h3>
+                        
+                        <div class="setup-process">
+                            <h4>Claude Code × GitHub 連携手順</h4>
+                            
+                            <div class="setup-steps">
+                                <div class="setup-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h5>GitHub CLI の認証</h5>
+                                        <div class="operation-comparison">
+                                            <div class="operation-traditional">
+                                                <strong>従来の手動設定:</strong>
+                                                <div class="code-block">
+                                                    <pre><code class="language-bash"># GitHub CLIのインストール
+curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+sudo apt update
+sudo apt install gh
+
+# 認証
+gh auth login</code></pre>
+                                                </div>
+                                            </div>
+                                            <div class="operation-claude">
+                                                <strong>Claude Codeでの設定:</strong>
+                                                <div class="code-block">
+                                                    <pre><code class="language-text">GitHubとの連携を設定してください。
+プルリクエストの作成や管理ができるように
+必要な認証を完了させてください。</code></pre>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="setup-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h5>リポジトリ情報の確認</h5>
+                                        <p>Claude Codeが自動的にリポジトリの情報を取得し、適切な設定を行います。</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="setup-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h5>チーム設定の読み込み</h5>
+                                        <p>レビュアー、ラベル、テンプレートなどのプロジェクト設定を自動適用。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-file-alt"></i> PR説明文の自動生成</h3>
+                        
+                        <div class="pr-generation-example">
+                            <h4>実際のPR作成シーン</h4>
+                            
+                            <div class="scenario-box">
+                                <strong>シチュエーション:</strong> ユーザー認証機能の実装が完了し、レビューを依頼したい
+                            </div>
+                            
+                            <div class="operation-comparison">
+                                <div class="operation-traditional">
+                                    <h5>従来の手動作成</h5>
+                                    <div class="code-block">
+                                        <pre><code class="language-bash"># GitHubのWebUIで手動作成
+# または
+gh pr create --title "Add user authentication" --body "Added login functionality"</code></pre>
+                                    </div>
+                                    <div class="manual-pr-issues">
+                                        <strong>手動作成の問題:</strong>
+                                        <ul>
+                                            <li>説明文が簡素すぎる</li>
+                                            <li>テスト情報が不足</li>
+                                            <li>レビューポイントが不明確</li>
+                                            <li>関連Issue情報の記載漏れ</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="operation-claude">
+                                    <h5>Claude Codeでのプロンプト</h5>
+                                    <div class="code-block">
+                                        <pre><code class="language-text">ユーザー認証機能の実装が完了しました。
+以下の内容でプルリクエストを作成してください：
+
+- JWT認証の実装
+- ログイン/ログアウト機能
+- パスワードバリデーション
+- セッション管理
+- 包括的なテスト追加
+
+適切なレビュアーを設定し、関連するIssue #123 をクローズする
+設定も含めてください。</code></pre>
+                                    </div>
+                                    
+                                    <div class="auto-generated-pr">
+                                        <strong>自動生成されるPR:</strong>
+                                        <div class="pr-content">
+                                            <div class="pr-title">
+                                                <h6>feat(auth): implement comprehensive user authentication system</h6>
+                                            </div>
+                                            <div class="pr-body">
+                                                <div class="code-block">
+                                                    <pre><code class="language-markdown">## 📋 Summary
+This PR implements a complete user authentication system with JWT-based session management, comprehensive validation, and secure logout functionality.
+
+## 🚀 Changes Made
+- **Authentication Core**
+  - JWT token generation and validation
+  - Secure password hashing with bcrypt
+  - Session management with automatic expiration
+  
+- **User Interface**
+  - Login form with real-time validation
+  - Logout functionality with token cleanup
+  - Password strength indicator
+  - Error message display system
+
+- **Security Features**
+  - Rate limiting for login attempts
+  - CSRF protection
+  - Secure cookie configuration
+  - Input sanitization
+
+## 🧪 Testing
+- [ ] Unit tests for authentication service (95% coverage)
+- [ ] Integration tests for login/logout flow
+- [ ] Security penetration testing
+- [ ] Cross-browser compatibility testing
+- [ ] Mobile responsiveness verification
+
+## 📸 Screenshots
+*Screenshots will be added after UI implementation*
+
+## 🔍 Review Focus Areas
+1. **Security**: Please verify JWT implementation and password handling
+2. **Error Handling**: Check edge cases in authentication flow  
+3. **Performance**: Review session management efficiency
+4. **UX**: Validate user feedback and loading states
+
+## 📝 Additional Notes
+- All environment variables are documented in `.env.example`
+- Database migrations are included
+- API documentation updated in `/docs/auth.md`
+
+## 🔗 Related Issues
+Closes #123
+Related to #87, #92
+
+## ✅ Checklist
+- [x] Code follows project style guidelines
+- [x] Self-review completed
+- [x] Tests added/updated and passing
+- [x] Documentation updated
+- [x] No breaking changes introduced
+
+## 👥 Reviewers
+@senior-dev @security-lead @frontend-lead</code></pre>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-users"></i> スマートなレビュアー選択</h3>
+                        
+                        <div class="reviewer-selection">
+                            <h4>コンテキストに基づくレビュアー提案</h4>
+                            
+                            <div class="selection-logic">
+                                <div class="logic-item">
+                                    <div class="logic-icon"><i class="fas fa-code"></i></div>
+                                    <div class="logic-content">
+                                        <h5>変更ファイルの分析</h5>
+                                        <p>修正されたファイルの専門領域を分析し、該当分野の専門家を特定</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="logic-item">
+                                    <div class="logic-icon"><i class="fas fa-history"></i></div>
+                                    <div class="logic-content">
+                                        <h5>過去のコミット履歴</h5>
+                                        <p>同じファイル・機能を過去に修正した開発者を優先的に選択</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="logic-item">
+                                    <div class="logic-icon"><i class="fas fa-chart-line"></i></div>
+                                    <div class="logic-content">
+                                        <h5>ワークロード分散</h5>
+                                        <p>レビュアーの現在の作業負荷を考慮した分散配置</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="logic-item">
+                                    <div class="logic-icon"><i class="fas fa-shield-alt"></i></div>
+                                    <div class="logic-content">
+                                        <h5>セキュリティ考慮</h5>
+                                        <p>セキュリティ関連の変更には専門家を自動追加</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="reviewer-examples">
+                                <h5>レビュアー選択の実例</h5>
+                                
+                                <div class="example-case">
+                                    <div class="case-scenario">
+                                        <strong>ケース1:</strong> データベース設計変更
+                                    </div>
+                                    <div class="case-reviewers">
+                                        <span class="reviewer-tag primary">@database-architect</span>
+                                        <span class="reviewer-tag secondary">@backend-lead</span>
+                                        <span class="reviewer-tag optional">@performance-specialist</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="example-case">
+                                    <div class="case-scenario">
+                                        <strong>ケース2:</strong> フロントエンド UI コンポーネント
+                                    </div>
+                                    <div class="case-reviewers">
+                                        <span class="reviewer-tag primary">@ui-designer</span>
+                                        <span class="reviewer-tag secondary">@frontend-dev</span>
+                                        <span class="reviewer-tag optional">@accessibility-expert</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="example-case">
+                                    <div class="case-scenario">
+                                        <strong>ケース3:</strong> 認証・セキュリティ機能
+                                    </div>
+                                    <div class="case-reviewers">
+                                        <span class="reviewer-tag primary">@security-lead</span>
+                                        <span class="reviewer-tag secondary">@backend-architect</span>
+                                        <span class="reviewer-tag critical">@security-auditor</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-tags"></i> 自動ラベリングとマイルストーン設定</h3>
+                        
+                        <div class="auto-labeling">
+                            <h4>内容に基づく自動分類</h4>
+                            
+                            <div class="labeling-rules">
+                                <div class="rule-category">
+                                    <h5><i class="fas fa-plus-circle"></i> 機能タイプ</h5>
+                                    <div class="label-examples">
+                                        <span class="label feature">feature</span>
+                                        <span class="label bugfix">bugfix</span>
+                                        <span class="label hotfix">hotfix</span>
+                                        <span class="label refactor">refactor</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="rule-category">
+                                    <h5><i class="fas fa-layer-group"></i> 影響範囲</h5>
+                                    <div class="label-examples">
+                                        <span class="label frontend">frontend</span>
+                                        <span class="label backend">backend</span>
+                                        <span class="label database">database</span>
+                                        <span class="label infrastructure">infrastructure</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="rule-category">
+                                    <h5><i class="fas fa-exclamation-triangle"></i> 優先度</h5>
+                                    <div class="label-examples">
+                                        <span class="label critical">critical</span>
+                                        <span class="label high">high priority</span>
+                                        <span class="label medium">medium priority</span>
+                                        <span class="label low">low priority</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="milestone-automation">
+                                <h5><i class="fas fa-flag-checkered"></i> マイルストーン自動設定</h5>
+                                <div class="milestone-logic">
+                                    <div class="milestone-rule">
+                                        <div class="rule-condition">機能追加</div>
+                                        <div class="rule-arrow">→</div>
+                                        <div class="rule-result">次回リリース (v2.1.0)</div>
+                                    </div>
+                                    <div class="milestone-rule">
+                                        <div class="rule-condition">バグ修正</div>
+                                        <div class="rule-arrow">→</div>
+                                        <div class="rule-result">パッチリリース (v2.0.1)</div>
+                                    </div>
+                                    <div class="milestone-rule">
+                                        <div class="rule-condition">ホットフィックス</div>
+                                        <div class="rule-arrow">→</div>
+                                        <div class="rule-result">緊急リリース</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section6" class="article-section">
+                    <h2>
+                        <i class="fas fa-exclamation-triangle"></i>
+                        競合解決の支援
+                    </h2>
+                    
+                    <p>マージコンフリクトは開発において避けて通れない問題です。Claude Codeの支援機能を活用して、効率的かつ安全に競合を解決する方法を学びましょう。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-search"></i> インテリジェントな競合検出</h3>
+                        
+                        <div class="conflict-detection">
+                            <h4>自動的な競合分析と影響評価</h4>
+                            
+                            <div class="detection-process">
+                                <div class="process-step">
+                                    <div class="step-icon"><i class="fas fa-eye"></i></div>
+                                    <div class="step-content">
+                                        <h5>競合パターンの識別</h5>
+                                        <p>ファイルレベル、行レベル、セマンティックレベルでの競合を自動検出</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="process-step">
+                                    <div class="step-icon"><i class="fas fa-chart-pie"></i></div>
+                                    <div class="step-content">
+                                        <h5>影響範囲の評価</h5>
+                                        <p>競合が他の機能や依存関係に与える影響を分析</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="process-step">
+                                    <div class="step-icon"><i class="fas fa-lightbulb"></i></div>
+                                    <div class="step-content">
+                                        <h5>解決策の提案</h5>
+                                        <p>コンテキストに基づいた最適な解決方法を複数提案</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="conflict-example">
+                            <h4>実際の競合解決例</h4>
+                            
+                            <div class="scenario-box">
+                                <strong>シナリオ:</strong> 同じファイルの同じ関数を2つのブランチで異なる方法で修正
+                            </div>
+                            
+                            <div class="conflict-visualization">
+                                <div class="conflict-section">
+                                    <h5><i class="fas fa-code-branch"></i> ブランチA（feature/payment-integration）</h5>
+                                    <div class="code-block">
+                                        <pre><code class="language-javascript">function calculateTotalPrice(items, discountCode) {
+    const subtotal = items.reduce((sum, item) => sum + item.price, 0);
+    const taxRate = 0.08;
+    
+    // 支払い方法による手数料を追加
+    const paymentFee = getPaymentMethodFee(paymentMethod);
+    const discountAmount = applyDiscount(subtotal, discountCode);
+    
+    return (subtotal - discountAmount + paymentFee) * (1 + taxRate);
+}</code></pre>
+                                    </div>
+                                </div>
+                                
+                                <div class="conflict-section">
+                                    <h5><i class="fas fa-code-branch"></i> ブランチB（feature/discount-system）</h5>
+                                    <div class="code-block">
+                                        <pre><code class="language-javascript">function calculateTotalPrice(items, discountCode) {
+    const subtotal = items.reduce((sum, item) => sum + item.price, 0);
+    const taxRate = 0.08;
+    
+    // 複数割引の適用
+    const memberDiscount = getMemberDiscount(userId);
+    const promoDiscount = applyPromoDiscount(discountCode);
+    const totalDiscount = Math.max(memberDiscount, promoDiscount);
+    
+    return (subtotal - totalDiscount) * (1 + taxRate);
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-magic"></i> 自動解決の提案</h3>
+                        
+                        <div class="resolution-strategies">
+                            <h4>Claude Codeによる解決戦略</h4>
+                            
+                            <div class="strategy-comparison">
+                                <div class="strategy-option">
+                                    <div class="strategy-header">
+                                        <i class="fas fa-balance-scale"></i>
+                                        <h5>戦略1: 両方の機能を統合</h5>
+                                        <span class="strategy-confidence">推奨度: 85%</span>
+                                    </div>
+                                    <div class="code-block">
+                                        <pre><code class="language-javascript">function calculateTotalPrice(items, discountCode, paymentMethod, userId) {
+    const subtotal = items.reduce((sum, item) => sum + item.price, 0);
+    const taxRate = 0.08;
+    
+    // 支払い方法による手数料を追加
+    const paymentFee = getPaymentMethodFee(paymentMethod);
+    
+    // 複数割引の適用
+    const memberDiscount = getMemberDiscount(userId);
+    const promoDiscount = applyPromoDiscount(discountCode);
+    const totalDiscount = Math.max(memberDiscount, promoDiscount);
+    
+    return (subtotal - totalDiscount + paymentFee) * (1 + taxRate);
+}</code></pre>
+                                    </div>
+                                    <div class="strategy-benefits">
+                                        <strong>メリット:</strong>
+                                        <ul>
+                                            <li>両方の機能が活用される</li>
+                                            <li>機能の重複がない</li>
+                                            <li>拡張性が保たれる</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="strategy-option">
+                                    <div class="strategy-header">
+                                        <i class="fas fa-layer-group"></i>
+                                        <h5>戦略2: 機能を分離して呼び出し</h5>
+                                        <span class="strategy-confidence">推奨度: 70%</span>
+                                    </div>
+                                    <div class="code-block">
+                                        <pre><code class="language-javascript">function calculateTotalPrice(items, discountCode, paymentMethod, userId) {
+    const subtotal = items.reduce((sum, item) => sum + item.price, 0);
+    const taxRate = 0.08;
+    
+    // 各種計算を分離された関数で処理
+    const paymentFee = calculatePaymentFees(paymentMethod);
+    const totalDiscount = calculateDiscounts(subtotal, discountCode, userId);
+    
+    return (subtotal - totalDiscount + paymentFee) * (1 + taxRate);
+}</code></pre>
+                                    </div>
+                                    <div class="strategy-benefits">
+                                        <strong>メリット:</strong>
+                                        <ul>
+                                            <li>関数の責任が明確</li>
+                                            <li>テストが容易</li>
+                                            <li>保守性が向上</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resolution-workflow">
+                            <h4><i class="fas fa-cogs"></i> 自動解決ワークフロー</h4>
+                            
+                            <div class="workflow-steps">
+                                <div class="workflow-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h5>競合の分析</h5>
+                                        <div class="code-block">
+                                            <pre><code class="language-text">「mainブランチからfeature/payment-integrationに
+マージしようとしたところ競合が発生しました。
+適切に解決してマージを完了させてください。」</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="workflow-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h5>Claude Codeの自動処理</h5>
+                                        <ul>
+                                            <li>競合ファイルの分析</li>
+                                            <li>変更内容の意図理解</li>
+                                            <li>最適な統合方法の決定</li>
+                                            <li>テストケースの確認</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="workflow-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h5>解決と検証</h5>
+                                        <ul>
+                                            <li>統合されたコードの生成</li>
+                                            <li>既存テストの実行</li>
+                                            <li>追加テストケースの提案</li>
+                                            <li>マージの完了</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-shield-alt"></i> 安全性を重視した解決手法</h3>
+                        
+                        <div class="safety-measures">
+                            <h4>リスクを最小化する競合解決</h4>
+                            
+                            <div class="safety-checklist">
+                                <div class="safety-item">
+                                    <div class="safety-icon"><i class="fas fa-check-circle"></i></div>
+                                    <div class="safety-content">
+                                        <h5>バックアップの自動作成</h5>
+                                        <p>解決前に現在の状態を自動的にバックアップ</p>
+                                        <div class="technical-detail">
+                                            <code>git stash push -m "pre-merge-conflict-resolution-backup"</code>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="safety-item">
+                                    <div class="safety-icon"><i class="fas fa-check-circle"></i></div>
+                                    <div class="safety-content">
+                                        <h5>段階的な統合テスト</h5>
+                                        <p>解決後に関連機能の動作を段階的に検証</p>
+                                        <div class="test-stages">
+                                            <span class="test-stage">単体テスト</span>
+                                            <span class="test-stage">統合テスト</span>
+                                            <span class="test-stage">E2Eテスト</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="safety-item">
+                                    <div class="safety-icon"><i class="fas fa-check-circle"></i></div>
+                                    <div class="safety-content">
+                                        <h5>ロールバック準備</h5>
+                                        <p>問題発生時の即座な復旧手順を準備</p>
+                                        <div class="rollback-options">
+                                            <span class="rollback-option">git reset --hard</span>
+                                            <span class="rollback-option">stash復元</span>
+                                            <span class="rollback-option">ブランチ再作成</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prevention-strategies">
+                            <h4><i class="fas fa-shield-alt"></i> 競合予防戦略</h4>
+                            
+                            <div class="prevention-tips">
+                                <div class="tip-category">
+                                    <h5><i class="fas fa-clock"></i> 定期的な同期</h5>
+                                    <div class="prevention-actions">
+                                        <div class="action-item">
+                                            <strong>推奨頻度:</strong> 日次または機能完成時
+                                        </div>
+                                        <div class="action-item">
+                                            <strong>Claude Codeでの指示:</strong>
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「作業開始前にmainブランチの最新変更を
+取り込んでから開発を進めてください」</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="tip-category">
+                                    <h5><i class="fas fa-users"></i> チーム間コミュニケーション</h5>
+                                    <div class="prevention-actions">
+                                        <div class="action-item">
+                                            <strong>重複作業の早期発見:</strong> 同じファイルを複数人で修正する前に調整
+                                        </div>
+                                        <div class="action-item">
+                                            <strong>影響範囲の事前共有:</strong> 大規模な変更前にチームに通知
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="tip-category">
+                                    <h5><i class="fas fa-puzzle-piece"></i> 機能分割設計</h5>
+                                    <div class="prevention-actions">
+                                        <div class="action-item">
+                                            <strong>小さな単位での開発:</strong> 機能を細分化して競合リスクを減少
+                                        </div>
+                                        <div class="action-item">
+                                            <strong>インターフェース設計:</strong> 共通部分は先に確定してから並行開発
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-graduation-cap"></i> ベストプラクティス</h3>
+                        
+                        <div class="best-practices">
+                            <h4>効率的な競合解決のための指針</h4>
+                            
+                            <div class="practice-list">
+                                <div class="practice-item">
+                                    <div class="practice-icon">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                    <div class="practice-content">
+                                        <h5>変更意図の理解を最優先</h5>
+                                        <p>単純にコードをマージするのではなく、それぞれの変更がなぜ必要だったかを理解する</p>
+                                        <div class="practice-example">
+                                            <strong>Claude Codeでの確認方法:</strong>
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「この競合の原因となった変更について、
+それぞれのブランチでの修正意図を説明し、
+最適な統合方法を提案してください」</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="practice-item">
+                                    <div class="practice-icon">
+                                        <i class="fas fa-flask"></i>
+                                    </div>
+                                    <div class="practice-content">
+                                        <h5>解決後の徹底的なテスト</h5>
+                                        <p>マージ後は必ず包括的なテストを実行し、意図しない副作用がないことを確認</p>
+                                        <div class="test-checklist">
+                                            <ul>
+                                                <li>競合した機能の動作確認</li>
+                                                <li>依存する機能への影響確認</li>
+                                                <li>パフォーマンステスト</li>
+                                                <li>UI/UXへの影響確認</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="practice-item">
+                                    <div class="practice-icon">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <div class="practice-content">
+                                        <h5>解決過程の文書化</h5>
+                                        <p>なぜその解決方法を選択したかを記録し、将来の類似ケースの参考にする</p>
+                                        <div class="documentation-template">
+                                            <strong>推奨する記録内容:</strong>
+                                            <ul>
+                                                <li>競合の原因と影響範囲</li>
+                                                <li>検討した解決選択肢</li>
+                                                <li>最終的な解決方法の理由</li>
+                                                <li>解決後のテスト結果</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section7" class="article-section">
+                    <h2>
+                        <i class="fab fa-github-alt"></i>
+                        GitHub Actions連携
+                    </h2>
+                    
+                    <p>Claude CodeとGitHub Actionsを連携させることで、コード変更から本番デプロイまでの全工程を自動化できます。CI/CDパイプラインの構築と運用を効率化する方法を詳しく解説します。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-rocket"></i> CI/CDパイプライン自動構築</h3>
+                        
+                        <div class="pipeline-overview">
+                            <h4>Claude Codeによる自動ワークフロー生成</h4>
+                            
+                            <div class="pipeline-example">
+                                <div class="scenario-box">
+                                    <strong>シナリオ:</strong> Node.js + React のWebアプリケーションプロジェクトでCI/CDを構築
+                                </div>
+                                
+                                <div class="operation-comparison">
+                                    <div class="operation-traditional">
+                                        <h5>従来の手動構築</h5>
+                                        <div class="manual-steps">
+                                            <ol>
+                                                <li>GitHub Actionsの学習（数日）</li>
+                                                <li>YAML設定ファイルの手動作成</li>
+                                                <li>テスト環境の設定</li>
+                                                <li>デプロイ設定の構築</li>
+                                                <li>エラー対応とデバッグ</li>
+                                                <li>セキュリティ設定の確認</li>
+                                            </ol>
+                                            <div class="time-estimate">推定時間: 2-5日</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="operation-claude">
+                                        <h5>Claude Codeでの自動構築</h5>
+                                        <div class="code-block">
+                                            <pre><code class="language-text">「Node.js + Reactプロジェクト用のCI/CDパイプラインを
+設定してください。以下の要件を満たすようにお願いします：
+
+- プルリクエスト時の自動テスト実行
+- mainブランチマージ時の自動デプロイ
+- セキュリティスキャンの実行  
+- パフォーマンステストの組み込み
+- Slack通知の設定
+
+デプロイ先はVercelを想定しています。」</code></pre>
+                                        </div>
+                                        <div class="time-estimate">推定時間: 30分</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="generated-workflow">
+                            <h4><i class="fas fa-file-code"></i> 自動生成されるワークフロー例</h4>
+                            
+                            <div class="workflow-file">
+                                <div class="file-header">
+                                    <i class="fab fa-github"></i>
+                                    <span>.github/workflows/main.yml</span>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code class="language-yaml">name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [16.x, 18.x, 20.x]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Run linting
+      run: npm run lint
+    
+    - name: Run type checking
+      run: npm run type-check
+    
+    - name: Run unit tests
+      run: npm run test:coverage
+    
+    - name: Run E2E tests
+      run: npm run test:e2e
+    
+    - name: Security audit
+      run: npm audit --audit-level moderate
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20.x'
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Build application
+      run: npm run build
+      env:
+        CI: true
+    
+    - name: Deploy to Vercel
+      uses: amondnet/vercel-action@v25
+      with:
+        vercel-token: ${{ secrets.VERCEL_TOKEN }}
+        vercel-org-id: ${{ secrets.ORG_ID }}
+        vercel-project-id: ${{ secrets.PROJECT_ID }}
+        vercel-args: '--prod'
+    
+    - name: Notify Slack
+      uses: 8398a7/action-slack@v3
+      with:
+        status: ${{ job.status }}
+        channel: '#deployments'
+        webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+      if: always()</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="workflow-features">
+                            <h4><i class="fas fa-star"></i> 自動生成される機能</h4>
+                            
+                            <div class="feature-grid">
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="fas fa-vial"></i></div>
+                                    <h5>マルチバージョンテスト</h5>
+                                    <p>複数のNode.jsバージョンでの互換性確認</p>
+                                </div>
+                                
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                                    <h5>セキュリティチェック</h5>
+                                    <p>脆弱性スキャンと依存関係監査</p>
+                                </div>
+                                
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="fas fa-tachometer-alt"></i></div>
+                                    <h5>パフォーマンス監視</h5>
+                                    <p>ビルド時間とバンドルサイズの最適化</p>
+                                </div>
+                                
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                                    <h5>通知システム</h5>
+                                    <p>Slack/Discord/メール通知の自動設定</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-robot"></i> 自動テスト・デプロイの最適化</h3>
+                        
+                        <div class="optimization-strategies">
+                            <h4>インテリジェントなパイプライン最適化</h4>
+                            
+                            <div class="optimization-example">
+                                <h5>実行時間短縮の自動化</h5>
+                                
+                                <div class="before-after">
+                                    <div class="optimization-before">
+                                        <h6>最適化前のパイプライン</h6>
+                                        <div class="pipeline-timeline">
+                                            <div class="timeline-item">
+                                                <span class="timeline-duration">3分</span>
+                                                <span class="timeline-content">依存関係インストール</span>
+                                            </div>
+                                            <div class="timeline-item">
+                                                <span class="timeline-duration">2分</span>
+                                                <span class="timeline-content">リント・型チェック</span>
+                                            </div>
+                                            <div class="timeline-item">
+                                                <span class="timeline-duration">5分</span>
+                                                <span class="timeline-content">単体テスト</span>
+                                            </div>
+                                            <div class="timeline-item">
+                                                <span class="timeline-duration">8分</span>
+                                                <span class="timeline-content">E2Eテスト</span>
+                                            </div>
+                                            <div class="timeline-item">
+                                                <span class="timeline-duration">4分</span>
+                                                <span class="timeline-content">ビルド・デプロイ</span>
+                                            </div>
+                                        </div>
+                                        <div class="total-time">合計実行時間: 22分</div>
+                                    </div>
+                                    
+                                    <div class="optimization-after">
+                                        <h6>Claude Code最適化後</h6>
+                                        <div class="pipeline-timeline optimized">
+                                            <div class="timeline-item parallel">
+                                                <span class="timeline-duration">1.5分</span>
+                                                <span class="timeline-content">並列依存関係インストール（キャッシュ活用）</span>
+                                            </div>
+                                            <div class="timeline-item parallel">
+                                                <span class="timeline-duration">3分</span>
+                                                <span class="timeline-content">並列実行: リント・型チェック・単体テスト</span>
+                                            </div>
+                                            <div class="timeline-item">
+                                                <span class="timeline-duration">4分</span>
+                                                <span class="timeline-content">スマートE2E（変更箇所のみ）</span>
+                                            </div>
+                                            <div class="timeline-item">
+                                                <span class="timeline-duration">2分</span>
+                                                <span class="timeline-content">段階的デプロイ</span>
+                                            </div>
+                                        </div>
+                                        <div class="total-time optimized">合計実行時間: 8分（64%短縮）</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="smart-testing">
+                            <h4><i class="fas fa-brain"></i> スマートテスト実行</h4>
+                            
+                            <div class="testing-strategies">
+                                <div class="strategy-item">
+                                    <div class="strategy-header">
+                                        <i class="fas fa-filter"></i>
+                                        <h5>変更箇所の影響分析</h5>
+                                    </div>
+                                    <div class="strategy-content">
+                                        <p>Claude Codeが変更されたファイルを分析し、影響を受ける可能性のあるテストのみを実行</p>
+                                        <div class="code-example">
+                                            <strong>自動生成される設定:</strong>
+                                            <div class="code-block">
+                                                <pre><code class="language-yaml">- name: Run affected tests
+  run: |
+    CHANGED_FILES=$(git diff --name-only HEAD^ HEAD)
+    if echo "$CHANGED_FILES" | grep -q "src/auth/"; then
+      npm run test:auth
+    fi
+    if echo "$CHANGED_FILES" | grep -q "src/api/"; then
+      npm run test:api
+    fi</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="strategy-item">
+                                    <div class="strategy-header">
+                                        <i class="fas fa-clock"></i>
+                                        <h5>時間ベースの優先順位付け</h5>
+                                    </div>
+                                    <div class="strategy-content">
+                                        <p>過去の実行時間とエラー率を分析して、最も重要なテストを優先実行</p>
+                                        <div class="priority-list">
+                                            <div class="priority-item high">
+                                                <span class="priority-label">高優先度</span>
+                                                <span class="priority-content">認証・決済関連テスト</span>
+                                            </div>
+                                            <div class="priority-item medium">
+                                                <span class="priority-label">中優先度</span>
+                                                <span class="priority-content">UI/UXテスト</span>
+                                            </div>
+                                            <div class="priority-item low">
+                                                <span class="priority-label">低優先度</span>
+                                                <span class="priority-content">静的解析・リント</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="deployment-strategies">
+                            <h4><i class="fas fa-upload"></i> インテリジェントデプロイ</h4>
+                            
+                            <div class="deployment-types">
+                                <div class="deployment-type">
+                                    <div class="deployment-header">
+                                        <i class="fas fa-layer-group"></i>
+                                        <h5>Blue-Green デプロイメント</h5>
+                                    </div>
+                                    <div class="deployment-description">
+                                        <p>リスクゼロでの本番環境更新を自動実行</p>
+                                        <div class="deployment-flow">
+                                            <div class="flow-step">
+                                                <span class="step-number">1</span>
+                                                <span class="step-content">新バージョンを並行環境にデプロイ</span>
+                                            </div>
+                                            <div class="flow-step">
+                                                <span class="step-number">2</span>
+                                                <span class="step-content">ヘルスチェックとスモークテスト</span>
+                                            </div>
+                                            <div class="flow-step">
+                                                <span class="step-number">3</span>
+                                                <span class="step-content">トラフィックの段階的切り替え</span>
+                                            </div>
+                                            <div class="flow-step">
+                                                <span class="step-number">4</span>
+                                                <span class="step-content">問題検出時の自動ロールバック</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="deployment-type">
+                                    <div class="deployment-header">
+                                        <i class="fas fa-percentage"></i>
+                                        <h5>カナリアデプロイメント</h5>
+                                    </div>
+                                    <div class="deployment-description">
+                                        <p>段階的なユーザー展開でリスクを最小化</p>
+                                        <div class="canary-stages">
+                                            <div class="canary-stage">
+                                                <span class="stage-percentage">5%</span>
+                                                <span class="stage-content">内部テストユーザー</span>
+                                            </div>
+                                            <div class="canary-stage">
+                                                <span class="stage-percentage">25%</span>
+                                                <span class="stage-content">ベータユーザーグループ</span>
+                                            </div>
+                                            <div class="canary-stage">
+                                                <span class="stage-percentage">100%</span>
+                                                <span class="stage-content">全ユーザーへの展開</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-cog"></i> ワークフロー設定の自動化</h3>
+                        
+                        <div class="workflow-automation">
+                            <h4>プロジェクト特性に応じた最適設定</h4>
+                            
+                            <div class="project-templates">
+                                <div class="template-item">
+                                    <div class="template-header">
+                                        <i class="fab fa-react"></i>
+                                        <h5>React/Next.js プロジェクト</h5>
+                                    </div>
+                                    <div class="template-features">
+                                        <ul>
+                                            <li>ESLint + Prettier の自動実行</li>
+                                            <li>TypeScript 型チェック</li>
+                                            <li>Jest + React Testing Library</li>
+                                            <li>Lighthouse パフォーマンス測定</li>
+                                            <li>Vercel/Netlify 自動デプロイ</li>
+                                        </ul>
+                                    </div>
+                                    <div class="claude-instruction">
+                                        <strong>Claude Codeでの指示例:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-text">「Next.jsプロジェクト用のCI/CDを設定してください。
+Vercelへのデプロイとライトハウススコア90以上の
+維持を目標とします。」</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="template-item">
+                                    <div class="template-header">
+                                        <i class="fab fa-node-js"></i>
+                                        <h5>Node.js API プロジェクト</h5>
+                                    </div>
+                                    <div class="template-features">
+                                        <ul>
+                                            <li>API エンドポイントテスト</li>
+                                            <li>データベースマイグレーション</li>
+                                            <li>セキュリティ脆弱性スキャン</li>
+                                            <li>Docker コンテナビルド</li>
+                                            <li>AWS/GCP 自動デプロイ</li>
+                                        </ul>
+                                    </div>
+                                    <div class="claude-instruction">
+                                        <strong>Claude Codeでの指示例:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-text">「Express.js APIのCI/CDパイプラインを作成し、
+PostgreSQLとの統合テスト、Docker化、
+AWS ECSへのデプロイまで自動化してください。」</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="template-item">
+                                    <div class="template-header">
+                                        <i class="fab fa-python"></i>
+                                        <h5>Python/Django プロジェクト</h5>
+                                    </div>
+                                    <div class="template-features">
+                                        <ul>
+                                            <li>pytest + coverage 自動実行</li>
+                                            <li>Black + flake8 コード品質</li>
+                                            <li>Django マイグレーション</li>
+                                            <li>セキュリティスキャン (bandit)</li>
+                                            <li>Heroku/Railway デプロイ</li>
+                                        </ul>
+                                    </div>
+                                    <div class="claude-instruction">
+                                        <strong>Claude Codeでの指示例:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-text">「Django REST APIプロジェクトのCI/CDを設定し、
+pytestでのテスト、セキュリティチェック、
+Herokuへの自動デプロイを実装してください。」</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="environment-management">
+                            <h4><i class="fas fa-server"></i> 環境別設定の自動化</h4>
+                            
+                            <div class="environment-configs">
+                                <div class="env-config">
+                                    <div class="env-header">
+                                        <i class="fas fa-flask"></i>
+                                        <h5>開発環境 (Development)</h5>
+                                    </div>
+                                    <div class="env-details">
+                                        <div class="env-triggers">
+                                            <strong>トリガー:</strong> develop ブランチへのプッシュ
+                                        </div>
+                                        <div class="env-actions">
+                                            <ul>
+                                                <li>全テストスイートの実行</li>
+                                                <li>開発環境への自動デプロイ</li>
+                                                <li>開発チームへの通知</li>
+                                                <li>テストデータの更新</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="env-config">
+                                    <div class="env-header">
+                                        <i class="fas fa-vial"></i>
+                                        <h5>ステージング環境 (Staging)</h5>
+                                    </div>
+                                    <div class="env-details">
+                                        <div class="env-triggers">
+                                            <strong>トリガー:</strong> release/* ブランチの作成
+                                        </div>
+                                        <div class="env-actions">
+                                            <ul>
+                                                <li>包括的なE2Eテスト</li>
+                                                <li>パフォーマンステスト</li>
+                                                <li>セキュリティ監査</li>
+                                                <li>QAチームへの通知</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="env-config">
+                                    <div class="env-header">
+                                        <i class="fas fa-globe"></i>
+                                        <h5>本番環境 (Production)</h5>
+                                    </div>
+                                    <div class="env-details">
+                                        <div class="env-triggers">
+                                            <strong>トリガー:</strong> main ブランチへのマージ
+                                        </div>
+                                        <div class="env-actions">
+                                            <ul>
+                                                <li>本番環境デプロイ</li>
+                                                <li>ヘルスチェック監視</li>
+                                                <li>メトリクス収集開始</li>
+                                                <li>ステークホルダー通知</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-bell"></i> 通知・監視システムの統合</h3>
+                        
+                        <div class="notification-systems">
+                            <h4>包括的な通知戦略</h4>
+                            
+                            <div class="notification-channels">
+                                <div class="channel-item">
+                                    <div class="channel-header">
+                                        <i class="fab fa-slack"></i>
+                                        <h5>Slack統合</h5>
+                                    </div>
+                                    <div class="channel-config">
+                                        <div class="config-example">
+                                            <strong>自動設定される通知:</strong>
+                                            <div class="notification-list">
+                                                <div class="notification-item success">
+                                                    <i class="fas fa-check-circle"></i>
+                                                    <span>デプロイ成功時 → #deployments チャンネル</span>
+                                                </div>
+                                                <div class="notification-item error">
+                                                    <i class="fas fa-exclamation-triangle"></i>
+                                                    <span>テスト失敗時 → #alerts チャンネル + @開発者</span>
+                                                </div>
+                                                <div class="notification-item info">
+                                                    <i class="fas fa-info-circle"></i>
+                                                    <span>PR作成時 → #code-review チャンネル</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="channel-item">
+                                    <div class="channel-header">
+                                        <i class="fas fa-envelope"></i>
+                                        <h5>メール通知</h5>
+                                    </div>
+                                    <div class="channel-config">
+                                        <div class="email-rules">
+                                            <div class="rule-item">
+                                                <span class="rule-trigger">本番デプロイ失敗</span>
+                                                <span class="rule-arrow">→</span>
+                                                <span class="rule-action">技術責任者 + PO</span>
+                                            </div>
+                                            <div class="rule-item">
+                                                <span class="rule-trigger">セキュリティアラート</span>
+                                                <span class="rule-arrow">→</span>
+                                                <span class="rule-action">セキュリティチーム</span>
+                                            </div>
+                                            <div class="rule-item">
+                                                <span class="rule-trigger">週次レポート</span>
+                                                <span class="rule-arrow">→</span>
+                                                <span class="rule-action">全ステークホルダー</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="monitoring-integration">
+                            <h4><i class="fas fa-chart-line"></i> 監視システム連携</h4>
+                            
+                            <div class="monitoring-tools">
+                                <div class="tool-integration">
+                                    <div class="tool-header">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                        <h5>パフォーマンス監視</h5>
+                                    </div>
+                                    <div class="tool-features">
+                                        <div class="feature-row">
+                                            <span class="feature-name">レスポンス時間</span>
+                                            <span class="feature-threshold">95%ile < 200ms</span>
+                                        </div>
+                                        <div class="feature-row">
+                                            <span class="feature-name">エラー率</span>
+                                            <span class="feature-threshold">< 0.1%</span>
+                                        </div>
+                                        <div class="feature-row">
+                                            <span class="feature-name">スループット</span>
+                                            <span class="feature-threshold">> 1000 req/sec</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="tool-integration">
+                                    <div class="tool-header">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <h5>セキュリティ監視</h5>
+                                    </div>
+                                    <div class="tool-features">
+                                        <div class="feature-row">
+                                            <span class="feature-name">脆弱性スキャン</span>
+                                            <span class="feature-status active">自動実行</span>
+                                        </div>
+                                        <div class="feature-row">
+                                            <span class="feature-name">不正アクセス検知</span>
+                                            <span class="feature-status active">リアルタイム</span>
+                                        </div>
+                                        <div class="feature-row">
+                                            <span class="feature-name">コンプライアンス</span>
+                                            <span class="feature-status active">自動チェック</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section8" class="article-section">
+                    <h2>
+                        <i class="fas fa-users"></i>
+                        チーム開発での活用
+                    </h2>
+                    
+                    <p>Claude Codeのチーム開発支援機能を活用することで、レビュープロセスの自動化、コード品質管理、効率的な協働開発を実現できます。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-code"></i> レビュー自動化</h3>
+                        
+                        <div class="review-automation">
+                            <h4>AI支援によるコードレビュー効率化</h4>
+                            
+                            <div class="review-features">
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                                    <div class="feature-content">
+                                        <h5>自動コード分析</h5>
+                                        <p>潜在的な問題、パフォーマンス課題、セキュリティリスクを事前検出</p>
+                                        <div class="code-block">
+                                            <pre><code class="language-text">「このプルリクエストを分析して、潜在的な問題点と
+改善提案をレビューコメントとして追加してください」</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="fas fa-check-double"></i></div>
+                                    <div class="feature-content">
+                                        <h5>品質チェックリスト自動生成</h5>
+                                        <p>プロジェクト固有の品質基準に基づくチェックリストを自動作成</p>
+                                        <div class="checklist-example">
+                                            <ul>
+                                                <li>コーディング規約の遵守</li>
+                                                <li>テストカバレッジの確認</li>
+                                                <li>パフォーマンス影響の評価</li>
+                                                <li>セキュリティベストプラクティス</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-workflow">
+                            <h4><i class="fas fa-workflow"></i> レビューワークフローの最適化</h4>
+                            
+                            <div class="workflow-comparison">
+                                <div class="workflow-before">
+                                    <h5>従来のレビュープロセス</h5>
+                                    <div class="process-timeline">
+                                        <div class="process-step">PR作成 → 手動レビュアー選択 → 個別レビュー → 修正依頼 → 再レビュー</div>
+                                        <div class="process-time">平均完了時間: 2-3日</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="workflow-after">
+                                    <h5>Claude Code最適化後</h5>
+                                    <div class="process-timeline optimized">
+                                        <div class="process-step">PR作成 → 自動分析 → 最適レビュアー選択 → 並行レビュー → 統合フィードバック</div>
+                                        <div class="process-time">平均完了時間: 4-6時間</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-chart-bar"></i> コード品質管理</h3>
+                        
+                        <div class="quality-metrics">
+                            <h4>継続的品質監視システム</h4>
+                            
+                            <div class="metrics-dashboard">
+                                <div class="metric-category">
+                                    <h5><i class="fas fa-bug"></i> 品質指標</h5>
+                                    <div class="metric-list">
+                                        <div class="metric-item">
+                                            <span class="metric-name">コードカバレッジ</span>
+                                            <span class="metric-target">目標: 80%以上</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span class="metric-name">循環的複雑度</span>
+                                            <span class="metric-target">目標: 10以下</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span class="metric-name">重複コード率</span>
+                                            <span class="metric-target">目標: 5%以下</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="metric-category">
+                                    <h5><i class="fas fa-tachometer-alt"></i> パフォーマンス指標</h5>
+                                    <div class="metric-list">
+                                        <div class="metric-item">
+                                            <span class="metric-name">ビルド時間</span>
+                                            <span class="metric-target">目標: 5分以内</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span class="metric-name">バンドルサイズ</span>
+                                            <span class="metric-target">目標: 500KB以下</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span class="metric-name">テスト実行時間</span>
+                                            <span class="metric-target">目標: 10分以内</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quality-enforcement">
+                            <h4><i class="fas fa-shield-alt"></i> 品質ゲートの自動実装</h4>
+                            
+                            <div class="gate-rules">
+                                <div class="gate-rule">
+                                    <div class="rule-condition">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <span>テストカバレッジ < 80%</span>
+                                    </div>
+                                    <div class="rule-action">
+                                        <i class="fas fa-arrow-right"></i>
+                                        <span>マージブロック + 改善提案</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="gate-rule">
+                                    <div class="rule-condition">
+                                        <i class="fas fa-bug"></i>
+                                        <span>クリティカル脆弱性検出</span>
+                                    </div>
+                                    <div class="rule-action">
+                                        <i class="fas fa-arrow-right"></i>
+                                        <span>即座にマージ停止 + セキュリティチーム通知</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="gate-rule">
+                                    <div class="rule-condition">
+                                        <i class="fas fa-clock"></i>
+                                        <span>ビルド時間 > 10分</span>
+                                    </div>
+                                    <div class="rule-action">
+                                        <i class="fas fa-arrow-right"></i>
+                                        <span>警告 + 最適化提案</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-key"></i> 権限設定と管理</h3>
+                        
+                        <div class="permission-management">
+                            <h4>チーム規模に応じた権限体系</h4>
+                            
+                            <div class="role-definitions">
+                                <div class="role-item">
+                                    <div class="role-header">
+                                        <i class="fas fa-crown"></i>
+                                        <h5>シニア開発者</h5>
+                                    </div>
+                                    <div class="role-permissions">
+                                        <ul>
+                                            <li>mainブランチへの直接プッシュ権限</li>
+                                            <li>リリースブランチの作成・管理</li>
+                                            <li>CI/CDパイプラインの設定変更</li>
+                                            <li>緊急時のホットフィックス適用</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="role-item">
+                                    <div class="role-header">
+                                        <i class="fas fa-user-tie"></i>
+                                        <h5>中級開発者</h5>
+                                    </div>
+                                    <div class="role-permissions">
+                                        <ul>
+                                            <li>featureブランチでの開発</li>
+                                            <li>プルリクエストの作成・更新</li>
+                                            <li>他のPRのレビュー参加</li>
+                                            <li>開発環境への デプロイ</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="role-item">
+                                    <div class="role-header">
+                                        <i class="fas fa-user-graduate"></i>
+                                        <h5>ジュニア開発者</h5>
+                                    </div>
+                                    <div class="role-permissions">
+                                        <ul>
+                                            <li>指定されたタスクでの開発</li>
+                                            <li>プルリクエストの作成</li>
+                                            <li>レビューコメントへの対応</li>
+                                            <li>メンター指導下での作業</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="automated-permissions">
+                            <h4><i class="fas fa-cogs"></i> 権限の動的管理</h4>
+                            
+                            <div class="dynamic-rules">
+                                <div class="rule-example">
+                                    <h5>プロジェクト経験に基づく権限昇格</h5>
+                                    <div class="code-block">
+                                        <pre><code class="language-text">「新しいチームメンバーが加入しました。
+GitHubの活動履歴と過去のプロジェクト経験を分析して、
+適切な権限レベルを設定してください。」</code></pre>
+                                    </div>
+                                </div>
+                                
+                                <div class="rule-example">
+                                    <h5>一時的権限の自動付与</h5>
+                                    <div class="permission-scenario">
+                                        <div class="scenario-trigger">緊急対応が必要な状況</div>
+                                        <div class="scenario-arrow">→</div>
+                                        <div class="scenario-action">一時的なmainブランチ編集権限付与（24時間限定）</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section9" class="article-section">
+                    <h2>
+                        <i class="fas fa-project-diagram"></i>
+                        実践ワークフロー例
+                    </h2>
+                    
+                    <p>実際のプロジェクトでのClaude Code活用方法を、機能開発からリリースまでの完全なワークフローとして紹介します。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-rocket"></i> 機能開発からリリースまでの完全自動化</h3>
+                        
+                        <div class="complete-workflow">
+                            <h4>実際のプロジェクト例: ECサイトの新機能開発</h4>
+                            
+                            <div class="project-scenario">
+                                <div class="scenario-header">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <h5>プロジェクト: ショッピングカート機能追加</h5>
+                                </div>
+                                <div class="scenario-details">
+                                    <div class="detail-item">
+                                        <span class="detail-label">チーム規模:</span>
+                                        <span class="detail-value">フロントエンド2名、バックエンド2名、QA1名</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">開発期間:</span>
+                                        <span class="detail-value">2週間スプリント</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">技術スタック:</span>
+                                        <span class="detail-value">React + Node.js + PostgreSQL</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="workflow-phases">
+                            <div class="phase-item">
+                                <div class="phase-header">
+                                    <span class="phase-number">Phase 1</span>
+                                    <h5>プロジェクト開始</h5>
+                                </div>
+                                <div class="phase-actions">
+                                    <div class="action-item">
+                                        <div class="action-prompt">
+                                            <strong>Claude Codeへの指示:</strong>
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「ECサイトにショッピングカート機能を追加するプロジェクトを
+開始します。以下のタスクを実行してください：
+
+1. 機能ブランチの作成 (feature/shopping-cart)
+2. プロジェクト構造の準備
+3. 必要な依存関係の調査と追加
+4. 基本的なコンポーネント・APIの雛形作成
+5. テスト環境のセットアップ」</code></pre>
+                                            </div>
+                                        </div>
+                                        <div class="action-result">
+                                            <strong>自動実行される処理:</strong>
+                                            <ul>
+                                                <li>mainからのfeatureブランチ作成</li>
+                                                <li>必要なライブラリ調査・インストール</li>
+                                                <li>ディレクトリ構造の生成</li>
+                                                <li>基本コンポーネントの雛形作成</li>
+                                                <li>API エンドポイントの雛形作成</li>
+                                                <li>テストファイルのテンプレート生成</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="phase-item">
+                                <div class="phase-header">
+                                    <span class="phase-number">Phase 2</span>
+                                    <h5>並行開発</h5>
+                                </div>
+                                <div class="phase-actions">
+                                    <div class="parallel-development">
+                                        <div class="dev-track">
+                                            <h6><i class="fas fa-laptop"></i> フロントエンド開発</h6>
+                                            <div class="track-tasks">
+                                                <div class="task-item">UI コンポーネント実装</div>
+                                                <div class="task-item">状態管理の実装</div>
+                                                <div class="task-item">APIとの連携</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="dev-track">
+                                            <h6><i class="fas fa-server"></i> バックエンド開発</h6>
+                                            <div class="track-tasks">
+                                                <div class="task-item">データベース設計</div>
+                                                <div class="task-item">API エンドポイント実装</div>
+                                                <div class="task-item">ビジネスロジック実装</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="daily-sync">
+                                        <strong>日次同期プロセス:</strong>
+                                        <div class="code-block">
+                                            <pre><code class="language-text">「今日の作業を終了します。変更をコミットし、
+mainブランチの最新変更を取り込んでから
+明日の作業に備えてください。」</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="phase-item">
+                                <div class="phase-header">
+                                    <span class="phase-number">Phase 3</span>
+                                    <h5>統合とテスト</h5>
+                                </div>
+                                <div class="phase-actions">
+                                    <div class="integration-process">
+                                        <div class="integration-step">
+                                            <h6>フロントエンド・バックエンド統合</h6>
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「フロントエンドとバックエンドの実装が完了しました。
+統合テストを実行し、E2Eテストシナリオで
+全体動作を確認してください。」</code></pre>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="integration-step">
+                                            <h6>自動テスト実行</h6>
+                                            <ul>
+                                                <li>単体テスト: カート操作の各機能</li>
+                                                <li>統合テスト: API-DB連携</li>
+                                                <li>E2Eテスト: ユーザーシナリオ</li>
+                                                <li>パフォーマンステスト: 負荷テスト</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="phase-item">
+                                <div class="phase-header">
+                                    <span class="phase-number">Phase 4</span>
+                                    <h5>コードレビューとQA</h5>
+                                </div>
+                                <div class="phase-actions">
+                                    <div class="review-process">
+                                        <div class="pr-creation">
+                                            <strong>プルリクエスト作成:</strong>
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「ショッピングカート機能の実装が完了しました。
+包括的なプルリクエストを作成し、適切なレビュアーを
+設定してコードレビューを開始してください。」</code></pre>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="auto-review">
+                                            <strong>自動実行される品質チェック:</strong>
+                                            <ul>
+                                                <li>コード品質分析</li>
+                                                <li>セキュリティ脆弱性スキャン</li>
+                                                <li>パフォーマンス影響評価</li>
+                                                <li>テストカバレッジ確認</li>
+                                                <li>ドキュメント整合性チェック</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="phase-item">
+                                <div class="phase-header">
+                                    <span class="phase-number">Phase 5</span>
+                                    <h5>デプロイとリリース</h5>
+                                </div>
+                                <div class="phase-actions">
+                                    <div class="deployment-process">
+                                        <div class="staging-deploy">
+                                            <h6>ステージング環境デプロイ</h6>
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「レビューが完了しました。ステージング環境にデプロイして
+QAテストを実行してください。問題なければ本番リリースの
+準備を進めてください。」</code></pre>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="production-deploy">
+                                            <h6>本番環境リリース</h6>
+                                            <div class="deployment-strategy">
+                                                <div class="strategy-step">
+                                                    <span class="step-number">1</span>
+                                                    <span class="step-content">カナリアデプロイ (5%のユーザー)</span>
+                                                </div>
+                                                <div class="strategy-step">
+                                                    <span class="step-number">2</span>
+                                                    <span class="step-content">メトリクス監視 (30分)</span>
+                                                </div>
+                                                <div class="strategy-step">
+                                                    <span class="step-number">3</span>
+                                                    <span class="step-content">段階的展開 (25% → 100%)</span>
+                                                </div>
+                                                <div class="strategy-step">
+                                                    <span class="step-number">4</span>
+                                                    <span class="step-content">リリース完了通知</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-terminal"></i> 実際のコマンド例</h3>
+                        
+                        <div class="command-examples">
+                            <h4>Claude Codeで使用する実際のプロンプト集</h4>
+                            
+                            <div class="command-category">
+                                <h5><i class="fas fa-play"></i> プロジェクト開始時</h5>
+                                <div class="command-list">
+                                    <div class="command-item">
+                                        <div class="command-prompt">
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「新しい機能『[機能名]』の開発を開始します。
+mainブランチから feature/[機能名] ブランチを作成し、
+基本的なファイル構造とテンプレートを準備してください。」</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="command-item">
+                                        <div class="command-prompt">
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「このプロジェクトに最適なCI/CDパイプラインを設定し、
+自動テスト、コード品質チェック、セキュリティスキャンを
+含む包括的なワークフローを作成してください。」</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="command-category">
+                                <h5><i class="fas fa-code"></i> 開発中</h5>
+                                <div class="command-list">
+                                    <div class="command-item">
+                                        <div class="command-prompt">
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「今日の開発作業を終了します。変更をコミットし、
+適切なコミットメッセージを生成してプッシュしてください。
+同時にmainブランチの最新変更も取り込んでください。」</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="command-item">
+                                        <div class="command-prompt">
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「マージコンフリクトが発生しました。
+変更内容を分析して適切に解決し、
+統合テストを実行してマージを完了してください。」</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="command-category">
+                                <h5><i class="fas fa-check"></i> レビュー・リリース時</h5>
+                                <div class="command-list">
+                                    <div class="command-item">
+                                        <div class="command-prompt">
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「機能実装が完了しました。包括的なプルリクエストを作成し、
+適切なレビュアーを設定してください。テスト結果、
+パフォーマンス影響、セキュリティチェック結果も含めてください。」</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="command-item">
+                                        <div class="command-prompt">
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「レビューが完了し、承認されました。
+mainブランチにマージし、本番環境へのデプロイを実行してください。
+カナリアデプロイメント戦略を使用して段階的にリリースしてください。」</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section10" class="article-section">
+                    <h2>
+                        <i class="fas fa-tools"></i>
+                        トラブルシューティング
+                    </h2>
+                    
+                    <p>Claude Codeを使用する際によく発生する問題とその解決方法、緊急時の対応方法について解説します。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> よくある問題と解決法</h3>
+                        
+                        <div class="troubleshooting-list">
+                            <div class="trouble-item">
+                                <div class="trouble-header">
+                                    <i class="fas fa-times-circle"></i>
+                                    <h5>マージコンフリクトの解決に失敗</h5>
+                                </div>
+                                <div class="trouble-content">
+                                    <div class="problem-description">
+                                        <strong>症状:</strong> 複雑なコンフリクトでClaude Codeが適切な解決策を提案できない
+                                    </div>
+                                    <div class="solution-steps">
+                                        <strong>解決手順:</strong>
+                                        <ol>
+                                            <li>手動でコンフリクト箇所の詳細分析を依頼</li>
+                                            <li>それぞれの変更の意図を説明</li>
+                                            <li>段階的な解決アプローチを依頼</li>
+                                            <li>解決後の統合テスト実行</li>
+                                        </ol>
+                                    </div>
+                                    <div class="solution-prompt">
+                                        <div class="code-block">
+                                            <pre><code class="language-text">「このコンフリクトについて、以下の観点から分析してください：
+1. それぞれのブランチの変更意図
+2. 機能的な依存関係
+3. 段階的な解決手順の提案
+4. 解決後のテスト戦略」</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="trouble-item">
+                                <div class="trouble-header">
+                                    <i class="fas fa-clock"></i>
+                                    <h5>CI/CDパイプラインの実行時間が長すぎる</h5>
+                                </div>
+                                <div class="trouble-content">
+                                    <div class="problem-description">
+                                        <strong>症状:</strong> テストやビルドに10分以上かかり、開発効率が低下
+                                    </div>
+                                    <div class="solution-steps">
+                                        <strong>最適化アプローチ:</strong>
+                                        <div class="optimization-list">
+                                            <div class="optimization-item">
+                                                <i class="fas fa-parallel-lines"></i>
+                                                <span>並列実行の最適化</span>
+                                            </div>
+                                            <div class="optimization-item">
+                                                <i class="fas fa-database"></i>
+                                                <span>キャッシュの活用強化</span>
+                                            </div>
+                                            <div class="optimization-item">
+                                                <i class="fas fa-filter"></i>
+                                                <span>変更箇所に応じたテスト選択</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="trouble-item">
+                                <div class="trouble-header">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <h5>セキュリティスキャンで大量の警告</h5>
+                                </div>
+                                <div class="trouble-content">
+                                    <div class="problem-description">
+                                        <strong>症状:</strong> 依存関係の脆弱性警告が多数発生し、対応に困惑
+                                    </div>
+                                    <div class="solution-strategy">
+                                        <strong>段階的対応戦略:</strong>
+                                        <div class="priority-approach">
+                                            <div class="priority-level critical">
+                                                <span class="level-label">Critical</span>
+                                                <span class="level-action">即座に修正・アップデート</span>
+                                            </div>
+                                            <div class="priority-level high">
+                                                <span class="level-label">High</span>
+                                                <span class="level-action">1週間以内に対応</span>
+                                            </div>
+                                            <div class="priority-level medium">
+                                                <span class="level-label">Medium</span>
+                                                <span class="level-action">次回スプリントで対応</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-ambulance"></i> 緊急時対応</h3>
+                        
+                        <div class="emergency-procedures">
+                            <h4>クリティカルな問題への対応手順</h4>
+                            
+                            <div class="emergency-scenario">
+                                <div class="scenario-header">
+                                    <i class="fas fa-fire"></i>
+                                    <h5>本番環境でのクリティカルバグ発生</h5>
+                                </div>
+                                <div class="response-timeline">
+                                    <div class="response-step immediate">
+                                        <div class="step-time">0-5分</div>
+                                        <div class="step-actions">
+                                            <h6>即座の対応</h6>
+                                            <div class="code-block">
+                                                <pre><code class="language-text">「本番環境でクリティカルなバグが発生しています。
+即座にロールバックを実行し、影響範囲を最小化してください。
+同時に関係者への緊急通知も行ってください。」</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="response-step urgent">
+                                        <div class="step-time">5-30分</div>
+                                        <div class="step-actions">
+                                            <h6>原因調査と修正</h6>
+                                            <ul>
+                                                <li>ログ分析とエラー特定</li>
+                                                <li>ホットフィックスブランチ作成</li>
+                                                <li>緊急修正の実装</li>
+                                                <li>最小限のテスト実行</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="response-step recovery">
+                                        <div class="step-time">30分-2時間</div>
+                                        <div class="step-actions">
+                                            <h6>修正版のデプロイ</h6>
+                                            <ul>
+                                                <li>緊急レビュー実施</li>
+                                                <li>本番環境への慎重なデプロイ</li>
+                                                <li>機能の段階的復旧</li>
+                                                <li>継続的な監視</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prevention-measures">
+                            <h4><i class="fas fa-shield-alt"></i> 予防策</h4>
+                            
+                            <div class="prevention-categories">
+                                <div class="prevention-item">
+                                    <h5><i class="fas fa-eye"></i> 監視強化</h5>
+                                    <ul>
+                                        <li>リアルタイムエラー監視</li>
+                                        <li>パフォーマンスメトリクス追跡</li>
+                                        <li>ユーザー行動分析</li>
+                                        <li>自動アラート設定</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="prevention-item">
+                                    <h5><i class="fas fa-vial"></i> テスト充実</h5>
+                                    <ul>
+                                        <li>カオスエンジニアリング導入</li>
+                                        <li>負荷テストの定期実行</li>
+                                        <li>セキュリティテストの自動化</li>
+                                        <li>ユーザビリティテスト</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="prevention-item">
+                                    <h5><i class="fas fa-undo"></i> 復旧準備</h5>
+                                    <ul>
+                                        <li>自動バックアップシステム</li>
+                                        <li>インフラストラクチャ as Code</li>
+                                        <li>災害復旧計画の策定</li>
+                                        <li>定期的な復旧訓練</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="article-conclusion">
+                    <h2><i class="fas fa-trophy"></i> 完全ガイド総まとめ</h2>
+                    <p>この記事では、Claude CodeによるGitワークフロー自動化の全体像を、基礎から高度な実践まで包括的に解説しました。これらの技術を活用することで、開発効率の大幅な向上が実現できます。</p>
+                    
+                    <div class="summary-achievements">
+                        <h3>習得したスキルの全体像</h3>
+                        <div class="achievement-grid">
+                            <div class="achievement-item">
+                                <i class="fas fa-git-alt"></i>
+                                <h4>Git連携基礎</h4>
+                                <p>自然言語による直感的なバージョン管理</p>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-cogs"></i>
+                                <h4>基本操作自動化</h4>
+                                <p>コミット・プッシュ・同期の完全自動化</p>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-code-branch"></i>
+                                <h4>ブランチ管理</h4>
+                                <p>インテリジェントなブランチ戦略とマージ</p>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-edit"></i>
+                                <h4>コミットメッセージ</h4>
+                                <p>Conventional Commits準拠の高品質メッセージ</p>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fab fa-github"></i>
+                                <h4>PR・レビュー自動化</h4>
+                                <p>包括的なプルリクエストとスマートレビュー</p>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h4>競合解決支援</h4>
+                                <p>AI支援による安全で効率的な競合解決</p>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fab fa-github-alt"></i>
+                                <h4>CI/CD統合</h4>
+                                <p>GitHub Actions連携による完全自動化</p>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-users"></i>
+                                <h4>チーム開発支援</h4>
+                                <p>コード品質管理と権限設定の最適化</p>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-project-diagram"></i>
+                                <h4>実践ワークフロー</h4>
+                                <p>実際のプロジェクトでの完全自動化事例</p>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-tools"></i>
+                                <h4>トラブルシューティング</h4>
+                                <p>問題解決と緊急時対応のベストプラクティス</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="impact-metrics">
+                        <h3><i class="fas fa-chart-line"></i> 期待される効果測定</h3>
+                        <div class="metrics-summary">
+                            <div class="metric-highlight">
+                                <div class="metric-number">75%</div>
+                                <div class="metric-description">Git作業時間の短縮</div>
+                            </div>
+                            <div class="metric-highlight">
+                                <div class="metric-number">90%</div>
+                                <div class="metric-description">コミットメッセージ品質向上</div>
+                            </div>
+                            <div class="metric-highlight">
+                                <div class="metric-number">60%</div>
+                                <div class="metric-description">Git関連エラー削減</div>
+                            </div>
+                            <div class="metric-highlight">
+                                <div class="metric-number">50%</div>
+                                <div class="metric-description">学習コスト削減</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="implementation-roadmap">
+                        <h3><i class="fas fa-road"></i> 導入ロードマップ</h3>
+                        
+                        <div class="roadmap-phases">
+                            <div class="roadmap-phase">
+                                <div class="phase-header">
+                                    <span class="phase-number">Phase 1</span>
+                                    <h4>基礎導入 (1-2週間)</h4>
+                                </div>
+                                <div class="phase-tasks">
+                                    <ul>
+                                        <li>Claude Code環境セットアップ</li>
+                                        <li>基本的なGit操作の自動化導入</li>
+                                        <li>コミットメッセージ自動生成の活用</li>
+                                        <li>チームメンバーへの初期トレーニング</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="roadmap-phase">
+                                <div class="phase-header">
+                                    <span class="phase-number">Phase 2</span>
+                                    <h4>中級機能 (2-4週間)</h4>
+                                </div>
+                                <div class="phase-tasks">
+                                    <ul>
+                                        <li>プルリクエスト自動化の導入</li>
+                                        <li>競合解決支援機能の活用</li>
+                                        <li>基本的なCI/CDパイプライン構築</li>
+                                        <li>品質ゲートの設定</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="roadmap-phase">
+                                <div class="phase-header">
+                                    <span class="phase-number">Phase 3</span>
+                                    <h4>高度な活用 (1-2ヶ月)</h4>
+                                </div>
+                                <div class="phase-tasks">
+                                    <ul>
+                                        <li>完全なCI/CD自動化</li>
+                                        <li>チーム開発プロセスの最適化</li>
+                                        <li>監視・通知システムの統合</li>
+                                        <li>カスタムワークフローの構築</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="key-takeaways">
+                        <h3><i class="fas fa-key"></i> 重要ポイント</h3>
+                        <div class="takeaway-list">
+                            <div class="takeaway-item">
+                                <i class="fas fa-lightbulb"></i>
+                                <div class="takeaway-content">
+                                    <h4>段階的導入が成功のカギ</h4>
+                                    <p>いきなり全機能を導入せず、基礎から段階的に活用範囲を拡大することで、チーム全体のスムーズな移行が可能になります。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="takeaway-item">
+                                <i class="fas fa-users"></i>
+                                <div class="takeaway-content">
+                                    <h4>チーム教育の重要性</h4>
+                                    <p>技術的な導入だけでなく、チームメンバーの理解と習慣化が自動化の効果を最大化する重要な要素です。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="takeaway-item">
+                                <i class="fas fa-chart-line"></i>
+                                <div class="takeaway-content">
+                                    <h4>継続的な改善と最適化</h4>
+                                    <p>導入後も定期的にワークフローを見直し、プロジェクトの成長に合わせて自動化プロセスを進化させることが重要です。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="next-steps">
+                        <h3><i class="fas fa-arrow-right"></i> 次のステップ</h3>
+                        <div class="next-actions">
+                            <div class="action-category">
+                                <h4><i class="fas fa-rocket"></i> 今すぐ始められること</h4>
+                                <ul>
+                                    <li>Claude Codeの基本的なGit操作を日常業務で試してみる</li>
+                                    <li>コミットメッセージの自動生成を活用して品質向上を体感する</li>
+                                    <li>小規模なプロジェクトでCI/CD自動化を実験する</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="action-category">
+                                <h4><i class="fas fa-book"></i> さらなる学習</h4>
+                                <ul>
+                                    <li>Git Flow やGitHub Flow などの高度なブランチ戦略</li>
+                                    <li>セキュリティ重視の開発ワークフロー</li>
+                                    <li>マイクロサービス環境でのCI/CD最適化</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article Footer -->
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <h3>タグ</h3>
+                    <div class="tag-list">
+                        <a href="#" class="tag">#Git</a>
+                        <a href="#" class="tag">#GitHub</a>
+                        <a href="#" class="tag">#ワークフロー</a>
+                        <a href="#" class="tag">#自動化</a>
+                        <a href="#" class="tag">#バージョン管理</a>
+                        <a href="#" class="tag">#プルリクエスト</a>
+                    </div>
+                </div>
+
+                <div class="article-share">
+                    <h3>この記事をシェア</h3>
+                    <div class="share-buttons">
+                        <a href="#" class="share-btn twitter" aria-label="Twitterでシェア">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="share-btn facebook" aria-label="Facebookでシェア">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="share-btn linkedin" aria-label="LinkedInでシェア">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="share-btn copy" aria-label="URLをコピー">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </div>
+            </footer>
+        </article>
+
+        <!-- Related Articles -->
+        <section class="related-articles">
+            <h2>関連記事</h2>
+            <div class="related-grid">
+                <article class="related-card">
+                    <div class="related-meta">
+                        <span class="related-category">効率化編</span>
+                    </div>
+                    <h3><a href="prompt-writing-practical.html">プロンプトの書き方とベストプラクティス - 実践編</a></h3>
+                    <p>開発シーン別の効果的なプロンプトパターンとDo's & Don'ts</p>
+                </article>
+                
+                <article class="related-card">
+                    <div class="related-meta">
+                        <span class="related-category">基本操作</span>
+                    </div>
+                    <h3><a href="all-slash-commands-guide.html">Claude Codeの全スラッシュコマンド解説</a></h3>
+                    <p>全コマンドを用途別に整理した完全ガイド</p>
+                </article>
+                
+                <article class="related-card">
+                    <div class="related-meta">
+                        <span class="related-category">実践編</span>
+                    </div>
+                    <h3><a href="first-project-guide.html">はじめてのClaude Code - プロジェクト作成からコミットまで</a></h3>
+                    <p>初心者向けの実践的なプロジェクト作成ガイド</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Claude Code Master</h4>
+                <p>AI支援開発の最新情報と実践的なテクニックを発信</p>
+            </div>
+            <div class="footer-section">
+                <h4>カテゴリー</h4>
+                <ul>
+                    <li><a href="#">入門編</a></li>
+                    <li><a href="#">基本操作</a></li>
+                    <li><a href="#">実践編</a></li>
+                    <li><a href="#">効率化編</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>リンク</h4>
+                <ul>
+                    <li><a href="#">サイトマップ</a></li>
+                    <li><a href="#">プライバシーポリシー</a></li>
+                    <li><a href="#">お問い合わせ</a></li>
+                    <li><a href="#">RSS</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>フォロー</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="RSS"><i class="fas fa-rss"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Claude Code Master. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

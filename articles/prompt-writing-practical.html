@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【効率化】プロンプトの書き方とベストプラクティス - 実践編 | Claude Code Master</title>
+    <meta name="description" content="Claude Codeでの開発シーン別プロンプト実例集。バグ修正、機能追加、コードレビューなど実際の場面で使える効果的なプロンプトパターンを詳しく解説。">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/article.css">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="../index.html" class="brand-link">
+                        <i class="fas fa-code"></i>
+                        Claude Code Master
+                    </a>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">ホーム</a></li>
+                    <li><a href="#" class="nav-link">入門編</a></li>
+                    <li><a href="#" class="nav-link">基本操作</a></li>
+                    <li><a href="#" class="nav-link">実践編</a></li>
+                    <li><a href="#" class="nav-link active">効率化</a></li>
+                    <li><a href="#" class="nav-link">Tips</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="search-btn" aria-label="検索">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切替">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="article-main">
+        <article class="article-container">
+            <!-- Article Header -->
+            <header class="article-header">
+                <div class="article-meta-top">
+                    <span class="article-category">効率化編</span>
+                    <span class="article-date">2025年1月9日</span>
+                    <span class="article-readtime">読了時間: 8分</span>
+                </div>
+                
+                <h1 class="article-headline">【効率化】プロンプトの書き方とベストプラクティス - 実践編</h1>
+                
+                <p class="article-lead">
+                    基礎編で学んだプロンプト作成の原則を、実際の開発シーンで活用する方法を詳しく解説します。バグ修正、機能追加、コードレビューなど、具体的な場面別のプロンプト例とDo's & Don'ts、エラー対応方法を豊富に紹介します。
+                </p>
+
+                <div class="article-image">
+                    <div class="article-image-placeholder">
+                        <i class="fas fa-tools"></i>
+                        <div class="image-description">
+                            <strong>実践的なプロンプト活用方法</strong><br>
+                            開発シーン別の効果的なプロンプトパターンを習得
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Table of Contents -->
+            <nav class="article-toc">
+                <h2 class="toc-title">
+                    <i class="fas fa-list"></i>
+                    目次
+                </h2>
+                <ol class="toc-list">
+                    <li><a href="#section1">開発シーン別プロンプト例</a></li>
+                    <li><a href="#section2">Do's & Don'ts 比較集</a></li>
+                    <li><a href="#section3">エラー対応と問題解決</a></li>
+                    <li><a href="#section4">レスポンス改善のテクニック</a></li>
+                    <li><a href="#section5">まとめ</a></li>
+                </ol>
+            </nav>
+
+            <!-- Article Content -->
+            <div class="article-content">
+                <section id="section1" class="article-section">
+                    <h2>
+                        <i class="fas fa-code-branch"></i>
+                        開発シーン別プロンプト例
+                    </h2>
+                    
+                    <p>実際の開発現場でよく遭遇するシーンを想定した、実用的なプロンプト例を紹介します。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-bug"></i> シーン1: バグ修正・デバッグ</h3>
+                        
+                        <div class="scenario-box">
+                            <h4>状況</h4>
+                            <p>React アプリケーションで、ユーザーがフォームを送信した時に適切にデータが送信されない問題が発生</p>
+                        </div>
+
+                        <div class="code-block">
+                            <h4>効果的なプロンプト例</h4>
+                            <pre><code class="language-text">【問題の詳細】
+React v18.2.0を使用したアプリで、お問い合わせフォームの送信が正常に動作しません。
+
+【現象】
+- フォーム送信ボタンをクリックしても何も起こらない
+- コンソールにエラーメッセージは表示されない
+- ネットワークタブでAPIリクエストが確認できない
+
+【環境情報】
+- React 18.2.0
+- TypeScript 4.9.5
+- Axios 1.4.0
+- バックエンド: Node.js + Express
+
+【該当コード】
+```jsx
+// コンポーネントのコードを貼り付け
+```
+
+【期待する対応】
+1. 問題の原因特定
+2. 修正方法の提案
+3. 予防策の説明
+4. テスト方法の推奨</code></pre>
+                        </div>
+
+                        <div class="tip-box">
+                            <h4><i class="fas fa-lightbulb"></i> ポイント</h4>
+                            <ul>
+                                <li><strong>症状を具体的に記述</strong>: 「動かない」ではなく「何が起こるか・起こらないか」を明記</li>
+                                <li><strong>環境情報を詳細に</strong>: ライブラリのバージョンまで含める</li>
+                                <li><strong>実際のコードを提供</strong>: 問題の再現に必要な部分を含める</li>
+                                <li><strong>期待する対応を明示</strong>: 単なる修正だけでなく、学習も含める</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-plus-circle"></i> シーン2: 新機能の実装</h3>
+                        
+                        <div class="scenario-box">
+                            <h4>状況</h4>
+                            <p>ECサイトに商品検索・フィルタリング機能を追加したい</p>
+                        </div>
+
+                        <div class="code-block">
+                            <h4>効果的なプロンプト例</h4>
+                            <pre><code class="language-text">【機能要件】
+ECサイトの商品一覧ページに検索・フィルタリング機能を実装してください。
+
+【具体的な仕様】
+- テキスト検索: 商品名・説明文での部分一致検索
+- カテゴリフィルタ: 複数選択可能なチェックボックス
+- 価格帯フィルタ: スライダーによる範囲指定
+- 並び替え: 価格昇順・降順、新着順、人気順
+- 検索結果件数の表示
+- フィルタクリア機能
+
+【技術要件】
+- React + TypeScript
+- 状態管理: Context API
+- APIエンドポイント: GET /api/products (クエリパラメータ対応)
+- レスポンシブデザイン必須
+
+【既存構成】
+- 商品データ型: Product interface定義済み
+- API通信: custom hooks (useProducts) で実装済み
+- UIコンポーネント: Chakra UI使用
+
+【期待する成果物】
+1. SearchFilters コンポーネント
+2. 状態管理用のContext
+3. APIクエリ構築ロジック
+4. レスポンシブなCSS
+5. 使用方法のドキュメント</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-search"></i> シーン3: コードレビュー・改善</h3>
+                        
+                        <div class="scenario-box">
+                            <h4>状況</h4>
+                            <p>チームメンバーが書いたAPIエンドポイントの品質を向上させたい</p>
+                        </div>
+
+                        <div class="code-block">
+                            <h4>効果的なプロンプト例</h4>
+                            <pre><code class="language-text">【レビュー依頼】
+以下のNode.js + Express APIエンドポイントをレビューしてください。
+
+【コード】
+```javascript
+// レビュー対象のコードを貼り付け
+```
+
+【レビュー観点】
+1. **セキュリティ**: SQLインジェクション、XSS、認証の問題
+2. **パフォーマンス**: N+1問題、メモリリーク、処理効率
+3. **可読性**: 命名規則、コメント、構造化
+4. **エラーハンドリング**: 例外処理、ログ出力、ユーザー体験
+5. **テスタビリティ**: 単体テストの容易さ、依存性の注入
+
+【プロジェクト背景】
+- 月間100万リクエストを処理予定
+- チーム5名での保守・運用
+- セキュリティ監査を通す必要あり
+
+【求めるフィードバック】
+- 具体的な問題点と影響度
+- 修正提案（コード例付き）
+- ベストプラクティスの説明
+- 参考資料やドキュメントの紹介</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-graduation-cap"></i> シーン4: 学習・理解深化</h3>
+                        
+                        <div class="scenario-box">
+                            <h4>状況</h4>
+                            <p>新しい技術や複雑な概念について深く理解したい</p>
+                        </div>
+
+                        <div class="code-block">
+                            <h4>効果的なプロンプト例</h4>
+                            <pre><code class="language-text">【学習目標】
+React Server Components (RSC) の概念と実装方法について詳しく教えてください。
+
+【現在の知識レベル】
+- React: 2年の実務経験あり
+- Next.js: Pages Router使用経験あり
+- App Router: 未経験
+
+【知りたいこと】
+1. **概念理解**: RSCが解決する問題と従来との違い
+2. **実装方法**: Server Components と Client Components の使い分け
+3. **データフェッチ**: Server Components でのfetch戦略
+4. **パフォーマンス**: バンドルサイズと初期描画速度への影響
+5. **移行方法**: 既存プロジェクトからの段階的移行
+
+【学習形式の希望】
+- 概念説明 → 簡単な例 → 実践的な例 の順で
+- コード例は TypeScript で
+- 「なぜそうするのか」の理由も含めて
+- よくある間違いとその対策も教えて
+
+【想定プロジェクト】
+- B2Bダッシュボードアプリケーション
+- ユーザー認証あり
+- 大量のデータ表示が必要</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section2" class="article-section">
+                    <h2>
+                        <i class="fas fa-balance-scale"></i>
+                        Do's & Don'ts 比較集
+                    </h2>
+                    
+                    <p>効果的なプロンプトと問題のあるプロンプトを直接比較して、改善ポイントを明確にします。</p>
+
+                    <div class="article-card">
+                        <h3>状況設定の比較</h3>
+                        
+                        <div class="comparison-box">
+                            <div class="comparison-item bad">
+                                <h4><i class="fas fa-times"></i> Don't: 曖昧な状況説明</h4>
+                                <pre><code class="language-text">サイトが重いから軽くして</code></pre>
+                                <div class="why-bad">
+                                    <strong>問題点:</strong>
+                                    <ul>
+                                        <li>「重い」の定義が不明確</li>
+                                        <li>どの部分が重いのか特定できない</li>
+                                        <li>測定基準が不明</li>
+                                        <li>改善目標が設定できない</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="comparison-item good">
+                                <h4><i class="fas fa-check"></i> Do: 具体的な状況と測定値</h4>
+                                <pre><code class="language-text">【パフォーマンス改善依頼】
+現状: ホームページの初回読み込みが4.2秒かかっている
+目標: 2秒以内に短縮したい
+
+【測定環境】
+- Chrome DevTools
+- Fast 3G接続をシミュレート
+- モバイルデバイス設定
+
+【現在確認している問題】
+- 画像ファイルが未圧縮（3MB以上の画像が5枚）
+- JavaScript バンドルサイズが2.5MB
+- 外部フォント読み込みに1.2秒
+
+【技術スタック】
+- React 18 + Vite
+- CSS Modules
+- Google Fonts使用
+
+【改善してほしい項目】
+1. 画像最適化の方法
+2. バンドルサイズ削減
+3. フォント読み込み高速化
+4. その他のパフォーマンス改善提案</code></pre>
+                                <div class="why-good">
+                                    <strong>優れている点:</strong>
+                                    <ul>
+                                        <li>具体的な数値で現状を把握</li>
+                                        <li>明確な改善目標を設定</li>
+                                        <li>測定環境の詳細を記載</li>
+                                        <li>問題の仮説を提示</li>
+                                        <li>技術構成を明示</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>エラー報告の比較</h3>
+                        
+                        <div class="comparison-box">
+                            <div class="comparison-item bad">
+                                <h4><i class="fas fa-times"></i> Don't: 不十分なエラー情報</h4>
+                                <pre><code class="language-text">ログインできません。エラーが出ます。</code></pre>
+                                <div class="why-bad">
+                                    <strong>問題点:</strong>
+                                    <ul>
+                                        <li>エラーメッセージが不明</li>
+                                        <li>再現手順が不明</li>
+                                        <li>環境情報なし</li>
+                                        <li>問題の切り分けができない</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="comparison-item good">
+                                <h4><i class="fas fa-check"></i> Do: 詳細なエラー情報</h4>
+                                <pre><code class="language-text">【ログインエラーの詳細】
+
+**エラーメッセージ:**
+"Network Error: Request failed with status code 500"
+
+**再現手順:**
+1. ログインページ (http://localhost:3000/login) にアクセス
+2. メールアドレス: test@example.com を入力
+3. パスワード: ********** を入力
+4. "ログイン"ボタンをクリック
+5. 上記エラーが表示される
+
+**環境情報:**
+- ブラウザ: Chrome 120.0.6099.71 (Windows 11)
+- フロントエンド: React 18.2.0
+- バックエンド: Node.js 18.17.0
+- データベース: PostgreSQL 15.4
+
+**ネットワークタブの情報:**
+- POST /api/auth/login → 500 Internal Server Error
+- レスポンス: {"error": "Database connection failed"}
+
+**コンソールログ:**
+[ERROR] Database connection timeout after 30s
+
+**試したこと:**
+- 他のブラウザでも同じエラー
+- 異なるユーザーでも同じ症状
+- データベース接続設定は変更していない</code></pre>
+                                <div class="why-good">
+                                    <strong>優れている点:</strong>
+                                    <ul>
+                                        <li>正確なエラーメッセージ</li>
+                                        <li>詳細な再現手順</li>
+                                        <li>環境情報を網羅</li>
+                                        <li>調査済みの情報を提供</li>
+                                        <li>問題の範囲を特定済み</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>機能要求の比較</h3>
+                        
+                        <div class="comparison-box">
+                            <div class="comparison-item bad">
+                                <h4><i class="fas fa-times"></i> Don't: 抽象的な要求</h4>
+                                <pre><code class="language-text">ユーザーに優しいUIにして</code></pre>
+                                <div class="why-bad">
+                                    <strong>問題点:</strong>
+                                    <ul>
+                                        <li>「優しい」の定義が主観的</li>
+                                        <li>具体的な改善点が不明</li>
+                                        <li>成功基準がない</li>
+                                        <li>実装方法が特定できない</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="comparison-item good">
+                                <h4><i class="fas fa-check"></i> Do: 具体的なUX改善要求</h4>
+                                <pre><code class="language-text">【UX改善要求: フォーム入力体験の向上】
+
+**対象ページ:** 新規ユーザー登録フォーム
+
+**現在の問題点:**
+- エラーメッセージが分かりにくい
+- 入力確認がリアルタイムで行われない
+- 必須項目が不明確
+- 送信後の状態が分からない
+
+**改善要求:**
+1. **リアルタイムバリデーション**
+   - 各項目でフォーカスアウト時に検証
+   - エラーは入力欄下に赤文字で表示
+   - OK時は緑のチェックマークを表示
+
+2. **分かりやすいエラーメッセージ**
+   - ❌ "無効な入力です"
+   - ✅ "パスワードは8文字以上で英数字を含めてください"
+
+3. **視覚的な改善**
+   - 必須項目に赤いアスタリスク
+   - 進行状況インジケーター
+   - 送信中はボタンを無効化してスピナー表示
+
+4. **アクセシビリティ対応**
+   - aria-label の適切な設定
+   - キーボードナビゲーション対応
+   - スクリーンリーダー対応
+
+**成功指標:**
+- フォーム完了率を70% → 90%に改善
+- エラー修正時間を平均30秒短縮
+- ユーザビリティテストでの満足度4.5/5以上</code></pre>
+                                <div class="why-good">
+                                    <strong>優れている点:</strong>
+                                    <ul>
+                                        <li>現在の問題を具体的に特定</li>
+                                        <li>改善案を詳細に記述</li>
+                                        <li>実装方法を明確に指示</li>
+                                        <li>測定可能な成功指標を設定</li>
+                                        <li>アクセシビリティも考慮</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section3" class="article-section">
+                    <h2>
+                        <i class="fas fa-exclamation-triangle"></i>
+                        エラー対応と問題解決
+                    </h2>
+                    
+                    <p>Claude Codeが期待通りの結果を返さない場合の対処法と、効果的な問題解決アプローチを解説します。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-redo"></i> レスポンス不満足時の改善手順</h3>
+                        
+                        <div class="step-box">
+                            <h4>ステップ1: 問題の特定</h4>
+                            <ul>
+                                <li><strong>不完全な回答</strong>: 必要な情報が不足している</li>
+                                <li><strong>間違った解釈</strong>: 要求と異なる内容で回答している</li>
+                                <li><strong>技術的な誤り</strong>: コードや手順に問題がある</li>
+                                <li><strong>詳細度の不一致</strong>: 想定よりも簡潔すぎる、または詳細すぎる</li>
+                            </ul>
+                        </div>
+
+                        <div class="step-box">
+                            <h4>ステップ2: プロンプトの見直し</h4>
+                            <div class="code-block">
+                                <pre><code class="language-text">【改善依頼の例】
+先ほどの回答について、以下の点で追加・修正をお願いします：
+
+**不足していた情報:**
+- TypeScript の型定義が含まれていない
+- エラーハンドリングの実装が不十分
+- テストコードの例がない
+
+**より詳しく知りたい点:**
+- パフォーマンスへの影響について
+- 他の実装方法との比較
+- プロダクション環境での注意点
+
+**修正してほしい点:**
+- React 18の新しいAPIを使用した実装に変更
+- セキュリティの観点から〇〇の部分を見直し
+- より保守しやすいコード構造に調整</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="step-box">
+                            <h4>ステップ3: 段階的な深堀り</h4>
+                            <p>一度に全てを要求せず、段階的に詳細化していく方法</p>
+                            <div class="code-block">
+                                <pre><code class="language-text">// 第1段階: 全体像の把握
+「React のカスタムフックの作成方法を教えて」
+
+// 第2段階: 具体的な実装
+「先ほどの例をTypeScriptで実装し、エラーハンドリングも含めて」
+
+// 第3段階: 実践的な応用
+「このフックを実際のプロジェクトで使用する際の注意点とベストプラクティスは？」
+
+// 第4段階: 品質向上
+「単体テストの書き方とパフォーマンス最適化の方法も教えて」</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-search"></i> よくある問題と対処法</h3>
+                        
+                        <div class="problem-solution-box">
+                            <div class="problem">
+                                <h4><i class="fas fa-question-circle"></i> 問題: 回答が古い情報に基づいている</h4>
+                                <p>「React のクラスコンポーネントで実装してください」と言われたが、関数コンポーネントとHooksを使いたい</p>
+                            </div>
+                            <div class="solution">
+                                <h4><i class="fas fa-lightbulb"></i> 対処法: 技術スタックを明確に指定</h4>
+                                <pre><code class="language-text">【技術要件の明示】
+- React 18.2.0
+- 関数コンポーネント + Hooks のみ使用
+- TypeScript 4.9以降
+- 最新のベストプラクティスに準拠
+
+古いAPIやパターンは使用せず、2024年時点での推奨方法で実装してください。</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="problem-solution-box">
+                            <div class="problem">
+                                <h4><i class="fas fa-question-circle"></i> 問題: コードが動作しない</h4>
+                                <p>提案されたコードを実行してもエラーが発生する</p>
+                            </div>
+                            <div class="solution">
+                                <h4><i class="fas fa-lightbulb"></i> 対処法: 実行環境の詳細を提供</h4>
+                                <pre><code class="language-text">【実行時エラーの報告】
+提案いただいたコードで以下のエラーが発生しました：
+
+**エラー内容:**
+```
+TypeError: Cannot read properties of undefined (reading 'map')
+at ProductList.jsx:15:23
+```
+
+**実行環境:**
+- Node.js: v18.17.0
+- React: 18.2.0
+- npm: 9.6.7
+
+**現在のコード:**
+```jsx
+// 実際に実行したコードを貼り付け
+```
+
+**データの形式:**
+```json
+// APIから取得したデータの例
+```
+
+修正方法と、このエラーが発生した理由も教えてください。</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="problem-solution-box">
+                            <div class="problem">
+                                <h4><i class="fas fa-question-circle"></i> 問題: 説明が理解できない</h4>
+                                <p>専門用語が多すぎて内容を理解できない</p>
+                            </div>
+                            <div class="solution">
+                                <h4><i class="fas fa-lightbulb"></i> 対処法: 理解レベルを明示</h4>
+                                <pre><code class="language-text">【理解レベルの調整依頼】
+先ほどの説明をもう少し分かりやすく教えてください。
+
+**私の現在の知識レベル:**
+- JavaScript: 1年の学習経験
+- React: 基本的なコンポーネント作成は可能
+- Web開発: HTML/CSS は理解済み
+
+**分からなかった用語・概念:**
+- "ハイドレーション"
+- "サーバーサイドレンダリング"
+- "コンテキストAPI"
+
+**希望する説明方法:**
+- 専門用語には簡単な説明を併記
+- 具体的な例を使って説明
+- なぜそれが必要なのかの背景も含めて</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section4" class="article-section">
+                    <h2>
+                        <i class="fas fa-chart-line"></i>
+                        レスポンス改善のテクニック
+                    </h2>
+                    
+                    <p>Claude Codeからより良い回答を得るための高度なテクニックを紹介します。</p>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-layer-group"></i> コンテキストの段階的構築</h3>
+                        
+                        <div class="technique-box">
+                            <h4>テクニック1: 事前情報の蓄積</h4>
+                            <p>複雑なプロジェクトについて質問する前に、プロジェクトの背景情報を段階的に伝える</p>
+                            
+                            <div class="code-block">
+                                <pre><code class="language-text">// 会話の流れ例
+
+【1回目】プロジェクト概要の共有
+「B2B向けのプロジェクト管理ツールを開発しています。
+React + TypeScript + Node.js構成で、チーム50名まで対応予定です。」
+
+【2回目】技術詳細の共有
+「先ほどのプロジェクトで、認証にAuth0、データベースにPostgreSQL、
+UIライブラリにMaterial-UIを使用しています。」
+
+【3回目】具体的な質問
+「このプロジェクトでタスクの進捗を可視化するガントチャート機能を
+実装したいのですが、どのようなアプローチが最適でしょうか？」</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="technique-box">
+                            <h4>テクニック2: 制約条件の明確化</h4>
+                            <p>技術的制約、ビジネス制約、時間的制約を明確に伝える</p>
+                            
+                            <div class="code-block">
+                                <pre><code class="language-text">【制約条件の例】
+
+**技術的制約:**
+- 既存のAPI構造は変更不可
+- IE11対応は不要、モダンブラウザのみ
+- バンドルサイズは2MB以下に制限
+- 既存のRedux状態管理を継続使用
+
+**ビジネス制約:**
+- 開発期間は3週間
+- 予算内でサードパーティライブラリの追加は2つまで
+- セキュリティ監査を通す必要あり
+
+**パフォーマンス制約:**
+- 初回読み込み2秒以内
+- 大量データ（1万件）の表示に対応
+- モバイル端末での動作も考慮</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <h3><i class="fas fa-comments"></i> 対話的な問題解決</h3>
+                        
+                        <div class="dialogue-example">
+                            <h4>対話例: 複雑な設計課題の解決</h4>
+                            
+                            <div class="dialogue-turn user">
+                                <div class="dialogue-speaker">👤 開発者</div>
+                                <div class="dialogue-content">
+                                    「大規模なECサイトの商品検索機能を最適化したいのですが、現在レスポンスが遅くて困っています。」
+                                </div>
+                            </div>
+
+                            <div class="dialogue-turn assistant">
+                                <div class="dialogue-speaker">🤖 Claude Code</div>
+                                <div class="dialogue-content">
+                                    「商品検索の最適化について、まず現在の状況を詳しく教えてください：<br>
+                                    1. 商品数は何件程度ですか？<br>
+                                    2. 現在の検索レスポンス時間は？<br>
+                                    3. 使用している検索技術は？<br>
+                                    4. データベースの構成は？」
+                                </div>
+                            </div>
+
+                            <div class="dialogue-turn user">
+                                <div class="dialogue-speaker">👤 開発者</div>
+                                <div class="dialogue-content">
+                                    「商品数: 約50万件、レスポンス時間: 3-5秒、MySQLのLIKE検索使用、商品テーブルに全データを格納しています。」
+                                </div>
+                            </div>
+
+                            <div class="dialogue-turn assistant">
+                                <div class="dialogue-speaker">🤖 Claude Code</div>
+                                <div class="dialogue-content">
+                                    「50万件でLIKE検索では確実に遅くなりますね。以下の改善案を提案します：<br>
+                                    1. Elasticsearch導入による全文検索<br>
+                                    2. データベースインデックスの最適化<br>
+                                    3. Redis によるキャッシュ戦略<br>
+                                    <br>
+                                    どの案について詳しく知りたいですか？また、インフラ変更の制約はありますか？」
+                                </div>
+                            </div>
+
+                            <div class="dialogue-turn user">
+                                <div class="dialogue-speaker">👤 開発者</div>
+                                <div class="dialogue-content">
+                                    「Elasticsearchに興味がありますが、導入コストが心配です。既存システムを大きく変更せずに改善する方法はありますか？」
+                                </div>
+                            </div>
+
+                            <div class="dialogue-turn assistant">
+                                <div class="dialogue-speaker">🤖 Claude Code</div>
+                                <div class="dialogue-content">
+                                    「既存システム重視であれば、段階的アプローチがおすすめです：<br>
+                                    <br>
+                                    【フェーズ1: 即効性のある改善】<br>
+                                    - MySQLの全文検索インデックス追加<br>
+                                    - 商品名・説明のFULLTEXT INDEX作成<br>
+                                    <br>
+                                    【フェーズ2: キャッシュ導入】<br>
+                                    - Redis で人気検索キーワードをキャッシュ<br>
+                                    <br>
+                                    フェーズ1の実装方法から詳しく説明しましょうか？」
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tip-box">
+                            <h4><i class="fas fa-lightbulb"></i> 対話的問題解決のポイント</h4>
+                            <ul>
+                                <li><strong>段階的な情報開示</strong>: 一度に全てを説明せず、必要に応じて詳細を追加</li>
+                                <li><strong>制約の確認</strong>: 提案前に実現可能性を確認</li>
+                                <li><strong>選択肢の提示</strong>: 複数の解決策から選択してもらう</li>
+                                <li><strong>優先順位の明確化</strong>: 何が最も重要かを確認</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section5" class="article-section">
+                    <h2>
+                        <i class="fas fa-check-circle"></i>
+                        まとめ
+                    </h2>
+
+                    <p>実践的なプロンプト活用方法をマスターすることで、Claude Codeを使った開発効率が大幅に向上します。</p>
+
+                    <div class="summary-box">
+                        <h3>実践編で学んだ重要ポイント</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <h4><i class="fas fa-clipboard-list"></i> シーン別対応</h4>
+                                <p>バグ修正、新機能、レビュー、学習の各シーンに最適化されたプロンプトパターン</p>
+                            </div>
+                            <div class="summary-item">
+                                <h4><i class="fas fa-balance-scale"></i> 比較学習</h4>
+                                <p>Do's & Don'tsによる具体的な改善例で効果的なプロンプトを体得</p>
+                            </div>
+                            <div class="summary-item">
+                                <h4><i class="fas fa-tools"></i> 問題解決</h4>
+                                <p>期待する結果が得られない場合の体系的な対処方法</p>
+                            </div>
+                            <div class="summary-item">
+                                <h4><i class="fas fa-comments"></i> 対話活用</h4>
+                                <p>段階的なコンテキスト構築と対話的問題解決のテクニック</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checklist-box">
+                        <h3><i class="fas fa-tasks"></i> 実践チェックリスト</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox"> 問題報告時は環境情報とエラー詳細を必ず含める</li>
+                            <li><input type="checkbox"> 機能要求時は具体的な仕様と成功指標を明示する</li>
+                            <li><input type="checkbox"> コードレビュー依頼時は評価観点を明確にする</li>
+                            <li><input type="checkbox"> 期待する回答が得られない場合は段階的に詳細化する</li>
+                            <li><input type="checkbox"> 技術制約と非機能要件を事前に明示する</li>
+                            <li><input type="checkbox"> 対話を活用して複雑な課題を段階的に解決する</li>
+                        </ul>
+                    </div>
+
+                    <div class="next-steps-box">
+                        <h3><i class="fas fa-arrow-right"></i> 次のステップ</h3>
+                        <p>実践編で身につけた技術をベースに、上級編では更に高度なプロンプト技術を学習します。段階的プロンプト手法、専門分野別のテンプレート、チーム開発での活用方法など、プロフェッショナルレベルの技術を習得しましょう。</p>
+                        
+                        <div class="article-navigation">
+                            <a href="prompt-writing-basics.html" class="nav-link prev">
+                                <i class="fas fa-arrow-left"></i>
+                                <span class="nav-label">前の記事</span>
+                                <span class="nav-title">プロンプトの書き方 - 基礎編</span>
+                            </a>
+                            <a href="#" class="nav-link next">
+                                <span class="nav-label">次の記事</span>
+                                <span class="nav-title">プロンプトの書き方 - 上級編</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Article Footer -->
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <h3>タグ</h3>
+                    <div class="tag-list">
+                        <a href="#" class="tag">#プロンプト</a>
+                        <a href="#" class="tag">#実践</a>
+                        <a href="#" class="tag">#効率化</a>
+                        <a href="#" class="tag">#開発手法</a>
+                        <a href="#" class="tag">#問題解決</a>
+                        <a href="#" class="tag">#シーン別</a>
+                    </div>
+                </div>
+
+                <div class="article-share">
+                    <h3>この記事をシェア</h3>
+                    <div class="share-buttons">
+                        <a href="#" class="share-btn twitter" aria-label="Twitterでシェア">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="share-btn facebook" aria-label="Facebookでシェア">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="share-btn linkedin" aria-label="LinkedInでシェア">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="share-btn copy" aria-label="URLをコピー">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </div>
+            </footer>
+        </article>
+
+        <!-- Related Articles -->
+        <section class="related-articles">
+            <h2>関連記事</h2>
+            <div class="related-grid">
+                <article class="related-card">
+                    <div class="related-meta">
+                        <span class="related-category">効率化編</span>
+                    </div>
+                    <h3><a href="prompt-writing-basics.html">プロンプトの書き方とベストプラクティス - 基礎編</a></h3>
+                    <p>良いプロンプトの基本原則と構造パターンを詳しく解説</p>
+                </article>
+                
+                <article class="related-card">
+                    <div class="related-meta">
+                        <span class="related-category">基本操作</span>
+                    </div>
+                    <h3><a href="all-slash-commands-guide.html">Claude Codeの全スラッシュコマンド解説</a></h3>
+                    <p>全コマンドを用途別に整理した完全ガイド</p>
+                </article>
+                
+                <article class="related-card">
+                    <div class="related-meta">
+                        <span class="related-category">実践編</span>
+                    </div>
+                    <h3><a href="website-development-experience.html">Claude CodeでWebサイトを作ってみた</a></h3>
+                    <p>実際の開発過程を時系列で詳細記録した体験レポート</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Claude Code Master</h4>
+                <p>AI支援開発の最新情報と実践的なテクニックを発信</p>
+            </div>
+            <div class="footer-section">
+                <h4>カテゴリー</h4>
+                <ul>
+                    <li><a href="#">入門編</a></li>
+                    <li><a href="#">基本操作</a></li>
+                    <li><a href="#">実践編</a></li>
+                    <li><a href="#">効率化編</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>リンク</h4>
+                <ul>
+                    <li><a href="#">サイトマップ</a></li>
+                    <li><a href="#">プライバシーポリシー</a></li>
+                    <li><a href="#">お問い合わせ</a></li>
+                    <li><a href="#">RSS</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>フォロー</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="RSS"><i class="fas fa-rss"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Claude Code Master. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

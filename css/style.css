@@ -560,6 +560,114 @@ a:hover {
     font-size: 14px;
 }
 
+/* 広告スタイル - 最高クリック率のための最適化 */
+.ad-container {
+    margin: 32px auto;
+    padding: 0 24px;
+    max-width: var(--content-width);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    clear: both;
+}
+
+.ad-horizontal {
+    min-height: 120px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    position: relative;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.ad-horizontal::before {
+    content: "広告";
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    font-size: 12px;
+    color: var(--secondary-color);
+    opacity: 0.7;
+    z-index: 1;
+}
+
+.ad-sidebar {
+    margin: 24px 0;
+    min-height: 300px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+}
+
+.ad-sidebar::before {
+    content: "広告";
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    font-size: 12px;
+    color: var(--secondary-color);
+    opacity: 0.7;
+    z-index: 1;
+}
+
+/* インフィード広告 - 記事リストに馴染むスタイル */
+.ad-infeed {
+    margin: 40px 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+.ad-infeed::before {
+    content: "Sponsored";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    font-size: 12px;
+    color: var(--secondary-color);
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Google AdSense レスポンシブ対応 */
+.adsbygoogle {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+}
+
+/* 記事ページ専用広告配置 */
+.article-content .ad-container {
+    margin: 40px 0;
+    padding: 0;
+}
+
+/* スティッキー広告（高クリック率） */
+.ad-sticky {
+    position: sticky;
+    top: 20px;
+    margin: 20px 0;
+    z-index: 100;
+}
+
+@media (max-width: 768px) {
+    .ad-container {
+        padding: 0 16px;
+        margin: 24px auto;
+    }
+    
+    .ad-horizontal {
+        min-height: 100px;
+    }
+}
+
 /* Responsive Design */
 @media (max-width: 1024px) {
     .content-wrapper {
